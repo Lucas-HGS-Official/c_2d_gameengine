@@ -2,7 +2,7 @@
 
 
 int main() {
-    Game_t *game = init_game();
+    Game_t *game = create_game();
     run_game(game);
     destroy_game(game);
 

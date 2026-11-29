@@ -36,7 +36,7 @@ struct Game_Entts_t {
 };
 
 
-Game_t *init_game() {
+Game_t *create_game() {
     Game_t *game = (Game_t*)MemAlloc(sizeof(Game_t));
     *game = (Game_t) {0};
 

@@ -63,7 +63,7 @@ typedef struct Game_t {
 } Game_t;
 
 
-Game_t *init_game(void);
+Game_t *create_game(void);
 void run_game(Game_t *game);
 void destroy_game(Game_t *game);
 

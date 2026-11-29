@@ -46,8 +46,9 @@ typedef struct ComponentPool_t {
 
 typedef struct World_t {
     int16_t biggest_entity_id;
-    Entities_t entities_to_be_added;
-    Entities_t entities_to_be_destroyed;
+    Entities_t entts_to_add;
+    Entities_t entts_to_destroy;
+    Entities_t  entts_free_ids;
     Signature_t *entities_components;
     int16_t entities_components_len;
 

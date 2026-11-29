@@ -163,8 +163,9 @@ World_t *world_create_world(void) {
     World_t *new_world = MemAlloc(sizeof(World_t));
     *new_world = (World_t) {0};
 
-    new_world->entities_to_be_added = init_entities();
-    new_world->entities_to_be_destroyed = init_entities();
+    new_world->entts_to_add = init_entities();
+    new_world->entts_to_destroy = init_entities();
+    new_world->entts_free_ids = init_entities();
 
     new_world->is_world_initialized = true;
     log_info("world initialized");
@@ -178,8 +179,9 @@ void destroy_world(World_t *world) {
         return;
     }
 
-    destroy_entities(&world->entities_to_be_added);
-    destroy_entities(&world->entities_to_be_destroyed);
+    destroy_entities(&world->entts_to_add);
+    destroy_entities(&world->entts_to_destroy);
+    destroy_entities(&world->entts_free_ids);
     log_info("freed all entities in the world struct");
 
     for (int i=0; i<darray_size(world->systems_darr); i++) {
@@ -211,7 +213,7 @@ int16_t world_create_entity(World_t *world) {
         darray_push(world->entities_components, new_signature);
         world->entities_components_len++;
     }
-    entities_add_entity(&world->entities_to_be_added, entity_id);
+    entities_add_entity(&world->entts_to_add, entity_id);
 
     return entity_id;
 }
@@ -319,14 +321,14 @@ void world_remove_entity_from_systems(World_t *world, int16_t entt_id) {
     return;
 }
 void world_update(World_t *world) {
-    int16_t n_entts_to_add = world->entities_to_be_added.length;
+    int16_t n_entts_to_add = world->entts_to_add.length;
     for (int16_t i=0; i<n_entts_to_add; i++) {
-        int16_t *entt_id = &world->entities_to_be_added.id_list[i];
+        int16_t *entt_id = &world->entts_to_add.id_list[i];
         if (*entt_id == -1) {
             continue;
         } else {
             world_add_entity_to_systems(world, *entt_id);
-            entities_remove_entity(&world->entities_to_be_added, *entt_id);
+            entities_remove_entity(&world->entts_to_add, *entt_id);
         }
     }
 

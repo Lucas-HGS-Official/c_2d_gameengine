@@ -9,7 +9,7 @@
 #include "log_dot_c/log.h"
 
 
-void destroy_entities(Entities_t entity);
+void destroy_entities(Entities_t *entity);
 
 void entities_add_entity(Entities_t *entity, int16_t id);
 void entities_remove_entity(Entities_t *entity, int16_t id);
@@ -29,7 +29,7 @@ void destroy_pool(ComponentPool_t *pool);
 
 
 // Allocates memory for the entities
-Entities_t entities_create_entities(void) {
+Entities_t init_entities(void) {
     Entities_t new_ent = {0};
     new_ent.is_enttities_initialized = true;
     log_info("entities initialized");
@@ -37,13 +37,13 @@ Entities_t entities_create_entities(void) {
     return new_ent;
 }
 // Frees memory for the entities
-void destroy_entities(Entities_t entity) {
-    if (!entity.is_enttities_initialized) {
+void destroy_entities(Entities_t *entity) {
+    if (!entity->is_enttities_initialized) {
 
         return;
     }
-    if (entity.length>0) {
-        darray_free(entity.id_list);
+    if (entity->length>0) {
+        darray_free(entity->id_list);
         log_info("freed all entities");
     }
 
@@ -78,7 +78,7 @@ System_t *system_create_system(void) {
     for (int i=0; i<BITSLOT(MAX_COMPONENTS); i++) {
         BITCLEAR(new_system->requirement.signature, i);
     }
-    new_system->entities = entities_create_entities();
+    new_system->entities = init_entities();
     log_info("system struct initialized");
 
     return new_system;
@@ -90,7 +90,7 @@ void destroy_system(System_t *system) {
 
         return;
     }
-    destroy_entities(system->entities);
+    destroy_entities(&system->entities);
     MemFree(system);
     log_info("system freed");
 
@@ -99,7 +99,7 @@ void destroy_system(System_t *system) {
 System_t init_system(int *comp_arr, int comp_arr_len) {
     System_t new_system = {0};
     system_set_required_components(&new_system, comp_arr, comp_arr_len);
-    new_system.entities = entities_create_entities();
+    new_system.entities = init_entities();
     new_system.is_system_initialized = true;
 
     return new_system;
@@ -163,8 +163,8 @@ World_t *world_create_world(void) {
     World_t *new_world = MemAlloc(sizeof(World_t));
     *new_world = (World_t) {0};
 
-    new_world->entities_to_be_added = entities_create_entities();
-    new_world->entities_to_be_destroyed = entities_create_entities();
+    new_world->entities_to_be_added = init_entities();
+    new_world->entities_to_be_destroyed = init_entities();
 
     new_world->is_world_initialized = true;
     log_info("world initialized");
@@ -178,13 +178,13 @@ void destroy_world(World_t *world) {
         return;
     }
 
-    destroy_entities(world->entities_to_be_added);
-    destroy_entities(world->entities_to_be_destroyed);
+    destroy_entities(&world->entities_to_be_added);
+    destroy_entities(&world->entities_to_be_destroyed);
     log_info("freed all entities in the world struct");
 
     for (int i=0; i<darray_size(world->systems_darr); i++) {
 
-        destroy_entities(world->systems_darr[i].entities);
+        destroy_entities(&world->systems_darr[i].entities);
     }
     darray_free(world->systems_darr);
     for (int i=0; i<darray_size(world->component_pools_darr); i++) {

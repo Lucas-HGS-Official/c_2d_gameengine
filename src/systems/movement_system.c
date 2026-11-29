@@ -22,6 +22,9 @@ System_t init_movement_system() {
 void movement_system_update(System_t *movement_system, World_t *world, float dt) {
     for (int16_t i=0; i<movement_system->entities.length; i++) {
         int16_t entt_id = movement_system->entities.id_list[i];
+        if (entt_id < 0) {
+            continue;
+        }
 
         Logging_Comp_t *logging_entt = SYSTEM_GET_COMP(world, LOGGING_COMP, entt_id);
         Transform_Comp_t *transform_entt = SYSTEM_GET_COMP(world, TRANSFORM_COMP, entt_id);

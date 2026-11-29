@@ -41,6 +41,9 @@ void render_system_update(System_t *render_system,  World_t *world, AssetsManage
 
     for (int16_t i=0; i<render_system->entities.length; i++) {
         int16_t entt_id = render_system->entities.id_list[i];
+        if (entt_id < 0) {
+            continue;
+        }
 
         logging_entt = SYSTEM_GET_COMP(world, LOGGING_COMP, entt_id);
         transform_entt = SYSTEM_GET_COMP(world, TRANSFORM_COMP, entt_id);

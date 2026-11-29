@@ -28,6 +28,10 @@ void destroy_pool_data(ComponentPool_t *pool);
 void destroy_pool(ComponentPool_t *pool);
 
 
+void world_add_entity_to_systems(World_t *world, int16_t entt_id);
+void world_remove_entity_from_systems(World_t *world, int16_t entt_id);
+
+
 // Allocates memory for the entities
 Entities_t init_entities(void) {
     Entities_t new_ent = {0};
@@ -39,6 +43,7 @@ Entities_t init_entities(void) {
 // Frees memory for the entities
 void destroy_entities(Entities_t *entity) {
     if (!entity->is_enttities_initialized) {
+        log_error("entities not initialized");
 
         return;
     }
@@ -164,7 +169,7 @@ World_t *world_create_world(void) {
     *new_world = (World_t) {0};
 
     new_world->entts_to_add = init_entities();
-    new_world->entts_to_destroy = init_entities();
+    new_world->entts_to_kill = init_entities();
     new_world->entts_free_ids = init_entities();
 
     new_world->is_world_initialized = true;
@@ -180,7 +185,7 @@ void destroy_world(World_t *world) {
     }
 
     destroy_entities(&world->entts_to_add);
-    destroy_entities(&world->entts_to_destroy);
+    destroy_entities(&world->entts_to_kill);
     destroy_entities(&world->entts_free_ids);
     log_info("freed all entities in the world struct");
 
@@ -216,6 +221,11 @@ int16_t world_create_entity(World_t *world) {
     entities_add_entity(&world->entts_to_add, entity_id);
 
     return entity_id;
+}
+void world_kill_entity(World_t *world, int16_t entt_id) {
+    entities_add_entity(&world->entts_to_kill, entt_id);
+
+    return;
 }
 void world_set_component_to_entity(World_t *world, int16_t entt_id, int comp_type, void *comp) {
 
@@ -312,7 +322,9 @@ void world_remove_entity_from_systems(World_t *world, int16_t entt_id) {
         int16_t entts_len = entts->length;
         for (int j=0; j<entts_len; j++) {
             if (entts_ids[j] == entt_id) {
+                log_info("entity %i removed from system %i", entts_ids[j], i);
                 entities_remove_entity(entts, entts_ids[j]);
+
                 break;
             }
         }
@@ -323,12 +335,24 @@ void world_remove_entity_from_systems(World_t *world, int16_t entt_id) {
 void world_update(World_t *world) {
     int16_t n_entts_to_add = world->entts_to_add.length;
     for (int16_t i=0; i<n_entts_to_add; i++) {
-        int16_t *entt_id = &world->entts_to_add.id_list[i];
-        if (*entt_id == -1) {
+        int16_t entt_id = world->entts_to_add.id_list[i];
+        if (entt_id == -1) {
             continue;
         } else {
-            world_add_entity_to_systems(world, *entt_id);
-            entities_remove_entity(&world->entts_to_add, *entt_id);
+            world_add_entity_to_systems(world, entt_id);
+            entities_remove_entity(&world->entts_to_add, entt_id);
+        }
+    }
+
+    int16_t n_entts_to_kill = world->entts_to_kill.length;
+    for (int16_t i=0; i<n_entts_to_kill; i++) {
+        int16_t entt_id = world->entts_to_kill.id_list[i];
+        if (entt_id == -1) {
+            continue;
+        } else {
+            world_remove_entity_from_systems(world, entt_id);
+            entities_remove_entity(&world->entts_to_kill, entt_id);
+            entities_add_entity(&world->entts_free_ids, entt_id);
         }
     }
 

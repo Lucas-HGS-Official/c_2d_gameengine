@@ -47,7 +47,7 @@ typedef struct ComponentPool_t {
 typedef struct World_t {
     int16_t biggest_entity_id;
     Entities_t entts_to_add;
-    Entities_t entts_to_destroy;
+    Entities_t entts_to_kill;
     Entities_t  entts_free_ids;
     Signature_t *entities_components;
     int16_t entities_components_len;
@@ -70,6 +70,7 @@ World_t *world_create_world(void);
 void destroy_world(World_t *world);
 
 int16_t world_create_entity(World_t *world);
+void world_kill_entity(World_t *world, int16_t entt_id);
 
 void world_set_component_to_entity(World_t *world, int16_t entt_id, int comp_type, void *comp);
 void *world_get_component_of_entity(World_t *world, int16_t entt_id, int comp_type);
@@ -78,6 +79,4 @@ bool world_entity_has_component(World_t *world, int16_t entt_id, int comp_type);
 
 void world_remove_system(World_t *world, int system_to_remove);
 bool world_has_system(World_t *world, int system_to_check);
-void world_add_entity_to_systems(World_t *world, int16_t entt_id);
-void world_remove_entity_from_systems(World_t *world, int16_t entt_id);
 void world_update(World_t *world);

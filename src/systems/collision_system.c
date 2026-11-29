@@ -25,6 +25,9 @@ void collision_system_update(System_t *collision_system, World_t *world) {
     int16_t n_entitites = collision_system->entities.length;
     for (int16_t i=0; i<n_entitites; i++) {
         int16_t entt_id = collision_system->entities.id_list[i];
+        if (entt_id < 0) {
+            continue;
+        }
 
         Logging_Comp_t *logging_entt = SYSTEM_GET_COMP(world, LOGGING_COMP, entt_id);
         Transform_Comp_t *transform_entt = SYSTEM_GET_COMP(world, TRANSFORM_COMP, entt_id);
@@ -43,6 +46,9 @@ void collision_system_update(System_t *collision_system, World_t *world) {
 
         for (int16_t j=i; j<n_entitites; j++) {
             int16_t entt_collision_check_id = collision_system->entities.id_list[j];
+            if (entt_collision_check_id < 0) {
+                continue;
+            }
             if (entt_id == entt_collision_check_id) {
                 continue;
             }
@@ -60,6 +66,8 @@ void collision_system_update(System_t *collision_system, World_t *world) {
             is_colliding = CheckCollisionRecs(collision_box_entt, collided_box_entt);
             if (is_colliding) {
                 collided_entt = entt_collision_check_id;
+                world_kill_entity(world, collided_entt);
+                world_kill_entity(world, entt_id);
                 log_info("entity %i is colliding with entity %i", entt_id, collided_entt);
             }
         }

@@ -197,7 +197,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
 
     Logging_Comp_t chopper_logging = true;
     Transform_Comp_t chopper_transform = {
-        .position = (Vector2) { .x=10, .y=30 },
+        .position = (Vector2) { .x=10, .y=50 },
         .rotation = 0.f,
         .scale = 1.f,
     };

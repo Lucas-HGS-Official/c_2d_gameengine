@@ -23,6 +23,9 @@ System_t init_animation_system() {
 void animation_system_update(System_t *animation_system, World_t *world, float dt) {
     for (int16_t i=0; i<animation_system->entities.length; i++) {
         int16_t entt_id = animation_system->entities.id_list[i];
+        if (entt_id < 0) {
+            continue;
+        }
 
         Logging_Comp_t *logging_entt = SYSTEM_GET_COMP(world, LOGGING_COMP, entt_id);
         Sprite_Comp_t *sprite_entt = SYSTEM_GET_COMP(world, SPRITE_COMP, entt_id);

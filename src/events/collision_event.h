@@ -1,0 +1,9 @@
+#pragma once
+
+#include <stdint.h>
+
+
+typedef struct Collision_Event_t {
+    int16_t a;
+    int16_t b;
+} Collision_Event_t;

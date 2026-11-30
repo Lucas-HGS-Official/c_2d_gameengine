@@ -216,11 +216,9 @@ int16_t world_create_entity(World_t *world) {
     if (free_ids->length <= 0) {
         entity_id = world->biggest_entity_id;
         world->biggest_entity_id++;
-        log_info("created a new id");
     } else {
         entity_id = free_ids->id_list[free_ids->length-1];
         entities_remove_entity(free_ids, entity_id);
-        log_info("reused an id");
     }
 
     while (entity_id >= world->entts_signatures_len) {

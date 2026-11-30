@@ -211,8 +211,17 @@ void destroy_world(World_t *world) {
 }
 
 int16_t world_create_entity(World_t *world) {
-    int16_t entity_id = world->biggest_entity_id;
-    world->biggest_entity_id++;
+    Entities_t *free_ids = &world->entts_free_ids;
+    int16_t entity_id=0;
+    if (free_ids->length <= 0) {
+        entity_id = world->biggest_entity_id;
+        world->biggest_entity_id++;
+        log_info("created a new id");
+    } else {
+        entity_id = free_ids->id_list[free_ids->length-1];
+        entities_remove_entity(free_ids, entity_id);
+        log_info("reused an id");
+    }
 
     while (entity_id >= world->entts_signatures_len) {
         Signature_t new_signature = {0};
@@ -256,7 +265,8 @@ void world_remove_component_from_entity(World_t *world, int16_t entt_id, int com
     log_info("removing %i component from entity %i", comp_type, entt_id);
 
     BITCLEAR(world->entts_signatures[entt_id].signature, comp_type);
-    world->component_pools_darr[comp_type].remove_comp(&world->component_pools_darr[comp_type], entt_id);
+    ComponentPool_t *comp_pool = &world->component_pools_darr[comp_type];
+    comp_pool->remove_comp(comp_pool, entt_id);
 
     return;
 }

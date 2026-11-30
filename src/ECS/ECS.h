@@ -49,8 +49,8 @@ typedef struct World_t {
     Entities_t entts_to_add;
     Entities_t entts_to_kill;
     Entities_t  entts_free_ids;
-    Signature_t *entities_components;
-    int16_t entities_components_len;
+    Signature_t *entts_signatures;
+    int16_t entts_signatures_len;
 
     ComponentPool_t *component_pools_darr;
     int component_pools_darr_size;

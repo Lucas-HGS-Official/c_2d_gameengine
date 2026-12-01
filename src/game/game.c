@@ -32,19 +32,6 @@ struct Game_Entts_t {
     int16_t chopper;
     int16_t radar;
 
-    int LOGGING_COMP_id;
-    int TRANSFORM_COMP_id;
-    int RIGIDBODY_COMP_id;
-    int SPRITE_COMP_id;
-    int ANIMATION_COMP_id;
-    int BOXCOLLIDER_COMP_id;
-
-    int MOVEMENT_SYS_id;
-    int RENDER_SYS_id;
-    int ANIMATION_SYS_id;
-    int COLLISION_SYS_id;
-    int RENDERCOLLIDER_SYS_id;
-
     bool is_game_entts_initialized;
 };
 
@@ -144,18 +131,18 @@ void setup_game(Game_t *game) {
     World_t *world = game->world;
     Game_Entts_t *ids = game->game_entts;
 
-    ids->LOGGING_COMP_id = world_create_new_comp_pool(world, &init_logging_comp_pool);
-    ids->TRANSFORM_COMP_id = world_create_new_comp_pool(world, &init_transform_comp_pool);
-    ids->RIGIDBODY_COMP_id = world_create_new_comp_pool(world, &init_rigidbody_comp_pool);
-    ids->SPRITE_COMP_id = world_create_new_comp_pool(world, &init_sprite_comp_pool);
-    ids->ANIMATION_COMP_id = world_create_new_comp_pool(world, &init_animation_comp_pool);
-    ids->BOXCOLLIDER_COMP_id = world_create_new_comp_pool(world, &init_boxcollider_comp_pool);
+    world_create_new_comp_pool(world, &init_logging_comp_pool, LOGGING_COMP);
+    world_create_new_comp_pool(world, &init_transform_comp_pool, TRANSFORM_COMP);
+    world_create_new_comp_pool(world, &init_rigidbody_comp_pool, RIGIDBODY_COMP);
+    world_create_new_comp_pool(world, &init_sprite_comp_pool, SPRITE_COMP);
+    world_create_new_comp_pool(world, &init_animation_comp_pool, ANIMATION_COMP);
+    world_create_new_comp_pool(world, &init_boxcollider_comp_pool, BOXCOLLIDER_COMP);
 
-    ids->MOVEMENT_SYS_id = world_create_new_system(world, &init_movement_system);
-    ids->RENDER_SYS_id = world_create_new_system(world, &init_render_system);
-    ids->ANIMATION_SYS_id = world_create_new_system(world, &init_animation_system);
-    ids->COLLISION_SYS_id = world_create_new_system(world, &init_collision_system);
-    ids->RENDERCOLLIDER_SYS_id = world_create_new_system(world, &init_rendercollider_system);
+    world_create_new_system(world, &init_movement_system, MOVEMENT_SYS);
+    world_create_new_system(world, &init_render_system, RENDER_SYS);
+    world_create_new_system(world, &init_animation_system, ANIMATION_SYS);
+    world_create_new_system(world, &init_collision_system, COLLISION_SYS);
+    world_create_new_system(world, &init_rendercollider_system, RENDERCOLLIDER_SYS);
 
 
     game_load_lvl(game, 0);
@@ -194,11 +181,11 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     };
     BoxCollider_Comp_t tank_boxcollider = tank_sprite.rec;
     entts->tank = world_create_entity(world);
-    world_set_component_to_entity(world, entts->tank, entts->LOGGING_COMP_id, &tank_log);
-    world_set_component_to_entity(world, entts->tank, entts->RIGIDBODY_COMP_id, &tank_rigidbody);
-    world_set_component_to_entity(world, entts->tank, entts->TRANSFORM_COMP_id, &tank_transform);
-    world_set_component_to_entity(world, entts->tank, entts->SPRITE_COMP_id, &tank_sprite);
-    world_set_component_to_entity(world, entts->tank, entts->BOXCOLLIDER_COMP_id, &tank_boxcollider);
+    world_set_component_to_entity(world, entts->tank, LOGGING_COMP, &tank_log);
+    world_set_component_to_entity(world, entts->tank, RIGIDBODY_COMP, &tank_rigidbody);
+    world_set_component_to_entity(world, entts->tank, TRANSFORM_COMP, &tank_transform);
+    world_set_component_to_entity(world, entts->tank, SPRITE_COMP, &tank_sprite);
+    world_set_component_to_entity(world, entts->tank, BOXCOLLIDER_COMP, &tank_boxcollider);
 
 
     Logging_Comp_t chopper_logging = true;

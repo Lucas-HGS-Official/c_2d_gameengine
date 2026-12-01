@@ -217,6 +217,23 @@ void destroy_world(World_t *world) {
     return;
 }
 
+int world_create_new_comp_pool(World_t *world, ComponentPool_t (*init_comp_pool_func)(void)) {
+    int comp_pools_size = world->comp_pools_size;
+    world->comp_pools = MemRealloc(world->comp_pools, sizeof(ComponentPool_t)*(comp_pools_size+1));
+    world->comp_pools[comp_pools_size] = init_comp_pool_func();
+    world->comp_pools_size++;
+
+    return world->comp_pools_size-1;
+}
+int world_create_new_system(World_t *world, System_t (*init_system_func)(void)) {
+    int systems_size = world->systems_size;
+    world->systems = MemRealloc(world->systems, sizeof(System_t)*(systems_size+1));
+    world->systems[systems_size] = init_system_func();
+    world->systems_size++;
+
+    return world->systems_size-1;
+}
+
 int16_t world_create_entity(World_t *world) {
     Entities_t *free_ids = &world->entts_free_ids;
     int16_t entity_id=0;

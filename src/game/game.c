@@ -32,6 +32,19 @@ struct Game_Entts_t {
     int16_t chopper;
     int16_t radar;
 
+    int LOGGING_COMP_id;
+    int TRANSFORM_COMP_id;
+    int RIGIDBODY_COMP_id;
+    int SPRITE_COMP_id;
+    int ANIMATION_COMP_id;
+    int BOXCOLLIDER_COMP_id;
+
+    int MOVEMENT_SYS_id;
+    int RENDER_SYS_id;
+    int ANIMATION_SYS_id;
+    int COLLISION_SYS_id;
+    int RENDERCOLLIDER_SYS_id;
+
     bool is_game_entts_initialized;
 };
 
@@ -129,32 +142,21 @@ void render_game(Game_t *game) {
 
 void setup_game(Game_t *game) {
     World_t *world = game->world;
+    Game_Entts_t *ids = game->game_entts;
 
-    for (COMPONENTS_E comp_type = 0; comp_type < NUM_COMPONENTS; comp_type++) {
-        int comp_pools_size = world->comp_pools_size;
-        world->comp_pools = MemRealloc(world->comp_pools, sizeof(ComponentPool_t)*(comp_pools_size+1));
-        world->comp_pools[comp_pools_size] = (ComponentPool_t) {0};
-        world->comp_pools_size++;
-    }
-    for (SYSTEMS_E sys_type=0; sys_type < NUM_SYSTEMS; sys_type++) {
-        int systems_size = world->systems_size;
-        world->systems = MemRealloc(world->systems, sizeof(System_t)*(systems_size+1));
-        world->systems[systems_size] = (System_t) {0};
-        world->systems_size++;
-    }
+    ids->LOGGING_COMP_id = world_create_new_comp_pool(world, &init_logging_comp_pool);
+    ids->TRANSFORM_COMP_id = world_create_new_comp_pool(world, &init_transform_comp_pool);
+    ids->RIGIDBODY_COMP_id = world_create_new_comp_pool(world, &init_rigidbody_comp_pool);
+    ids->SPRITE_COMP_id = world_create_new_comp_pool(world, &init_sprite_comp_pool);
+    ids->ANIMATION_COMP_id = world_create_new_comp_pool(world, &init_animation_comp_pool);
+    ids->BOXCOLLIDER_COMP_id = world_create_new_comp_pool(world, &init_boxcollider_comp_pool);
 
-    world->comp_pools[LOGGING_COMP] = init_logging_comp_pool();
-    world->comp_pools[TRANSFORM_COMP] = init_transform_comp_pool();
-    world->comp_pools[RIGIDBODY_COMP] = init_rigidbody_comp_pool();
-    world->comp_pools[SPRITE_COMP] = init_sprite_comp_pool();
-    world->comp_pools[ANIMATION_COMP] = init_animation_comp_pool();
-    world->comp_pools[BOXCOLLIDER_COMP] = init_boxcollider_comp_pool();
+    ids->MOVEMENT_SYS_id = world_create_new_system(world, &init_movement_system);
+    ids->RENDER_SYS_id = world_create_new_system(world, &init_render_system);
+    ids->ANIMATION_SYS_id = world_create_new_system(world, &init_animation_system);
+    ids->COLLISION_SYS_id = world_create_new_system(world, &init_collision_system);
+    ids->RENDERCOLLIDER_SYS_id = world_create_new_system(world, &init_rendercollider_system);
 
-    world->systems[MOVEMENT_SYS] = init_movement_system();
-    world->systems[RENDER_SYS] = init_render_system();
-    world->systems[ANIMATION_SYS] = init_animation_system();
-    world->systems[COLLISION_SYS] = init_collision_system();
-    world->systems[RENDERCOLLIDER_SYS] = init_render_system();
 
     game_load_lvl(game, 0);
 
@@ -192,11 +194,11 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     };
     BoxCollider_Comp_t tank_boxcollider = tank_sprite.rec;
     entts->tank = world_create_entity(world);
-    world_set_component_to_entity(world, entts->tank, LOGGING_COMP, &tank_log);
-    world_set_component_to_entity(world, entts->tank, RIGIDBODY_COMP, &tank_rigidbody);
-    world_set_component_to_entity(world, entts->tank, TRANSFORM_COMP, &tank_transform);
-    world_set_component_to_entity(world, entts->tank, SPRITE_COMP, &tank_sprite);
-    world_set_component_to_entity(world, entts->tank, BOXCOLLIDER_COMP, &tank_boxcollider);
+    world_set_component_to_entity(world, entts->tank, entts->LOGGING_COMP_id, &tank_log);
+    world_set_component_to_entity(world, entts->tank, entts->RIGIDBODY_COMP_id, &tank_rigidbody);
+    world_set_component_to_entity(world, entts->tank, entts->TRANSFORM_COMP_id, &tank_transform);
+    world_set_component_to_entity(world, entts->tank, entts->SPRITE_COMP_id, &tank_sprite);
+    world_set_component_to_entity(world, entts->tank, entts->BOXCOLLIDER_COMP_id, &tank_boxcollider);
 
 
     Logging_Comp_t chopper_logging = true;

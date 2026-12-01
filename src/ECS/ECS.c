@@ -230,21 +230,18 @@ int world_create_new_comp_pool(World_t *world, ComponentPool_t (*init_comp_pool_
     return world->comp_pools_size-1;
 }
 int world_create_new_system(World_t *world, System_t (*init_system_func)(void), int16_t system_id) {
-    if (system_id < 0) {
-        world->systems = MemRealloc(world->systems, world->systems_size+1);
-        world->systems[world->systems_size] = init_system_func();
-        world->systems_size++;
+    if (system_id < world->systems_size && system_id > 0) {
+        world->systems[system_id] = init_system_func();
 
-        return world->systems_size-1;
+        return system_id;
     }
-    if (system_id >= world->systems_size) {
+
+    if (system_id > world->systems_size) {
         world->systems_size = system_id;
-        world->systems_size++;
     }
-    int new_system_id = world->systems_size;
-    world->systems = MemRealloc(world->systems, sizeof(System_t)*(new_system_id));
-    new_system_id = system_id+1;
-    world->systems[new_system_id-1] = init_system_func();
+    world->systems = MemRealloc(world->systems, sizeof(System_t)*(world->systems_size+1));
+    world->systems[world->systems_size] = init_system_func();
+    world->systems_size++;
 
     return world->systems_size-1;
 }

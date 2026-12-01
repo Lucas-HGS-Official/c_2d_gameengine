@@ -49,13 +49,13 @@ typedef struct World_t {
     Entities_t entts_to_add;
     Entities_t entts_to_kill;
     Entities_t  entts_free_ids;
-    Signature_t *entts_signatures;
-    int16_t entts_signatures_len;
+    Signature_t *signatures;
+    int16_t signatures_len;
 
-    ComponentPool_t *comp_pools_arr;
-    int comp_pools_arr_size;
-    System_t *systems_arr;
-    int systems_arr_size;
+    ComponentPool_t *comp_pools;
+    int comp_pools_size;
+    System_t *systems;
+    int systems_size;
 
     bool is_world_initialized;
 } World_t;

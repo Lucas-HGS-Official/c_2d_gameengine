@@ -209,7 +209,7 @@ void destroy_world(World_t *world) {
     }
     darray_free(world->component_pools_darr);
     if (world->entts_signatures_len != 0) {
-        darray_free(world->entts_signatures);
+        MemFree(world->entts_signatures);
         log_info("freed component signatures in the world");
     }
     MemFree(world);
@@ -231,7 +231,9 @@ int16_t world_create_entity(World_t *world) {
 
     while (entity_id >= world->entts_signatures_len) {
         Signature_t new_signature = {0};
-        darray_push(world->entts_signatures, new_signature);
+        world->entts_signatures = MemRealloc(world->entts_signatures, sizeof(Signature_t)*world->entts_signatures_len+1);
+        world->entts_signatures[world->entts_signatures_len] = new_signature;
+        // darray_push(world->entts_signatures, new_signature);
         world->entts_signatures_len++;
     }
     entities_add_entity(&world->entts_to_add, entity_id);

@@ -103,7 +103,7 @@ void process_input(Game_t *game) {
     return;
 }
 void update_game(Game_t *game, float dt) {
-    System_t *systems = game->world->systems_darr;
+    System_t *systems = game->world->systems_arr;
     movement_system_update(&systems[MOVEMENT_SYS], game->world, dt);
     animation_system_update(&systems[ANIMATION_SYS], game->world, dt);
     collision_system_update(&systems[COLLISION_SYS], game->world);
@@ -113,7 +113,7 @@ void update_game(Game_t *game, float dt) {
     return;
 }
 void render_game(Game_t *game) {
-    System_t *systems = game->world->systems_darr;
+    System_t *systems = game->world->systems_arr;
     BeginDrawing();
 
         ClearBackground(RAYWHITE);
@@ -131,26 +131,30 @@ void setup_game(Game_t *game) {
     World_t *world = game->world;
 
     for (COMPONENTS_E comp_type = 0; comp_type < NUM_COMPONENTS; comp_type++) {
-        darray_push(world->component_pools_darr, (ComponentPool_t) {0});
-        world->component_pools_darr_size++;
+        // darray_push(world->comp_pools_arr, (ComponentPool_t) {0});
+        world->comp_pools_arr = MemRealloc(world->comp_pools_arr, sizeof(ComponentPool_t)*(world->comp_pools_arr_size+1));
+        world->comp_pools_arr[world->comp_pools_arr_size] = (ComponentPool_t) {0};
+        world->comp_pools_arr_size++;
     }
     for (SYSTEMS_E sys_type=0; sys_type < NUM_SYSTEMS; sys_type++) {
-        darray_push(world->systems_darr, (System_t) {0});
-        world->systems_darr_size++;
+        // darray_push(world->systems_arr, (System_t) {0});
+        world->systems_arr = MemRealloc(world->systems_arr, sizeof(System_t)*(world->systems_arr_size+1));
+        world->systems_arr[world->systems_arr_size] = (System_t) {0};
+        world->systems_arr_size++;
     }
 
-    world->component_pools_darr[LOGGING_COMP] = init_logging_comp_pool();
-    world->component_pools_darr[TRANSFORM_COMP] = init_transform_comp_pool();
-    world->component_pools_darr[RIGIDBODY_COMP] = init_rigidbody_comp_pool();
-    world->component_pools_darr[SPRITE_COMP] = init_sprite_comp_pool();
-    world->component_pools_darr[ANIMATION_COMP] = init_animation_comp_pool();
-    world->component_pools_darr[BOXCOLLIDER_COMP] = init_boxcollider_comp_pool();
+    world->comp_pools_arr[LOGGING_COMP] = init_logging_comp_pool();
+    world->comp_pools_arr[TRANSFORM_COMP] = init_transform_comp_pool();
+    world->comp_pools_arr[RIGIDBODY_COMP] = init_rigidbody_comp_pool();
+    world->comp_pools_arr[SPRITE_COMP] = init_sprite_comp_pool();
+    world->comp_pools_arr[ANIMATION_COMP] = init_animation_comp_pool();
+    world->comp_pools_arr[BOXCOLLIDER_COMP] = init_boxcollider_comp_pool();
 
-    world->systems_darr[MOVEMENT_SYS] = init_movement_system();
-    world->systems_darr[RENDER_SYS] = init_render_system();
-    world->systems_darr[ANIMATION_SYS] = init_animation_system();
-    world->systems_darr[COLLISION_SYS] = init_collision_system();
-    world->systems_darr[RENDERCOLLIDER_SYS] = init_render_system();
+    world->systems_arr[MOVEMENT_SYS] = init_movement_system();
+    world->systems_arr[RENDER_SYS] = init_render_system();
+    world->systems_arr[ANIMATION_SYS] = init_animation_system();
+    world->systems_arr[COLLISION_SYS] = init_collision_system();
+    world->systems_arr[RENDERCOLLIDER_SYS] = init_render_system();
 
     game_load_lvl(game, 0);
 

@@ -6,7 +6,6 @@
 
 #include <raylib.h>
 #include "bitmap_macros/bitmap_macros.h"
-#include "darray/darray.h"
 #include "log_dot_c/log.h"
 
 
@@ -198,16 +197,15 @@ void destroy_world(World_t *world) {
     destroy_entities(&world->entts_free_ids);
     log_info("freed all entities in the world struct");
 
-    for (int i=0; i<darray_size(world->systems_darr); i++) {
-
-        destroy_entities(&world->systems_darr[i].entities);
+    for (int i=0; i<world->systems_arr_size; i++) {
+        destroy_entities(&world->systems_arr[i].entities);
     }
-    darray_free(world->systems_darr);
-    for (int i=0; i<darray_size(world->component_pools_darr); i++) {
-
-        destroy_pool_data(&world->component_pools_darr[i]);
+    MemFree(world->systems_arr);
+    for (int i=0; i<world->comp_pools_arr_size; i++) {
+        destroy_pool_data(&world->comp_pools_arr[i]);
     }
-    darray_free(world->component_pools_darr);
+    MemFree(world->comp_pools_arr);
+
     if (world->entts_signatures_len != 0) {
         MemFree(world->entts_signatures);
         log_info("freed component signatures in the world");
@@ -231,9 +229,8 @@ int16_t world_create_entity(World_t *world) {
 
     while (entity_id >= world->entts_signatures_len) {
         Signature_t new_signature = {0};
-        world->entts_signatures = MemRealloc(world->entts_signatures, sizeof(Signature_t)*world->entts_signatures_len+1);
+        world->entts_signatures = MemRealloc(world->entts_signatures, sizeof(Signature_t)*(world->entts_signatures_len+1));
         world->entts_signatures[world->entts_signatures_len] = new_signature;
-        // darray_push(world->entts_signatures, new_signature);
         world->entts_signatures_len++;
     }
     entities_add_entity(&world->entts_to_add, entity_id);
@@ -252,7 +249,7 @@ void world_set_component_to_entity(World_t *world, int16_t entt_id, int comp_typ
         return;
     }
     BITSET(world->entts_signatures[entt_id].signature, comp_type);
-    world->component_pools_darr[comp_type].set_comp(&world->component_pools_darr[comp_type], entt_id, comp);
+    world->comp_pools_arr[comp_type].set_comp(&world->comp_pools_arr[comp_type], entt_id, comp);
 
     return;
 }
@@ -263,7 +260,7 @@ void *world_get_component_of_entity(World_t *world, int16_t entt_id, int comp_ty
 
     Signature_t entt_signature = world->entts_signatures[entt_id];
     if (BITTEST(entt_signature.signature, comp_type)) {
-        ComponentPool_t *comp_pool = &world->component_pools_darr[comp_type];
+        ComponentPool_t *comp_pool = &world->comp_pools_arr[comp_type];
         return comp_pool->get_comp(comp_pool, entt_id);
     }
 
@@ -273,7 +270,7 @@ void world_remove_component_from_entity(World_t *world, int16_t entt_id, int com
     log_info("removing %i component from entity %i", comp_type, entt_id);
 
     BITCLEAR(world->entts_signatures[entt_id].signature, comp_type);
-    ComponentPool_t *comp_pool = &world->component_pools_darr[comp_type];
+    ComponentPool_t *comp_pool = &world->comp_pools_arr[comp_type];
     comp_pool->remove_comp(comp_pool, entt_id);
 
     return;
@@ -287,27 +284,27 @@ bool world_entity_has_component(World_t *world, int16_t entt_id, int comp_type) 
 void world_remove_system(World_t *world, int system_to_remove) {
     log_info("removing %i system from world");
 
-    world->systems_darr[system_to_remove] = (System_t) {0};
+    world->systems_arr[system_to_remove] = (System_t) {0};
 
     return;
 }
 bool world_has_system(World_t *world, int system_to_check) {
     // log_info("testing system %i", system_to_check);
 
-    return world->systems_darr[system_to_check].is_system_initialized;
+    return world->systems_arr[system_to_check].is_system_initialized;
 }
 void world_add_entity_to_systems(World_t *world, int16_t entt_id) {
     // log_info("adding entity %i to systems", entt_id);
-    for (int i=0; i<darray_size(world->systems_darr); i++) {
+    for (int i=0; i<world->systems_arr_size; i++) {
         if (!world_has_system(world, i)) {
             continue;
         }
-        Signature_t system_required_signature = world->systems_darr[i].requirement;
+        Signature_t system_required_signature = world->systems_arr[i].requirement;
         Signature_t entity_signature = world->entts_signatures[entt_id];
 
         bool is_entt_added_to_sys = false;
 
-        for (int16_t j=0; j<darray_size(world->component_pools_darr); j++) {
+        for (int16_t j=0; j<world->comp_pools_arr_size; j++) {
             bool is_component_required_in_sys = BITTEST(system_required_signature.signature, j);
             bool is_component_turned_on_in_entt = BITTEST(entity_signature.signature, j);
 
@@ -321,7 +318,7 @@ void world_add_entity_to_systems(World_t *world, int16_t entt_id) {
             }
         }
         if (is_entt_added_to_sys) {
-            system_add_entity(&world->systems_darr[i], entt_id);
+            system_add_entity(&world->systems_arr[i], entt_id);
             // log_info("entity %i added to system %i", entt_id, i);
         }
     }
@@ -330,11 +327,11 @@ void world_add_entity_to_systems(World_t *world, int16_t entt_id) {
 }
 void world_remove_entity_from_systems(World_t *world, int16_t entt_id) {
     log_info("removing entity %i from systems", entt_id);
-    for (int i=0; i<darray_size(world->systems_darr); i++) {
+    for (int i=0; i<world->systems_arr_size; i++) {
         if (!world_has_system(world, i)) {
             continue;
         }
-        system_remove_entity(&world->systems_darr[i], entt_id);
+        system_remove_entity(&world->systems_arr[i], entt_id);
     }
 
     return;

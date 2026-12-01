@@ -52,10 +52,10 @@ typedef struct World_t {
     Signature_t *entts_signatures;
     int16_t entts_signatures_len;
 
-    ComponentPool_t *component_pools_darr;
-    int component_pools_darr_size;
-    System_t *systems_darr;
-    int systems_darr_size;
+    ComponentPool_t *comp_pools_arr;
+    int comp_pools_arr_size;
+    System_t *systems_arr;
+    int systems_arr_size;
 
     bool is_world_initialized;
 } World_t;

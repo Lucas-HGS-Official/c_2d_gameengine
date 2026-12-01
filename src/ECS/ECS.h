@@ -69,7 +69,7 @@ System_t init_system(int *comp_arr, int comp_arr_len);
 World_t *world_create_world(void);
 void destroy_world(World_t *world);
 
-int world_create_new_comp_pool(World_t *world, ComponentPool_t (*init_comp_pool_func)(void), uint16_t comp_pool_id);
+int world_create_new_comp_pool(World_t *world, ComponentPool_t (*init_comp_pool_func)(void), int16_t comp_pool_id);
 int world_create_new_system(World_t *world, System_t (*init_system_func)(void), int16_t system_id);
 
 int16_t world_create_entity(World_t *world);

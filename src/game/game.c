@@ -129,7 +129,6 @@ void render_game(Game_t *game) {
 
 void setup_game(Game_t *game) {
     World_t *world = game->world;
-    Game_Entts_t *ids = game->game_entts;
 
     world_create_new_comp_pool(world, &init_logging_comp_pool, LOGGING_COMP);
     world_create_new_comp_pool(world, &init_transform_comp_pool, TRANSFORM_COMP);

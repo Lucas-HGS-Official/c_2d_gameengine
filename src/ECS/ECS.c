@@ -217,15 +217,19 @@ void destroy_world(World_t *world) {
     return;
 }
 
-int world_create_new_comp_pool(World_t *world, ComponentPool_t (*init_comp_pool_func)(void), uint16_t comp_pool_id) {
-    if (comp_pool_id >= world->comp_pools_size) {
-        world->comp_pools_size = comp_pool_id;
-        world->comp_pools_size++;
+int world_create_new_comp_pool(World_t *world, ComponentPool_t (*init_comp_pool_func)(void), int16_t comp_pool_id) {
+    if (comp_pool_id < world->comp_pools_size && comp_pool_id > 0) {
+        world->comp_pools[comp_pool_id] = init_comp_pool_func();
+
+        return comp_pool_id;
     }
-    int new_pool_id = world->comp_pools_size;
-    world->comp_pools = MemRealloc(world->comp_pools, sizeof(ComponentPool_t)*(new_pool_id));
-    new_pool_id = comp_pool_id+1;
-    world->comp_pools[new_pool_id-1] = init_comp_pool_func();
+    if (comp_pool_id > world->comp_pools_size) {
+        world->comp_pools_size = comp_pool_id;
+    }
+    size_t new_size = sizeof(ComponentPool_t)*(world->comp_pools_size+1);
+    world->comp_pools = MemRealloc(world->comp_pools, new_size);
+    world->comp_pools[world->comp_pools_size] = init_comp_pool_func();
+    world->comp_pools_size++;
 
     return world->comp_pools_size-1;
 }
@@ -239,7 +243,8 @@ int world_create_new_system(World_t *world, System_t (*init_system_func)(void), 
     if (system_id > world->systems_size) {
         world->systems_size = system_id;
     }
-    world->systems = MemRealloc(world->systems, sizeof(System_t)*(world->systems_size+1));
+    size_t new_size = sizeof(System_t)*(world->systems_size+1);
+    world->systems = MemRealloc(world->systems, new_size);
     world->systems[world->systems_size] = init_system_func();
     world->systems_size++;
 

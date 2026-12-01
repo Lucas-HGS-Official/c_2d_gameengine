@@ -49,14 +49,22 @@ void destroy_entities(Entities_t *entity) {
         return;
     }
     if (entity->length>0) {
-        darray_free(entity->id_list);
+        MemFree(entity->id_list);
         log_info("freed all entities");
     }
 
     return;
 }
 void entities_add_entity(Entities_t *entity, int16_t id) {
-    darray_push(entity->id_list, id);
+    for (int16_t i=0; i<entity->length; i++) {
+        if (entity->id_list[i] < 0) {
+            entity->id_list[i] = id;
+
+            return;
+        }
+    }
+    entity->id_list = MemRealloc(entity->id_list, sizeof(int16_t)*(entity->length + 1));
+    entity->id_list[entity->length] = id;
     entity->length++;
     // log_info("entity %i added", id);
 

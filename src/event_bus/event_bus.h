@@ -1,7 +1,16 @@
 #pragma once
 
-typedef struct EventBus_t {
 
+#define MAX_EVENTS 32
+
+typedef enum EVENTS_E {
+
+    NUM_EVENTS,
+} EVENTS_E;
+
+
+typedef struct EventBus_t {
+    void *event_listeners[MAX_EVENTS];
 } EventBus_t;
 
 

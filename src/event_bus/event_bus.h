@@ -11,7 +11,7 @@ typedef enum EVENTS_E {
 
 
 typedef struct EventCallack_t {
-    void (*list)(int n_args, ...);
+    void (**list)(int n_args, ...);
     int len;
 } EventCallack_t;
 

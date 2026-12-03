@@ -11,13 +11,12 @@ typedef enum EVENTS_E {
 
 
 typedef struct EventCallack_t {
-    void (**list)(int n_args, ...);
-    int len;
+    void (*callback)(int n_args, ...);
 } EventCallack_t;
 
 
 typedef struct EventBus_t {
-    EventCallack_t event_listeners[MAX_EVENTS];
+    EventCallack_t *event_listeners[MAX_EVENTS];
 } EventBus_t;
 
 

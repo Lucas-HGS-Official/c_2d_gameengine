@@ -1,5 +1,6 @@
 #pragma once
 
+#include <stdarg.h>
 
 #define MAX_EVENTS 32
 
@@ -10,7 +11,8 @@ typedef enum EVENTS_E {
 
 
 typedef struct EventCallack_t {
-    EVENTS_E event_type;
+    void (*list)(int n_args, ...);
+    int len;
 } EventCallack_t;
 
 

@@ -9,8 +9,13 @@ typedef enum EVENTS_E {
 } EVENTS_E;
 
 
+typedef struct EventCallack_t {
+    EVENTS_E event_type;
+} EventCallack_t;
+
+
 typedef struct EventBus_t {
-    void *event_listeners[MAX_EVENTS];
+    EventCallack_t event_listeners[MAX_EVENTS];
 } EventBus_t;
 
 

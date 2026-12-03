@@ -201,11 +201,11 @@ void destroy_world(World_t *world) {
     for (int i=0; i<world->systems_size; i++) {
         destroy_entities(&world->systems[i].entities);
     }
-    MemFree(world->systems);
+    // MemFree(world->systems);
     for (int i=0; i<world->comp_pools_size; i++) {
         destroy_pool_data(&world->comp_pools[i]);
     }
-    MemFree(world->comp_pools);
+    // MemFree(world->comp_pools);
 
     if (world->signatures_len != 0) {
         MemFree(world->signatures);
@@ -341,7 +341,7 @@ void world_add_entity_to_systems(World_t *world, int16_t entt_id) {
 
         bool is_entt_added_to_sys = false;
 
-        for (int16_t j=0; j<world->comp_pools_size; j++) {
+        for (int16_t j=0; j<MAX_COMPONENTS; j++) {
             bool is_component_required_in_sys = BITTEST(system_required_signature.signature, j);
             bool is_component_turned_on_in_entt = BITTEST(entity_signature.signature, j);
 

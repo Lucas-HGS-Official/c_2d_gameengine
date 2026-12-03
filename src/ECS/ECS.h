@@ -52,9 +52,9 @@ typedef struct World_t {
     Signature_t *signatures;
     int16_t signatures_len;
 
-    ComponentPool_t *comp_pools;
+    ComponentPool_t comp_pools[MAX_COMPONENTS];
     int comp_pools_size;
-    System_t *systems;
+    System_t systems[MAX_SYSTEMS];
     int systems_size;
 
     bool is_world_initialized;

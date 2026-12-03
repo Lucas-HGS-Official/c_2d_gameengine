@@ -129,20 +129,23 @@ void render_game(Game_t *game) {
 
 void setup_game(Game_t *game) {
     World_t *world = game->world;
+    ComponentPool_t *comp_pools = world->comp_pools;
+    System_t *systems = world->systems;
 
-    world_create_new_comp_pool(world, &init_logging_comp_pool, LOGGING_COMP);
-    world_create_new_comp_pool(world, &init_transform_comp_pool, TRANSFORM_COMP);
-    world_create_new_comp_pool(world, &init_rigidbody_comp_pool, RIGIDBODY_COMP);
-    world_create_new_comp_pool(world, &init_sprite_comp_pool, SPRITE_COMP);
-    world_create_new_comp_pool(world, &init_animation_comp_pool, ANIMATION_COMP);
-    world_create_new_comp_pool(world, &init_boxcollider_comp_pool, BOXCOLLIDER_COMP);
+    comp_pools[LOGGING_COMP] = init_logging_comp_pool();
+    comp_pools[TRANSFORM_COMP] = init_transform_comp_pool();
+    comp_pools[RIGIDBODY_COMP] = init_rigidbody_comp_pool();
+    comp_pools[SPRITE_COMP] = init_sprite_comp_pool();
+    comp_pools[ANIMATION_COMP] = init_animation_comp_pool();
+    comp_pools[BOXCOLLIDER_COMP] = init_boxcollider_comp_pool();
+    world->comp_pools_size = NUM_COMPONENTS;
 
-    world_create_new_system(world, &init_movement_system, MOVEMENT_SYS);
-    world_create_new_system(world, &init_render_system, RENDER_SYS);
-    world_create_new_system(world, &init_animation_system, ANIMATION_SYS);
-    world_create_new_system(world, &init_collision_system, COLLISION_SYS);
-    world_create_new_system(world, &init_rendercollider_system, RENDERCOLLIDER_SYS);
-
+    systems[MOVEMENT_SYS] = init_movement_system();
+    systems[RENDER_SYS] = init_render_system();
+    systems[ANIMATION_SYS] = init_animation_system();
+    systems[COLLISION_SYS] = init_collision_system();
+    systems[RENDERCOLLIDER_SYS] = init_rendercollider_system();
+    world->systems_size = NUM_SYSTEMS;
 
     game_load_lvl(game, 0);
 

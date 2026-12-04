@@ -7,6 +7,7 @@
 #include "log_dot_c/log.h"
 
 #include "ECS.h"
+#include "event_bus.h"
 #include "../game/game.h"
 #include "base_system.h"
 #include "logging_comp.h"
@@ -21,7 +22,7 @@ System_t init_collision_system(void) {
 
     return new_collision_system;
 }
-void collision_system_update(System_t *collision_system, World_t *world) {
+void collision_system_update(System_t *collision_system, Game_t *game, World_t *world) {
     int16_t n_entitites = collision_system->entities.length;
     for (int16_t i=0; i<n_entitites; i++) {
         int16_t entt_id = collision_system->entities.id_list[i];
@@ -66,9 +67,16 @@ void collision_system_update(System_t *collision_system, World_t *world) {
             is_colliding = CheckCollisionRecs(collision_box_entt, collided_box_entt);
             if (is_colliding) {
                 collided_entt = entt_collision_check_id;
-                world_kill_entity(world, collided_entt);
-                world_kill_entity(world, entt_id);
-                log_info("entity %i is colliding with entity %i", entt_id, collided_entt);
+
+                log_info("the world is initilized %i", world->is_world_initialized);
+
+                log_info("entity %i", entt_id);
+
+                log_info("entity %i", collided_entt);
+                emit_event(game->event_bus, COLLISION_EVENT, 3, world, entt_id, collided_entt);
+                // world_kill_entity(world, collided_entt);
+                // world_kill_entity(world, entt_id);
+                // log_info("entity %i is colliding with entity %i", entt_id, collided_entt);
             }
         }
 

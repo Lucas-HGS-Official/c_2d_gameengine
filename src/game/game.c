@@ -25,6 +25,8 @@
 #include "sprite_comp.h"
 #include "transform_comp.h"
 
+#include "collision_event.h"
+
 
 struct Game_Entts_t {
     int16_t *tile_darr;
@@ -111,7 +113,7 @@ void update_game(Game_t *game, float dt) {
     System_t *systems = game->world->systems;
     movement_system_update(&systems[MOVEMENT_SYS], game->world, dt);
     animation_system_update(&systems[ANIMATION_SYS], game->world, dt);
-    collision_system_update(&systems[COLLISION_SYS], game->world);
+    collision_system_update(&systems[COLLISION_SYS], game, game->world);
 
     world_update(game->world);
 
@@ -193,6 +195,8 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     world_set_component_to_entity(world, entts->tank, TRANSFORM_COMP, &tank_transform);
     world_set_component_to_entity(world, entts->tank, SPRITE_COMP, &tank_sprite);
     world_set_component_to_entity(world, entts->tank, BOXCOLLIDER_COMP, &tank_boxcollider);
+    EventCallack_t collision_callback = { .callback = &collision_event_callback };
+    subscribe_to_event(game->event_bus, COLLISION_EVENT, collision_callback);
 
 
     Logging_Comp_t chopper_logging = true;

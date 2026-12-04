@@ -7,7 +7,7 @@
 
 
 typedef struct EventCallack_t {
-    void (*callback)(int, va_list);
+    void (*callback)(int, ...);
 } EventCallack_t;
 
 

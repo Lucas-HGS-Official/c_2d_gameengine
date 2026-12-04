@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "collision_event.h"
 #include "log_dot_c/log.h"
 
 #include "ECS.h"
@@ -68,15 +69,12 @@ void collision_system_update(System_t *collision_system, Game_t *game, World_t *
             if (is_colliding) {
                 collided_entt = entt_collision_check_id;
 
-                log_info("the world is initilized %i", world->is_world_initialized);
+                Collision_Event_t collision_event = {
+                    .a=entt_id,
+                    .b=collided_entt,
+                };
 
-                log_info("entity %i", entt_id);
-
-                log_info("entity %i", collided_entt);
-                emit_event(game->event_bus, COLLISION_EVENT, 3, world, entt_id, collided_entt);
-                // world_kill_entity(world, collided_entt);
-                // world_kill_entity(world, entt_id);
-                // log_info("entity %i is colliding with entity %i", entt_id, collided_entt);
+                emit_event(world, game->event_bus, COLLISION_EVENT, &collision_event);
             }
         }
 

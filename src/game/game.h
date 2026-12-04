@@ -7,6 +7,7 @@
 
 #include "../ECS/ECS.h"
 #include "assets_manager.h"
+#include "event_bus.h"
 
 
 typedef enum TEXTURES_E {
@@ -40,6 +41,12 @@ typedef enum SYSTEMS_E {
     NUM_SYSTEMS,
 } SYSTEMS_E;
 
+typedef enum EVENTS_E {
+    COLLISION_EVENT,
+
+    NUM_EVENTS,
+} EVENTS_E;
+
 typedef enum LEVELS_E {
     NUM_LVLS,
 } LEVELS_E ;
@@ -55,6 +62,7 @@ typedef struct Game_t {
     Game_Entts_t *game_entts;
     World_t *world;
     AssetsManager_t *assets_manager;
+    EventBus_t *event_bus;
     char *title;
     bool is_running;
     bool is_debugging;

@@ -6,6 +6,7 @@
 #include <raylib.h>
 #include <raymath.h>
 #include "darray/darray.h"
+#include "event_bus.h"
 #include "log_dot_c/log.h"
 
 #include "../ECS/ECS.h"
@@ -60,6 +61,7 @@ Game_t *create_game() {
 
     game->world = world_create_world();
     game->assets_manager = init_assets_manager();
+    game->event_bus = create_eventbus();
 
     return game;
 }
@@ -83,6 +85,9 @@ void destroy_game(Game_t *game) {
     if (game->game_entts->is_game_entts_initialized) {
         darray_free(game->game_entts->tile_darr);
         MemFree(game->game_entts);
+    }
+    if (game->event_bus->is_eventbus_initialized) {
+        destroy_eventbus(game->event_bus);
     }
     if (IsWindowReady()) {
         CloseWindow();

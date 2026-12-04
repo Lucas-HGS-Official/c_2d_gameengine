@@ -12,6 +12,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/main.c"
@@ -33,6 +34,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/game/game.c"
@@ -54,6 +56,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "libs/log_dot_c/log.c"
@@ -75,6 +78,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "libs/darray/darray.c"
@@ -96,6 +100,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/systems/animation_system.c"
@@ -117,6 +122,29 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
+      "-o",
+      "game_engine",
+      "src/systems/collision_system.c"
+    ],
+    "directory": "/home/lhgs/dev/C/c_2d_gameengine",
+    "file": "/home/lhgs/dev/C/c_2d_gameengine/src/systems/collision_system.c",
+    "output": "/home/lhgs/dev/C/c_2d_gameengine/game_engine"
+  },
+  {
+    "arguments": [
+      "/usr/bin/clang",
+      "-c",
+      "-std=c99",
+      "-Wextra",
+      "-Wall",
+      "-Wfatal-errors",
+      "-I./libs/",
+      "-I./src/components/",
+      "-I./src/ECS",
+      "-I./src/systems/",
+      "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/systems/movement_system.c"
@@ -138,6 +166,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/systems/render_system.c"
@@ -159,6 +188,29 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
+      "-o",
+      "game_engine",
+      "src/systems/rendercollider_system.c"
+    ],
+    "directory": "/home/lhgs/dev/C/c_2d_gameengine",
+    "file": "/home/lhgs/dev/C/c_2d_gameengine/src/systems/rendercollider_system.c",
+    "output": "/home/lhgs/dev/C/c_2d_gameengine/game_engine"
+  },
+  {
+    "arguments": [
+      "/usr/bin/clang",
+      "-c",
+      "-std=c99",
+      "-Wextra",
+      "-Wall",
+      "-Wfatal-errors",
+      "-I./libs/",
+      "-I./src/components/",
+      "-I./src/ECS",
+      "-I./src/systems/",
+      "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/ECS/ECS.c"
@@ -180,6 +232,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/components/animation_comp.c"
@@ -201,6 +254,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/components/boxcollider_comp.c"
@@ -222,6 +276,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/components/logging_comp.c"
@@ -243,6 +298,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/components/rigidbody_comp.c"
@@ -264,6 +320,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/components/sprite_comp.c"
@@ -285,6 +342,7 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/components/transform_comp.c"
@@ -306,12 +364,35 @@
       "-I./src/ECS",
       "-I./src/systems/",
       "-I./src/assets_manager",
+      "-I./src/event_bus",
       "-o",
       "game_engine",
       "src/assets_manager/assets_manager.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/assets_manager/assets_manager.c",
+    "output": "/home/lhgs/dev/C/c_2d_gameengine/game_engine"
+  },
+  {
+    "arguments": [
+      "/usr/bin/clang",
+      "-c",
+      "-std=c99",
+      "-Wextra",
+      "-Wall",
+      "-Wfatal-errors",
+      "-I./libs/",
+      "-I./src/components/",
+      "-I./src/ECS",
+      "-I./src/systems/",
+      "-I./src/assets_manager",
+      "-I./src/event_bus",
+      "-o",
+      "game_engine",
+      "src/event_bus/event_bus.c"
+    ],
+    "directory": "/home/lhgs/dev/C/c_2d_gameengine",
+    "file": "/home/lhgs/dev/C/c_2d_gameengine/src/event_bus/event_bus.c",
     "output": "/home/lhgs/dev/C/c_2d_gameengine/game_engine"
   },
   {
@@ -359,6 +440,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -385,12 +468,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/main-e165f3.o",
+      "/tmp/main-5b2674.o",
       "src/main.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/main.c",
-    "output": "/tmp/main-e165f3.o"
+    "output": "/tmp/main-5b2674.o"
   },
   {
     "arguments": [
@@ -437,6 +520,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -463,12 +548,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/game-fff2c6.o",
+      "/tmp/game-1b3287.o",
       "src/game/game.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/game/game.c",
-    "output": "/tmp/game-fff2c6.o"
+    "output": "/tmp/game-1b3287.o"
   },
   {
     "arguments": [
@@ -515,6 +600,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -541,12 +628,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/log-b919d7.o",
+      "/tmp/log-a92d63.o",
       "libs/log_dot_c/log.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/libs/log_dot_c/log.c",
-    "output": "/tmp/log-b919d7.o"
+    "output": "/tmp/log-a92d63.o"
   },
   {
     "arguments": [
@@ -593,6 +680,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -619,12 +708,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/darray-804d28.o",
+      "/tmp/darray-a3733c.o",
       "libs/darray/darray.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/libs/darray/darray.c",
-    "output": "/tmp/darray-804d28.o"
+    "output": "/tmp/darray-a3733c.o"
   },
   {
     "arguments": [
@@ -671,6 +760,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -697,12 +788,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/animation_system-e74778.o",
+      "/tmp/animation_system-537649.o",
       "src/systems/animation_system.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/systems/animation_system.c",
-    "output": "/tmp/animation_system-e74778.o"
+    "output": "/tmp/animation_system-537649.o"
   },
   {
     "arguments": [
@@ -749,6 +840,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -775,12 +868,92 @@
       "-x",
       "c",
       "-o",
-      "/tmp/movement_system-ecd5ea.o",
+      "/tmp/collision_system-f1aa47.o",
+      "src/systems/collision_system.c"
+    ],
+    "directory": "/home/lhgs/dev/C/c_2d_gameengine",
+    "file": "/home/lhgs/dev/C/c_2d_gameengine/src/systems/collision_system.c",
+    "output": "/tmp/collision_system-f1aa47.o"
+  },
+  {
+    "arguments": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-cc1",
+      "-triple",
+      "x86_64-pc-linux-gnu",
+      "-emit-obj",
+      "-mrelax-all",
+      "-dumpdir",
+      "game_engine-",
+      "-disable-free",
+      "-clear-ast-before-backend",
+      "-disable-llvm-verifier",
+      "-discard-value-names",
+      "-main-file-name",
+      "-mrelocation-model",
+      "pic",
+      "-pic-level",
+      "2",
+      "-pic-is-pie",
+      "-mframe-pointer=all",
+      "-fmath-errno",
+      "-ffp-contract=on",
+      "-fno-rounding-math",
+      "-mconstructor-aliases",
+      "-funwind-tables=2",
+      "-target-cpu",
+      "x86-64",
+      "-tune-cpu",
+      "generic",
+      "-debugger-tuning=gdb",
+      "-fdebug-compilation-dir=/home/lhgs/dev/C/c_2d_gameengine",
+      "-fcoverage-compilation-dir=/home/lhgs/dev/C/c_2d_gameengine",
+      "-resource-dir",
+      "/usr/lib/llvm-18/lib/clang/18",
+      "-I",
+      "./libs/",
+      "-I",
+      "./src/components/",
+      "-I",
+      "./src/ECS",
+      "-I",
+      "./src/systems/",
+      "-I",
+      "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
+      "-internal-isystem",
+      "/usr/lib/llvm-18/lib/clang/18/include",
+      "-internal-isystem",
+      "/usr/local/include",
+      "-internal-isystem",
+      "/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include",
+      "-internal-externc-isystem",
+      "/usr/include/x86_64-linux-gnu",
+      "-internal-externc-isystem",
+      "/include",
+      "-internal-externc-isystem",
+      "/usr/include",
+      "-Wextra",
+      "-Wall",
+      "-Wfatal-errors",
+      "-std=c99",
+      "-ferror-limit",
+      "19",
+      "-fgnuc-version=4.2.1",
+      "-fskip-odr-check-in-gmf",
+      "-fcolor-diagnostics",
+      "-faddrsig",
+      "-D__GCC_HAVE_DWARF2_CFI_ASM=1",
+      "-x",
+      "c",
+      "-o",
+      "/tmp/movement_system-029647.o",
       "src/systems/movement_system.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/systems/movement_system.c",
-    "output": "/tmp/movement_system-ecd5ea.o"
+    "output": "/tmp/movement_system-029647.o"
   },
   {
     "arguments": [
@@ -827,6 +1000,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -853,12 +1028,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/render_system-c2cb79.o",
+      "/tmp/render_system-c964e6.o",
       "src/systems/render_system.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/systems/render_system.c",
-    "output": "/tmp/render_system-c2cb79.o"
+    "output": "/tmp/render_system-c964e6.o"
   },
   {
     "arguments": [
@@ -905,6 +1080,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -931,12 +1108,92 @@
       "-x",
       "c",
       "-o",
-      "/tmp/ECS-7d113e.o",
+      "/tmp/rendercollider_system-516a12.o",
+      "src/systems/rendercollider_system.c"
+    ],
+    "directory": "/home/lhgs/dev/C/c_2d_gameengine",
+    "file": "/home/lhgs/dev/C/c_2d_gameengine/src/systems/rendercollider_system.c",
+    "output": "/tmp/rendercollider_system-516a12.o"
+  },
+  {
+    "arguments": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-cc1",
+      "-triple",
+      "x86_64-pc-linux-gnu",
+      "-emit-obj",
+      "-mrelax-all",
+      "-dumpdir",
+      "game_engine-",
+      "-disable-free",
+      "-clear-ast-before-backend",
+      "-disable-llvm-verifier",
+      "-discard-value-names",
+      "-main-file-name",
+      "-mrelocation-model",
+      "pic",
+      "-pic-level",
+      "2",
+      "-pic-is-pie",
+      "-mframe-pointer=all",
+      "-fmath-errno",
+      "-ffp-contract=on",
+      "-fno-rounding-math",
+      "-mconstructor-aliases",
+      "-funwind-tables=2",
+      "-target-cpu",
+      "x86-64",
+      "-tune-cpu",
+      "generic",
+      "-debugger-tuning=gdb",
+      "-fdebug-compilation-dir=/home/lhgs/dev/C/c_2d_gameengine",
+      "-fcoverage-compilation-dir=/home/lhgs/dev/C/c_2d_gameengine",
+      "-resource-dir",
+      "/usr/lib/llvm-18/lib/clang/18",
+      "-I",
+      "./libs/",
+      "-I",
+      "./src/components/",
+      "-I",
+      "./src/ECS",
+      "-I",
+      "./src/systems/",
+      "-I",
+      "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
+      "-internal-isystem",
+      "/usr/lib/llvm-18/lib/clang/18/include",
+      "-internal-isystem",
+      "/usr/local/include",
+      "-internal-isystem",
+      "/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include",
+      "-internal-externc-isystem",
+      "/usr/include/x86_64-linux-gnu",
+      "-internal-externc-isystem",
+      "/include",
+      "-internal-externc-isystem",
+      "/usr/include",
+      "-Wextra",
+      "-Wall",
+      "-Wfatal-errors",
+      "-std=c99",
+      "-ferror-limit",
+      "19",
+      "-fgnuc-version=4.2.1",
+      "-fskip-odr-check-in-gmf",
+      "-fcolor-diagnostics",
+      "-faddrsig",
+      "-D__GCC_HAVE_DWARF2_CFI_ASM=1",
+      "-x",
+      "c",
+      "-o",
+      "/tmp/ECS-f0a244.o",
       "src/ECS/ECS.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/ECS/ECS.c",
-    "output": "/tmp/ECS-7d113e.o"
+    "output": "/tmp/ECS-f0a244.o"
   },
   {
     "arguments": [
@@ -983,6 +1240,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -1009,12 +1268,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/animation_comp-ac9a2b.o",
+      "/tmp/animation_comp-97ab70.o",
       "src/components/animation_comp.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/components/animation_comp.c",
-    "output": "/tmp/animation_comp-ac9a2b.o"
+    "output": "/tmp/animation_comp-97ab70.o"
   },
   {
     "arguments": [
@@ -1061,6 +1320,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -1087,12 +1348,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/boxcollider_comp-be9392.o",
+      "/tmp/boxcollider_comp-0d04b6.o",
       "src/components/boxcollider_comp.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/components/boxcollider_comp.c",
-    "output": "/tmp/boxcollider_comp-be9392.o"
+    "output": "/tmp/boxcollider_comp-0d04b6.o"
   },
   {
     "arguments": [
@@ -1139,6 +1400,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -1165,12 +1428,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/logging_comp-dae8a0.o",
+      "/tmp/logging_comp-abaf52.o",
       "src/components/logging_comp.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/components/logging_comp.c",
-    "output": "/tmp/logging_comp-dae8a0.o"
+    "output": "/tmp/logging_comp-abaf52.o"
   },
   {
     "arguments": [
@@ -1217,6 +1480,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -1243,12 +1508,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/rigidbody_comp-18ad97.o",
+      "/tmp/rigidbody_comp-b73ded.o",
       "src/components/rigidbody_comp.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/components/rigidbody_comp.c",
-    "output": "/tmp/rigidbody_comp-18ad97.o"
+    "output": "/tmp/rigidbody_comp-b73ded.o"
   },
   {
     "arguments": [
@@ -1295,6 +1560,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -1321,12 +1588,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/sprite_comp-9437b0.o",
+      "/tmp/sprite_comp-ac0c87.o",
       "src/components/sprite_comp.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/components/sprite_comp.c",
-    "output": "/tmp/sprite_comp-9437b0.o"
+    "output": "/tmp/sprite_comp-ac0c87.o"
   },
   {
     "arguments": [
@@ -1373,6 +1640,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -1399,12 +1668,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/transform_comp-88764a.o",
+      "/tmp/transform_comp-4c2288.o",
       "src/components/transform_comp.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/components/transform_comp.c",
-    "output": "/tmp/transform_comp-88764a.o"
+    "output": "/tmp/transform_comp-4c2288.o"
   },
   {
     "arguments": [
@@ -1451,6 +1720,8 @@
       "./src/systems/",
       "-I",
       "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
       "-internal-isystem",
       "/usr/lib/llvm-18/lib/clang/18/include",
       "-internal-isystem",
@@ -1477,11 +1748,91 @@
       "-x",
       "c",
       "-o",
-      "/tmp/assets_manager-940822.o",
+      "/tmp/assets_manager-8e18b6.o",
       "src/assets_manager/assets_manager.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/assets_manager/assets_manager.c",
-    "output": "/tmp/assets_manager-940822.o"
+    "output": "/tmp/assets_manager-8e18b6.o"
+  },
+  {
+    "arguments": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-cc1",
+      "-triple",
+      "x86_64-pc-linux-gnu",
+      "-emit-obj",
+      "-mrelax-all",
+      "-dumpdir",
+      "game_engine-",
+      "-disable-free",
+      "-clear-ast-before-backend",
+      "-disable-llvm-verifier",
+      "-discard-value-names",
+      "-main-file-name",
+      "-mrelocation-model",
+      "pic",
+      "-pic-level",
+      "2",
+      "-pic-is-pie",
+      "-mframe-pointer=all",
+      "-fmath-errno",
+      "-ffp-contract=on",
+      "-fno-rounding-math",
+      "-mconstructor-aliases",
+      "-funwind-tables=2",
+      "-target-cpu",
+      "x86-64",
+      "-tune-cpu",
+      "generic",
+      "-debugger-tuning=gdb",
+      "-fdebug-compilation-dir=/home/lhgs/dev/C/c_2d_gameengine",
+      "-fcoverage-compilation-dir=/home/lhgs/dev/C/c_2d_gameengine",
+      "-resource-dir",
+      "/usr/lib/llvm-18/lib/clang/18",
+      "-I",
+      "./libs/",
+      "-I",
+      "./src/components/",
+      "-I",
+      "./src/ECS",
+      "-I",
+      "./src/systems/",
+      "-I",
+      "./src/assets_manager",
+      "-I",
+      "./src/event_bus",
+      "-internal-isystem",
+      "/usr/lib/llvm-18/lib/clang/18/include",
+      "-internal-isystem",
+      "/usr/local/include",
+      "-internal-isystem",
+      "/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include",
+      "-internal-externc-isystem",
+      "/usr/include/x86_64-linux-gnu",
+      "-internal-externc-isystem",
+      "/include",
+      "-internal-externc-isystem",
+      "/usr/include",
+      "-Wextra",
+      "-Wall",
+      "-Wfatal-errors",
+      "-std=c99",
+      "-ferror-limit",
+      "19",
+      "-fgnuc-version=4.2.1",
+      "-fskip-odr-check-in-gmf",
+      "-fcolor-diagnostics",
+      "-faddrsig",
+      "-D__GCC_HAVE_DWARF2_CFI_ASM=1",
+      "-x",
+      "c",
+      "-o",
+      "/tmp/event_bus-c6129d.o",
+      "src/event_bus/event_bus.c"
+    ],
+    "directory": "/home/lhgs/dev/C/c_2d_gameengine",
+    "file": "/home/lhgs/dev/C/c_2d_gameengine/src/event_bus/event_bus.c",
+    "output": "/tmp/event_bus-c6129d.o"
   }
 ]

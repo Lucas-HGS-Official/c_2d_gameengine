@@ -1,13 +1,15 @@
 #pragma once
 
+#include "ECS.h"
 #include <stdarg.h>
 #include <stdbool.h>
+
 
 #define MAX_EVENTS 32
 
 
 typedef struct EventCallack_t {
-    void (*callback)(int, ...);
+    void (*callback)(World_t *, void *);
 } EventCallack_t;
 
 
@@ -22,4 +24,4 @@ EventBus_t *create_eventbus(void);
 void destroy_eventbus(EventBus_t *event_bus);
 
 void subscribe_to_event(EventBus_t *event_bus, int event_type, EventCallack_t callback);
-void emit_event(EventBus_t *event_bus, int event_type, int n_args, ...);
+void emit_event(World_t *world, EventBus_t *event_bus, int event_type, void *event);

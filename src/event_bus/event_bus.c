@@ -1,8 +1,10 @@
 #include "event_bus.h"
 
 #include <stdarg.h>
+#include <stdint.h>
 
 #include <raylib.h>
+#include "ECS.h"
 #include "log_dot_c/log.h"
 #include "darray/darray.h"
 
@@ -29,15 +31,11 @@ void subscribe_to_event(EventBus_t *event_bus, int event_type, EventCallack_t ca
 
     return;
 }
-void emit_event(EventBus_t *event_bus, int event_type, int n_args, ...) {
+void emit_event(World_t *world, EventBus_t *event_bus, int event_type, void *event) {
     EventCallack_t *active_subs = event_bus->subscribers[event_type];
-    for (int i=darray_size(active_subs)-1; i>=0; i--) {
-        va_list args;
-        va_start(args, n_args);
-        active_subs[i].callback(n_args, args);
-        va_end(args);
 
-        active_subs[i].callback = NULL;
+    for (int i=darray_size(active_subs)-1; i>=0; i--) {
+        active_subs[i].callback(world, event);
 
         log_info("current size of subs: %i", darray_size(active_subs));
     }

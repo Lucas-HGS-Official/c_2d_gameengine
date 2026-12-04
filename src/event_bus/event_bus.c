@@ -11,12 +11,13 @@ EventBus_t *create_eventbus(void) {
     EventBus_t *new_eventbus = MemAlloc(sizeof(EventBus_t));
     *new_eventbus = (EventBus_t) {0};
 
+    new_eventbus->is_eventbus_initialized = true;
+
     return new_eventbus;
 }
 void destroy_eventbus(EventBus_t *event_bus) {
-    EventCallack_t **subscribers = event_bus->subscribers;
     for (int i=0; i < MAX_EVENTS; i++) {
-        subscribers[i]->callback = NULL;
+        darray_free(event_bus->subscribers[i]);
     }
     MemFree(event_bus);
 

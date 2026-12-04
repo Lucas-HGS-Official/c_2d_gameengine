@@ -1,13 +1,9 @@
 #pragma once
 
 #include <stdarg.h>
+#include <stdbool.h>
 
 #define MAX_EVENTS 32
-
-typedef enum EVENTS_E {
-
-    NUM_EVENTS,
-} EVENTS_E;
 
 
 typedef struct EventCallack_t {
@@ -17,6 +13,8 @@ typedef struct EventCallack_t {
 
 typedef struct EventBus_t {
     EventCallack_t *subscribers[MAX_EVENTS];
+
+    bool is_eventbus_initialized;
 } EventBus_t;
 
 

@@ -31,13 +31,14 @@ void subscribe_to_event(EventBus_t *event_bus, int event_type, EventCallack_t ca
 
     return;
 }
-void emit_event(World_t *world, EventBus_t *event_bus, int event_type, void *event) {
+void emit_event(World_t *world, EventBus_t *event_bus, int16_t emitter, int event_type, void *event) {
     EventCallack_t *active_subs = event_bus->subscribers[event_type];
 
     for (int i=darray_size(active_subs)-1; i>=0; i--) {
-        active_subs[i].callback(world, event);
-
-        log_info("current size of subs: %i", darray_size(active_subs));
+        if (active_subs[i].listener == emitter) {
+            active_subs[i].callback(world, event);
+            log_info("Emitted event type: %i, from emitter: %i", event_type, emitter);
+        }
     }
 
     return;

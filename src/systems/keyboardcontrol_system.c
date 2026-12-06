@@ -20,6 +20,9 @@ void keyboard_control_system_subscribe_to_events(EventBus_t *event_bus) {
 }
 
 static void _on_key_pressed(World_t *world, void *keypressed_event) {
+    if (!world->is_world_initialized) {
+        return;
+    }
     KeyPressed_Event_t key_pressed = *(KeyPressed_Event_t*)keypressed_event;
     log_info("Keyboard key pressed: %c", key_pressed);
 

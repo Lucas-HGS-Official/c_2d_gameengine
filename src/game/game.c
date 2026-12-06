@@ -25,6 +25,7 @@
 #include "rigidbody_comp.h"
 #include "sprite_comp.h"
 #include "transform_comp.h"
+#include "keyboardcontrol_comp.h"
 
 #include "keypressed_event.h"
 
@@ -160,6 +161,7 @@ void setup_game(Game_t *game) {
     comp_pools[SPRITE_COMP] = init_sprite_comp_pool();
     comp_pools[ANIMATION_COMP] = init_animation_comp_pool();
     comp_pools[BOXCOLLIDER_COMP] = init_boxcollider_comp_pool();
+    comp_pools[KEYBOARDCONTROL_COMP] = init_keyboard_control_comp_pool();
     world->comp_pools_size = NUM_COMPONENTS;
 
     systems[MOVEMENT_SYS] = init_movement_system();
@@ -168,6 +170,7 @@ void setup_game(Game_t *game) {
     systems[COLLISION_SYS] = init_collision_system();
     systems[RENDERCOLLIDER_SYS] = init_rendercollider_system();
     systems[DAMAGE_SYS] = init_damage_system();
+    systems[KEYBOARDCONTROL_SYS] = init_keyboard_control_system();
     world->systems_size = NUM_SYSTEMS;
 
     game_load_lvl(game, 0);
@@ -184,7 +187,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     assets_manager_add_texture(assets_manager, "assets/images/tank-panther-right.png", TANK_PANTHER_RIGHT_TEXTURE);
     assets_manager_add_texture(assets_manager, "assets/images/truck-ford-left.png", TRUCK_FORD_LEFT_TEXTURE);
     assets_manager_add_texture(assets_manager, "assets/tilemaps/jungle.png", TILESET_TEXTURE);
-    assets_manager_add_texture(assets_manager, "assets/images/chopper.png", CHOPPER_SPRITESHEET_TEXTURE);
+    assets_manager_add_texture(assets_manager, "assets/images/chopper-spritesheet.png", CHOPPER_SPRITESHEET_TEXTURE);
     assets_manager_add_texture(assets_manager, "assets/images/radar.png", RADAR_SPRITESHEET_TEXTURE);
 
 
@@ -217,7 +220,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
         .scale = 1.f,
     };
     RigidBody_Comp_t chopper_rigidbody = {
-        .velocity = (Vector2) { .x=10, .y=50 },
+        .velocity = (Vector2) { 0 },
     };
     Sprite_Comp_t chopper_sprite = {
         .texture_id = CHOPPER_SPRITESHEET_TEXTURE,
@@ -233,12 +236,19 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
         .timer = chopper_animation.frame_time,
     };
     BoxCollider_Comp_t chopper_boxcollider = chopper_sprite.rec;
+    KeyboardControl_Comp_t chopper_keyboard_control = {
+        .up_velocity.y=-50,
+        .down_velocity.y=50,
+        .left_velocity.x=-50,
+        .right_velocity.x=50,
+    };
     entts->chopper = world_create_entity(world);
     world_set_component_to_entity(world, entts->chopper, RIGIDBODY_COMP, &chopper_rigidbody);
     world_set_component_to_entity(world, entts->chopper, TRANSFORM_COMP, &chopper_transform);
     world_set_component_to_entity(world, entts->chopper, SPRITE_COMP, &chopper_sprite);
     world_set_component_to_entity(world, entts->chopper, ANIMATION_COMP, &chopper_animation);
     world_set_component_to_entity(world, entts->chopper, BOXCOLLIDER_COMP, &chopper_boxcollider);
+    world_set_component_to_entity(world, entts->chopper, KEYBOARDCONTROL_COMP, &chopper_keyboard_control);
 
 
     Transform_Comp_t radar_transform = {

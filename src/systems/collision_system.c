@@ -9,7 +9,7 @@
 #include "ECS.h"
 #include "event_bus.h"
 #include "log_dot_c/log.h"
-#include "../game/game.h"
+#include "game.h"
 
 #include "logging_comp.h"
 #include "transform_comp.h"

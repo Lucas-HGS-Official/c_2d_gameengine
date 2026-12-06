@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ECS.h"
-#include "../game/game.h"
+#include "game.h"
 
 
 System_t init_damage_system(void);

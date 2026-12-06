@@ -5,7 +5,7 @@
 #include <raylib.h>
 #include <raymath.h>
 
-#include "../ECS/ECS.h"
+#include "ECS.h"
 
 
 typedef struct RigidBody_Comp_t {

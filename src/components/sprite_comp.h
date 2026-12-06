@@ -5,8 +5,8 @@
 #include <raylib.h>
 #include <raymath.h>
 
-#include "../ECS/ECS.h"
-#include "../game/game.h"
+#include "ECS.h"
+#include "game.h"
 
 
 typedef struct Sprite_Comp_t {

@@ -5,7 +5,7 @@
 #include <raylib.h>
 #include <raymath.h>
 
-#include "../ECS/ECS.h"
+#include "ECS.h"
 
 
 typedef struct Transform_Comp_t {

@@ -8,7 +8,7 @@
 #include "log_dot_c/log.h"
 
 #include "ECS.h"
-#include "../game/game.h"
+#include "game.h"
 #include "base_system.h"
 #include "assets_manager.h"
 #include "logging_comp.h"

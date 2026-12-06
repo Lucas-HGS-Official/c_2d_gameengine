@@ -3,7 +3,7 @@ LANG_STD = -std=c99
 COMPILER_FLAGS = -Wextra -Wall -Wfatal-errors
 
 INCLUDE_PATH_LIBS = -I"./libs/"
-INCLUDE_PATH_ENGINE = -I"./src/components/" -I"./src/ECS" -I"./src/systems/" -I"./src/assets_manager/" -I"./src/event_bus/" -I"./src/events/"
+INCLUDE_PATH_ENGINE = -I"./src/components/" -I"./src/ECS" -I"./src/systems/" -I"./src/assets_manager/" -I"./src/event_bus/" -I"./src/events/" -I"./src/game/"
 INCLUDE_PATH = $(INCLUDE_PATH_LIBS) $(INCLUDE_PATH_ENGINE)
 
 SRC_FILES_LIBS = libs/log_dot_c/*.c \
@@ -12,8 +12,7 @@ SRC_FILES_ENGINE = src/systems/*.c \
 				   src/ECS/*.c \
 				   src/components/*.c \
 				   src/assets_manager/*.c \
-				   src/event_bus/*.c \
-				   src/events/*.c
+				   src/event_bus/*.c
 SRC_FILES = src/*.c \
 			src/game/*.c \
 			$(SRC_FILES_LIBS) \

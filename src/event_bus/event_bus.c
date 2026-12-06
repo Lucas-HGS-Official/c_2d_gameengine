@@ -18,10 +18,18 @@ EventBus_t *create_eventbus(void) {
     return new_eventbus;
 }
 void destroy_eventbus(EventBus_t *event_bus) {
-    for (int i=0; i < MAX_EVENTS; i++) {
-        darray_free(event_bus->subscribers[i]);
-    }
+    event_bus_reset(event_bus);
     MemFree(event_bus);
+
+    return;
+}
+
+void event_bus_reset(EventBus_t *event_bus) {
+    for (int i=0; i < MAX_EVENTS; i++) {
+        if (darray_size(event_bus->subscribers[i]) > 0) {
+            darray_free(event_bus->subscribers[i]);
+        }
+    }
 
     return;
 }
@@ -31,15 +39,14 @@ void subscribe_to_event(EventBus_t *event_bus, int event_type, EventCallack_t ca
 
     return;
 }
-void emit_event(World_t *world, EventBus_t *event_bus, int16_t emitter, int event_type, void *event) {
+void emit_event(World_t *world, EventBus_t *event_bus, int event_type, void *event) {
     EventCallack_t *active_subs = event_bus->subscribers[event_type];
 
     for (int i=darray_size(active_subs)-1; i>=0; i--) {
-        if (active_subs[i].listener == emitter) {
-            active_subs[i].callback(world, event);
-            log_info("Emitted event type: %i, from emitter: %i", event_type, emitter);
-        }
+        active_subs[i].callback(world, event);
+        log_info("Emitted event type: %i", event_type);
     }
+    // event_bus_reset(event_bus);
 
     return;
 }

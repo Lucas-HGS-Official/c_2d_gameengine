@@ -5,15 +5,17 @@
 #include <stdint.h>
 
 #include "collision_event.h"
-#include "log_dot_c/log.h"
 
 #include "ECS.h"
 #include "event_bus.h"
+#include "log_dot_c/log.h"
 #include "../game/game.h"
-#include "base_system.h"
+
 #include "logging_comp.h"
 #include "transform_comp.h"
 #include "boxcollider_comp.h"
+
+#include "base_system.h"
 
 
 System_t init_collision_system(void) {
@@ -74,8 +76,8 @@ void collision_system_update(System_t *collision_system, Game_t *game, World_t *
                     .b=collided_entt,
                 };
 
-                emit_event(world, game->event_bus, collided_entt, COLLISION_EVENT, &collision_event);
-                emit_event(world, game->event_bus, entt_id, COLLISION_EVENT, &collision_event);
+                emit_event(world, game->event_bus, COLLISION_EVENT, &collision_event);
+                emit_event(world, game->event_bus, COLLISION_EVENT, &collision_event);
             }
         }
 

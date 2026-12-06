@@ -26,8 +26,6 @@
 #include "sprite_comp.h"
 #include "transform_comp.h"
 
-// #include "collision_event.h"
-
 
 struct Game_Entts_t {
     int16_t *tile_darr;

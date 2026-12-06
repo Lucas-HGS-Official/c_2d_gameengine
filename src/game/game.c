@@ -111,7 +111,7 @@ void process_input(Game_t *game) {
 void update_game(Game_t *game, float dt) {
     System_t *systems = game->world->systems;
 
-    // event_bus_reset(game->event_bus);
+    event_bus_reset(game->event_bus);
 
     damage_system_subscribe_to_events(game->event_bus);
 

@@ -28,6 +28,7 @@ void event_bus_reset(EventBus_t *event_bus) {
     for (int i=0; i < MAX_EVENTS; i++) {
         if (darray_size(event_bus->subscribers[i]) > 0) {
             darray_free(event_bus->subscribers[i]);
+            event_bus->subscribers[i] = NULL;
         }
     }
 
@@ -46,7 +47,6 @@ void emit_event(World_t *world, EventBus_t *event_bus, int event_type, void *eve
         active_subs[i].callback(world, event);
         log_info("Emitted event type: %i", event_type);
     }
-    // event_bus_reset(event_bus);
 
     return;
 }

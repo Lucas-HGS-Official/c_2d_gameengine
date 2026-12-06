@@ -49,7 +49,6 @@ void destroy_entities(Entities_t *entity) {
     }
     if (entity->length>0) {
         MemFree(entity->id_list);
-        log_info("freed all entities");
     }
 
     return;

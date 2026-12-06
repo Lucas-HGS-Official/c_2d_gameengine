@@ -5,6 +5,7 @@
 #include <stdint.h>
 
 #include <raylib.h>
+#include <time.h>
 #include "bitmap_macros/bitmap_macros.h"
 #include "log_dot_c/log.h"
 
@@ -111,9 +112,13 @@ void destroy_system(System_t *system) {
 }
 System_t init_system(int *comp_arr, int comp_arr_len) {
     System_t new_system = {0};
-    system_set_required_components(&new_system, comp_arr, comp_arr_len);
+
     new_system.entities = init_entities();
     new_system.is_system_initialized = true;
+    if (comp_arr == NULL || comp_arr_len <= 0) {
+        return new_system;
+    }
+    system_set_required_components(&new_system, comp_arr, comp_arr_len);
 
     return new_system;
 }

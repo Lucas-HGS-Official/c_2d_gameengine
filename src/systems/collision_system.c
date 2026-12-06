@@ -77,7 +77,6 @@ void collision_system_update(System_t *collision_system, Game_t *game, World_t *
                 };
 
                 emit_event(world, game->event_bus, COLLISION_EVENT, &collision_event);
-                emit_event(world, game->event_bus, COLLISION_EVENT, &collision_event);
             }
         }
 

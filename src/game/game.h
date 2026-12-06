@@ -5,7 +5,7 @@
 #include <raylib.h>
 #include <raymath.h>
 
-#include "../ECS/ECS.h"
+#include "ECS.h"
 #include "assets_manager.h"
 #include "event_bus.h"
 
@@ -44,6 +44,7 @@ typedef enum SYSTEMS_E {
 
 typedef enum EVENTS_E {
     COLLISION_EVENT,
+    KEY_PRESSED_EVENT,
 
     NUM_EVENTS,
 } EVENTS_E;

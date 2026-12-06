@@ -6,11 +6,11 @@
 #include <raylib.h>
 #include <raymath.h>
 #include "darray/darray.h"
-#include "event_bus.h"
 #include "log_dot_c/log.h"
 
-#include "../ECS/ECS.h"
+#include "ECS.h"
 #include "assets_manager.h"
+#include "event_bus.h"
 
 #include "damage_system.h"
 #include "movement_system.h"
@@ -18,6 +18,7 @@
 #include "render_system.h"
 #include "animation_system.h"
 #include "rendercollider_system.h"
+#include "keyboardcontrol_system.h"
 
 #include "logging_comp.h"
 #include "boxcollider_comp.h"
@@ -25,6 +26,8 @@
 #include "rigidbody_comp.h"
 #include "sprite_comp.h"
 #include "transform_comp.h"
+
+#include "keypressed_event.h"
 
 
 struct Game_Entts_t {
@@ -105,6 +108,13 @@ void process_input(Game_t *game) {
     if (IsKeyPressed(KEY_D)) {
         game->is_debugging = !game->is_debugging;
     }
+    int key_pressed = -1;
+    while (key_pressed != 0) {
+        key_pressed = GetKeyPressed();
+        if (key_pressed == 0) { break; }
+        KeyPressed_Event_t key_pressed_event = { .symbol=key_pressed };
+        emit_event(game->world, game->event_bus, KEY_PRESSED_EVENT, &key_pressed_event);
+    }
 
     return;
 }
@@ -114,6 +124,7 @@ void update_game(Game_t *game, float dt) {
     event_bus_reset(game->event_bus);
 
     damage_system_subscribe_to_events(game->event_bus);
+    keyboard_control_system_subscribe_to_events(game->event_bus);
 
     movement_system_update(&systems[MOVEMENT_SYS], game->world, dt);
     animation_system_update(&systems[ANIMATION_SYS], game->world, dt);

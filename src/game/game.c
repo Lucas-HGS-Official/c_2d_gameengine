@@ -12,6 +12,7 @@
 #include "../ECS/ECS.h"
 #include "assets_manager.h"
 
+#include "damage_system.h"
 #include "movement_system.h"
 #include "collision_system.h"
 #include "render_system.h"
@@ -25,7 +26,7 @@
 #include "sprite_comp.h"
 #include "transform_comp.h"
 
-#include "collision_event.h"
+// #include "collision_event.h"
 
 
 struct Game_Entts_t {
@@ -111,9 +112,15 @@ void process_input(Game_t *game) {
 }
 void update_game(Game_t *game, float dt) {
     System_t *systems = game->world->systems;
+
+    // event_bus_reset(game->event_bus);
+
+    damage_system_subscribe_to_events(game->event_bus);
+
     movement_system_update(&systems[MOVEMENT_SYS], game->world, dt);
     animation_system_update(&systems[ANIMATION_SYS], game->world, dt);
     collision_system_update(&systems[COLLISION_SYS], game, game->world);
+    damage_system_update(&systems[DAMAGE_SYS], game, game->world);
 
     world_update(game->world);
 
@@ -152,6 +159,7 @@ void setup_game(Game_t *game) {
     systems[ANIMATION_SYS] = init_animation_system();
     systems[COLLISION_SYS] = init_collision_system();
     systems[RENDERCOLLIDER_SYS] = init_rendercollider_system();
+    systems[DAMAGE_SYS] = init_damage_system();
     world->systems_size = NUM_SYSTEMS;
 
     game_load_lvl(game, 0);
@@ -195,9 +203,6 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     world_set_component_to_entity(world, entts->tank, TRANSFORM_COMP, &tank_transform);
     world_set_component_to_entity(world, entts->tank, SPRITE_COMP, &tank_sprite);
     world_set_component_to_entity(world, entts->tank, BOXCOLLIDER_COMP, &tank_boxcollider);
-
-    EventCallack_t collision_callback = { .callback = &collision_event_callback, .listener=entts->tank };
-    subscribe_to_event(game->event_bus, COLLISION_EVENT, collision_callback);
 
 
     Logging_Comp_t chopper_logging = true;

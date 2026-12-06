@@ -45,7 +45,7 @@ void emit_event(World_t *world, EventBus_t *event_bus, int event_type, void *eve
 
     for (int i=darray_size(active_subs)-1; i>=0; i--) {
         active_subs[i].callback(world, event);
-        log_info("Emitted event type: %i", event_type);
+        // log_info("Emitted event type: %i", event_type);
     }
 
     return;

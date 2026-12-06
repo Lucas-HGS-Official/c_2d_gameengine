@@ -11,7 +11,6 @@
 #include "log_dot_c/log.h"
 #include "game.h"
 
-#include "logging_comp.h"
 #include "transform_comp.h"
 #include "boxcollider_comp.h"
 
@@ -19,8 +18,8 @@
 
 
 System_t init_collision_system(void) {
-    int comp_arr[3]={LOGGING_COMP, TRANSFORM_COMP, BOXCOLLIDER_COMP};
-    System_t new_collision_system = init_system(comp_arr, 3);
+    int comp_arr[2]={TRANSFORM_COMP, BOXCOLLIDER_COMP};
+    System_t new_collision_system = init_system(comp_arr, 2);
     log_info("collision system initialized");
 
     return new_collision_system;
@@ -33,7 +32,6 @@ void collision_system_update(System_t *collision_system, Game_t *game, World_t *
             continue;
         }
 
-        Logging_Comp_t *logging_entt = SYSTEM_GET_COMP(world, LOGGING_COMP, entt_id);
         Transform_Comp_t *transform_entt = SYSTEM_GET_COMP(world, TRANSFORM_COMP, entt_id);
         BoxCollider_Comp_t *boxcollider_entt = SYSTEM_GET_COMP(world, BOXCOLLIDER_COMP, entt_id);
 
@@ -78,9 +76,6 @@ void collision_system_update(System_t *collision_system, Game_t *game, World_t *
 
                 emit_event(world, game->event_bus, COLLISION_EVENT, &collision_event);
             }
-        }
-
-        if (logging_entt) {
         }
     }
 }

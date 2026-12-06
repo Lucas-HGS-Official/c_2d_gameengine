@@ -8,14 +8,13 @@
 #include "ECS.h"
 #include "game.h"
 #include "base_system.h"
-#include "logging_comp.h"
 #include "sprite_comp.h"
 #include "animation_comp.h"
 
 
 System_t init_animation_system() {
-    int comp_arr[3]={LOGGING_COMP, SPRITE_COMP, ANIMATION_COMP};
-    System_t new_animation_system = init_system(comp_arr, 3);
+    int comp_arr[2]={ SPRITE_COMP, ANIMATION_COMP};
+    System_t new_animation_system = init_system(comp_arr, 2);
     log_info("animation system initialized");
 
     return new_animation_system;
@@ -27,7 +26,6 @@ void animation_system_update(System_t *animation_system, World_t *world, float d
             continue;
         }
 
-        Logging_Comp_t *logging_entt = SYSTEM_GET_COMP(world, LOGGING_COMP, entt_id);
         Sprite_Comp_t *sprite_entt = SYSTEM_GET_COMP(world, SPRITE_COMP, entt_id);
         Animation_Comp_t *animation_entt = SYSTEM_GET_COMP(world, ANIMATION_COMP, entt_id);
 
@@ -41,9 +39,5 @@ void animation_system_update(System_t *animation_system, World_t *world, float d
         animation_entt->timer -= dt;
 
         sprite_entt->rec.x = sprite_entt->rec.width * animation_entt->current_frame;
-
-        if (*logging_entt) {
-
-        }
     }
 }

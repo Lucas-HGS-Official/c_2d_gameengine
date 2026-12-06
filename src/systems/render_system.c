@@ -11,13 +11,11 @@
 #include "game.h"
 #include "base_system.h"
 #include "assets_manager.h"
-#include "logging_comp.h"
 #include "transform_comp.h"
 #include "sprite_comp.h"
 
 
 typedef struct Renderable_Entity {
-    Logging_Comp_t *logging;
     Transform_Comp_t *transform;
     Sprite_Comp_t *sprite;
 } Renderable_Entity;
@@ -26,14 +24,13 @@ typedef struct Renderable_Entity {
 static int _comp_z_index(const void * elem1, const void * elem2);
 
 System_t init_render_system() {
-    int comp_arr[3]={LOGGING_COMP, TRANSFORM_COMP, SPRITE_COMP};
-    System_t new_render_system = init_system(comp_arr, 3);
+    int comp_arr[2]={TRANSFORM_COMP, SPRITE_COMP};
+    System_t new_render_system = init_system(comp_arr, 2);
     log_info("render system initialized");
 
     return new_render_system;
 }
 void render_system_update(System_t *render_system,  World_t *world, AssetsManager_t *assets_manager) {
-    Logging_Comp_t *logging_entt = NULL;
     Transform_Comp_t *transform_entt = NULL;
     Sprite_Comp_t *sprite_entt = NULL;
 
@@ -45,12 +42,10 @@ void render_system_update(System_t *render_system,  World_t *world, AssetsManage
             continue;
         }
 
-        logging_entt = SYSTEM_GET_COMP(world, LOGGING_COMP, entt_id);
         transform_entt = SYSTEM_GET_COMP(world, TRANSFORM_COMP, entt_id);
         sprite_entt = SYSTEM_GET_COMP(world, SPRITE_COMP, entt_id);
 
         Renderable_Entity new_render_entt = {
-            .logging=logging_entt,
             .transform=transform_entt,
             .sprite=sprite_entt,
         };
@@ -61,7 +56,6 @@ void render_system_update(System_t *render_system,  World_t *world, AssetsManage
     qsort(render_entt_darr, darray_size(render_entt_darr), sizeof(Renderable_Entity), _comp_z_index);
 
     for (int16_t i=0; i<darray_size(render_entt_darr); i++) {
-        logging_entt = render_entt_darr[i].logging;
         sprite_entt = render_entt_darr[i].sprite;
         transform_entt = render_entt_darr[i].transform;
 
@@ -75,12 +69,7 @@ void render_system_update(System_t *render_system,  World_t *world, AssetsManage
         Rectangle entt_src_rec = sprite_entt->rec;
 
         DrawTexturePro(entt_texture, entt_src_rec, entt_dest_rec, sprite_entt->origin, transform_entt->rotation, sprite_entt->color);
-
-        if (*logging_entt) {
-
-        }
     }
-
     darray_free(render_entt_darr);
 
     return;

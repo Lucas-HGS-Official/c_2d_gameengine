@@ -20,7 +20,6 @@
 #include "rendercollider_system.h"
 #include "keyboardcontrol_system.h"
 
-#include "logging_comp.h"
 #include "boxcollider_comp.h"
 #include "animation_comp.h"
 #include "rigidbody_comp.h"
@@ -129,7 +128,7 @@ void update_game(Game_t *game, float dt) {
     movement_system_update(&systems[MOVEMENT_SYS], game->world, dt);
     animation_system_update(&systems[ANIMATION_SYS], game->world, dt);
     collision_system_update(&systems[COLLISION_SYS], game, game->world);
-    damage_system_update(&systems[DAMAGE_SYS], game, game->world);
+    damage_system_update(&systems[DAMAGE_SYS], game->world);
 
     world_update(game->world);
 
@@ -155,7 +154,7 @@ void setup_game(Game_t *game) {
     ComponentPool_t *comp_pools = world->comp_pools;
     System_t *systems = world->systems;
 
-    comp_pools[LOGGING_COMP] = init_logging_comp_pool();
+    // comp_pools[LOGGING_COMP] = init_logging_comp_pool();
     comp_pools[TRANSFORM_COMP] = init_transform_comp_pool();
     comp_pools[RIGIDBODY_COMP] = init_rigidbody_comp_pool();
     comp_pools[SPRITE_COMP] = init_sprite_comp_pool();
@@ -189,7 +188,6 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     assets_manager_add_texture(assets_manager, "assets/images/radar.png", RADAR_SPRITESHEET_TEXTURE);
 
 
-    Logging_Comp_t tank_log = true;
     Transform_Comp_t tank_transform = {
         .position = (Vector2) { .x=10, .y=3 },
         .rotation = 0.f,
@@ -207,14 +205,12 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     };
     BoxCollider_Comp_t tank_boxcollider = tank_sprite.rec;
     entts->tank = world_create_entity(world);
-    world_set_component_to_entity(world, entts->tank, LOGGING_COMP, &tank_log);
     world_set_component_to_entity(world, entts->tank, RIGIDBODY_COMP, &tank_rigidbody);
     world_set_component_to_entity(world, entts->tank, TRANSFORM_COMP, &tank_transform);
     world_set_component_to_entity(world, entts->tank, SPRITE_COMP, &tank_sprite);
     world_set_component_to_entity(world, entts->tank, BOXCOLLIDER_COMP, &tank_boxcollider);
 
 
-    Logging_Comp_t chopper_logging = true;
     Transform_Comp_t chopper_transform = {
         .position = (Vector2) { .x=10, .y=50 },
         .rotation = 0.f,
@@ -238,14 +234,13 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     };
     BoxCollider_Comp_t chopper_boxcollider = chopper_sprite.rec;
     entts->chopper = world_create_entity(world);
-    world_set_component_to_entity(world, entts->chopper, LOGGING_COMP, &chopper_logging);
     world_set_component_to_entity(world, entts->chopper, RIGIDBODY_COMP, &chopper_rigidbody);
     world_set_component_to_entity(world, entts->chopper, TRANSFORM_COMP, &chopper_transform);
     world_set_component_to_entity(world, entts->chopper, SPRITE_COMP, &chopper_sprite);
     world_set_component_to_entity(world, entts->chopper, ANIMATION_COMP, &chopper_animation);
     world_set_component_to_entity(world, entts->chopper, BOXCOLLIDER_COMP, &chopper_boxcollider);
 
-    Logging_Comp_t radar_logging = true;
+
     Transform_Comp_t radar_transform = {
         .position = (Vector2) { .x=WINDOW_WIDTH-64 - 3, .y=3 },
         .rotation = 0.f,
@@ -266,7 +261,6 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
         .timer = radar_animation.frame_time,
     };
     entts->radar = world_create_entity(world);
-    world_set_component_to_entity(world, entts->radar, LOGGING_COMP, &radar_logging);
     world_set_component_to_entity(world, entts->radar, RIGIDBODY_COMP, &radar_rigidbody);
     world_set_component_to_entity(world, entts->radar, TRANSFORM_COMP, &radar_transform);
     world_set_component_to_entity(world, entts->radar, SPRITE_COMP, &radar_sprite);
@@ -284,8 +278,6 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     int y=0;
     for (int i=0; y<num_rows && x<num_cols; i++) {
         if (map_file[i] == ',') {
-            Logging_Comp_t tile_logging = false;
-
             int num = 0;
 
             num = map_file[i-2] - '0';
@@ -316,7 +308,6 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
 
             int16_t new_tile = world_create_entity(world);
             darray_push(entts->tile_darr, new_tile);
-            world_set_component_to_entity(world, new_tile, LOGGING_COMP, &tile_logging);
             world_set_component_to_entity(world, new_tile, TRANSFORM_COMP, &tile_transform);
             world_set_component_to_entity(world, new_tile, SPRITE_COMP, &tile_sprite);
 
@@ -326,13 +317,11 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
                 y++;
             }
         }
-        // log_debug("(x=%i, y=%i)", x, y);
     }
 
     UnloadFileText(map_file);
 
 
-    Logging_Comp_t truck_log = true;
     Transform_Comp_t truck_transform = {
         .position = (Vector2) { .x=100, .y=3 },
         .scale=1.f,
@@ -349,7 +338,6 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     };
     BoxCollider_Comp_t truck_boxcollider = truck_sprite.rec;
     entts->truck = world_create_entity(world);
-    world_set_component_to_entity(world, entts->truck, LOGGING_COMP, &truck_log);
     world_set_component_to_entity(world, entts->truck, TRANSFORM_COMP, &truck_transform);
     world_set_component_to_entity(world, entts->truck, SPRITE_COMP, &truck_sprite);
     world_set_component_to_entity(world, entts->truck, RIGIDBODY_COMP, &truck_rigidbody);

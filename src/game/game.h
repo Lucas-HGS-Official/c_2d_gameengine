@@ -21,7 +21,6 @@ typedef enum TEXTURES_E {
 } TEXTURES_E;
 
 typedef enum COMPONENTS_E {
-    LOGGING_COMP,
     TRANSFORM_COMP,
     RIGIDBODY_COMP,
     SPRITE_COMP,

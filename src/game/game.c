@@ -19,8 +19,10 @@
 #include "animation_system.h"
 #include "rendercollider_system.h"
 #include "keyboardcontrol_system.h"
+#include "camera_system.h"
 
 #include "boxcollider_comp.h"
+#include "camera_comp.h"
 #include "animation_comp.h"
 #include "rigidbody_comp.h"
 #include "sprite_comp.h"
@@ -130,6 +132,7 @@ void update_game(Game_t *game, float dt) {
     animation_system_update(&systems[ANIMATION_SYS], game->world, dt);
     collision_system_update(&systems[COLLISION_SYS], game, game->world);
     damage_system_update(&systems[DAMAGE_SYS], game->world);
+    camera_system_update(&systems[CAMERA_SYS], game->world);
 
     world_update(game->world);
 
@@ -141,8 +144,12 @@ void render_game(Game_t *game) {
 
         ClearBackground(RAYWHITE);
 
+    BeginMode2D(game->camera);
+
         render_system_update(&systems[RENDER_SYS], game->world, game->assets_manager);
         rendercollider_system_update(&systems[RENDERCOLLIDER_SYS], game->world, game->is_debugging);
+
+    EndMode2D();
 
     EndDrawing();
 
@@ -155,13 +162,13 @@ void setup_game(Game_t *game) {
     ComponentPool_t *comp_pools = world->comp_pools;
     System_t *systems = world->systems;
 
-    // comp_pools[LOGGING_COMP] = init_logging_comp_pool();
     comp_pools[TRANSFORM_COMP] = init_transform_comp_pool();
     comp_pools[RIGIDBODY_COMP] = init_rigidbody_comp_pool();
     comp_pools[SPRITE_COMP] = init_sprite_comp_pool();
     comp_pools[ANIMATION_COMP] = init_animation_comp_pool();
     comp_pools[BOXCOLLIDER_COMP] = init_boxcollider_comp_pool();
     comp_pools[KEYBOARDCONTROL_COMP] = init_keyboard_control_comp_pool();
+    comp_pools[CAMERA_COMP] = init_camera_comp_pool();
     world->comp_pools_size = NUM_COMPONENTS;
 
     systems[MOVEMENT_SYS] = init_movement_system();
@@ -171,6 +178,7 @@ void setup_game(Game_t *game) {
     systems[RENDERCOLLIDER_SYS] = init_rendercollider_system();
     systems[DAMAGE_SYS] = init_damage_system();
     systems[KEYBOARDCONTROL_SYS] = init_keyboard_control_system();
+    systems[CAMERA_SYS] = init_camera_system();
     world->systems_size = NUM_SYSTEMS;
 
     game_load_lvl(game, 0);
@@ -242,6 +250,14 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
         .left_velocity.x=-50,
         .right_velocity.x=50,
     };
+    game->camera = (Camera2D) {
+        .offset={ .x=WINDOW_WIDTH/2.f, .y=WINDOW_HEIGHT/2.f },
+        .zoom=1.f,
+        .target={
+            .x=chopper_transform.position.x, .y=chopper_transform.position.y
+        },
+    };
+    Camera_Comp_t chopper_camera = &game->camera;
     entts->chopper = world_create_entity(world);
     world_set_component_to_entity(world, entts->chopper, RIGIDBODY_COMP, &chopper_rigidbody);
     world_set_component_to_entity(world, entts->chopper, TRANSFORM_COMP, &chopper_transform);
@@ -249,6 +265,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     world_set_component_to_entity(world, entts->chopper, ANIMATION_COMP, &chopper_animation);
     world_set_component_to_entity(world, entts->chopper, BOXCOLLIDER_COMP, &chopper_boxcollider);
     world_set_component_to_entity(world, entts->chopper, KEYBOARDCONTROL_COMP, &chopper_keyboard_control);
+    world_set_component_to_entity(world, entts->chopper, CAMERA_COMP, &chopper_camera);
 
 
     Transform_Comp_t radar_transform = {

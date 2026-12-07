@@ -27,6 +27,7 @@ typedef enum COMPONENTS_E {
     ANIMATION_COMP,
     BOXCOLLIDER_COMP,
     KEYBOARDCONTROL_COMP,
+    CAMERA_COMP,
 
     NUM_COMPONENTS,
 } COMPONENTS_E;
@@ -39,6 +40,7 @@ typedef enum SYSTEMS_E {
     RENDERCOLLIDER_SYS,
     DAMAGE_SYS,
     KEYBOARDCONTROL_SYS,
+    CAMERA_SYS,
 
     NUM_SYSTEMS,
 } SYSTEMS_E;
@@ -70,7 +72,7 @@ typedef struct Game_t {
     bool is_running;
     bool is_debugging;
     Vector2 screen_size;
-
+    Camera2D camera;
 } Game_t;
 
 

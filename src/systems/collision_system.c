@@ -18,8 +18,7 @@
 
 
 System_t init_collision_system(void) {
-    int comp_arr[2]={TRANSFORM_COMP, BOXCOLLIDER_COMP};
-    System_t new_collision_system = init_system(comp_arr, 2);
+    System_t new_collision_system = init_system(2, TRANSFORM_COMP, BOXCOLLIDER_COMP);
     log_info("collision system initialized");
 
     return new_collision_system;

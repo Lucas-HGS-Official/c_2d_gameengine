@@ -17,8 +17,7 @@ static void _on_collision(World_t *world, void *collision_event);
 
 
 System_t init_damage_system(void) {
-    int comp_arr[1]={BOXCOLLIDER_COMP};
-    System_t new_damage_system = init_system(comp_arr, 1);
+    System_t new_damage_system = init_system(1, BOXCOLLIDER_COMP);
     log_info("damage system initialized");
 
     return new_damage_system;

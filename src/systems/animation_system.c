@@ -13,8 +13,7 @@
 
 
 System_t init_animation_system() {
-    int comp_arr[2]={ SPRITE_COMP, ANIMATION_COMP};
-    System_t new_animation_system = init_system(comp_arr, 2);
+    System_t new_animation_system = init_system(2, SPRITE_COMP, ANIMATION_COMP);
     log_info("animation system initialized");
 
     return new_animation_system;

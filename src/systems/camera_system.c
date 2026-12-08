@@ -16,8 +16,7 @@
 
 
 System_t init_camera_system(void) {
-    int comp_arr[2]={CAMERA_COMP, TRANSFORM_COMP};
-    System_t new_camera_system = init_system(comp_arr, 2);
+    System_t new_camera_system = init_system(2, CAMERA_COMP, TRANSFORM_COMP);
     log_info("collision system initialized");
 
     return new_camera_system;

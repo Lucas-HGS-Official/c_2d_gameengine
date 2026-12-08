@@ -1,11 +1,11 @@
 #include "ECS.h"
 
+#include <stdarg.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
 #include <raylib.h>
-#include <time.h>
 #include "bitmap_macros/bitmap_macros.h"
 #include "log_dot_c/log.h"
 
@@ -19,7 +19,6 @@ void entities_remove_entity(Entities_t *entity, int16_t id);
 System_t *system_create_system(void);
 void destroy_system(System_t *system);
 
-void system_set_required_components(System_t * system, int *component_list, int component_list_size);
 void system_add_entity(System_t *system, int16_t entity_id);
 void system_remove_entity(System_t *system, int16_t entity_id);
 
@@ -110,28 +109,25 @@ void destroy_system(System_t *system) {
 
     return;
 }
-System_t init_system(int *comp_arr, int comp_arr_len) {
+System_t init_system(int n_args, ...) {
     System_t new_system = {0};
 
     new_system.entities = init_entities();
     new_system.is_system_initialized = true;
-    if (comp_arr == NULL || comp_arr_len <= 0) {
+    if (n_args <= 0) {
         return new_system;
     }
-    system_set_required_components(&new_system, comp_arr, comp_arr_len);
+    va_list va_li;
+    va_start(va_li, n_args);
+    log_info("system set to require the components:");
+    for (int i=0; i<n_args; i++) {
+        int comp_bit = va_arg(va_li, int);
+        BITSET(new_system.requirement.signature, comp_bit);
+        log_info("%i", comp_bit);
+    }
+    va_end(va_li);
 
     return new_system;
-}
-// Sets the system component signature to that it can chose aplicable entities
-void system_set_required_components(System_t *system, int *component_list, int component_list_size) {
-
-    log_info("system set to require the components:");
-    for (int i=0; i<component_list_size; i++) {
-        BITSET(system->requirement.signature, component_list[i]);
-        log_info("%i", component_list[i]);
-    }
-
-    return;
 }
 void system_add_entity(System_t *system, int16_t entity_id) {
 

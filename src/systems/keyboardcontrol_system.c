@@ -19,8 +19,7 @@ static void _keyboard_control_system_update(System_t *keyboard_control_system, W
 static void _on_key_pressed(World_t *world, void *keypressed_event);
 
 System_t init_keyboard_control_system(void) {
-    int comp_arr[3]={KEYBOARDCONTROL_COMP, RIGIDBODY_COMP, SPRITE_COMP};
-    System_t new_keyboard_control_system = init_system(comp_arr, 3);
+    System_t new_keyboard_control_system = init_system(3, KEYBOARDCONTROL_COMP, RIGIDBODY_COMP, SPRITE_COMP);
     log_info("movement system initialized");
 
     return new_keyboard_control_system;

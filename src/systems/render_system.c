@@ -24,8 +24,7 @@ typedef struct Renderable_Entity {
 static int _comp_z_index(const void * elem1, const void * elem2);
 
 System_t init_render_system() {
-    int comp_arr[2]={TRANSFORM_COMP, SPRITE_COMP};
-    System_t new_render_system = init_system(comp_arr, 2);
+    System_t new_render_system = init_system(2, TRANSFORM_COMP, SPRITE_COMP);
     log_info("render system initialized");
 
     return new_render_system;

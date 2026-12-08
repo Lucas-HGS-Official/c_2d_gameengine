@@ -63,7 +63,7 @@ typedef struct World_t {
 
 Entities_t init_entities(void);
 
-System_t init_system(int *comp_arr, int comp_arr_len);
+System_t init_system(int n_args, ...);
 
 
 World_t *world_create_world(void);

@@ -14,8 +14,7 @@
 
 
 System_t init_rendercollider_system(void) {
-    int comp_arr[2]={TRANSFORM_COMP, BOXCOLLIDER_COMP};
-    System_t new_rendercollider_system = init_system(comp_arr, 2);
+    System_t new_rendercollider_system = init_system(2, TRANSFORM_COMP, BOXCOLLIDER_COMP);
     log_info("render collider system initialized");
 
     return new_rendercollider_system;

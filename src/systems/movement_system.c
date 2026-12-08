@@ -12,8 +12,7 @@
 
 
 System_t init_movement_system() {
-    int comp_arr[2]={TRANSFORM_COMP, RIGIDBODY_COMP};
-    System_t new_movement_system = init_system(comp_arr, 2);
+    System_t new_movement_system = init_system(2, TRANSFORM_COMP, RIGIDBODY_COMP);
     log_info("movement system initialized");
 
     return new_movement_system;

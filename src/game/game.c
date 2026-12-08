@@ -145,7 +145,7 @@ void render_game(Game_t *game) {
         ClearBackground(RAYWHITE);
 
         render_system_update(&systems[RENDER_SYS], &game->camera, game->world, game->assets_manager);
-        rendercollider_system_update(&systems[RENDERCOLLIDER_SYS], game->world, game->is_debugging);
+        rendercollider_system_update(&systems[RENDERCOLLIDER_SYS], &game->camera, game->world, game->is_debugging);
 
     EndDrawing();
 

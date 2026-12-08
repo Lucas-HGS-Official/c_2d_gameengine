@@ -19,7 +19,7 @@ System_t init_rendercollider_system(void) {
 
     return new_rendercollider_system;
 }
-void rendercollider_system_update(System_t *rendercollider_system,  World_t *world, bool is_debugging) {
+void rendercollider_system_update(System_t *rendercollider_system, Camera2D *camera,  World_t *world, bool is_debugging) {
     if (!is_debugging) {
         return;
     }
@@ -40,6 +40,8 @@ void rendercollider_system_update(System_t *rendercollider_system,  World_t *wor
             .y=boxcollider_entt->y + transform_entt->position.y,
         };
 
+        BeginMode2D(*camera);
         DrawRectangleLinesEx(collision_box_entt, 1.f, YELLOW);
+        EndMode2D();
     }
 }

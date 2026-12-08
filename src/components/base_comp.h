@@ -57,11 +57,8 @@ void comp_set_to_pool(ComponentPool_t *component_pool, int16_t entt_id, void *co
     return; \
 } \
 void *comp_get_from_pool(ComponentPool_t *component_pool, int16_t entt_id) { \
-    void *returned_component_pointer = NULL; \
-    component_type *component_pool_data = (component_type*) component_pool->data; \
-    returned_component_pointer = (void *) &component_pool_data[entt_id]; \
  \
-    return returned_component_pointer; \
+    return (component_pool->data + (entt_id * component_pool->data_type_size)); \
 } \
 void comp_remove_from_pool(ComponentPool_t *component_pool, int16_t entt_id) { \
     component_type *component_pool_data = (component_type*) component_pool->data; \

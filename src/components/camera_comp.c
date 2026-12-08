@@ -41,7 +41,7 @@ void comp_pool_resize(ComponentPool_t *component_pool, int16_t size_to_add) {
     component_pool->length = new_size;
     Camera_Comp_t *component_pool_data = (Camera_Comp_t*) component_pool->data;
     for (int i=old_length; i<component_pool->length; i++) {
-        component_pool_data[i] =  (Camera_Comp_t) {0};
+        component_pool_data[i] =  (Camera_Comp_t) {0}; // TODO
     }
     component_pool->length = new_size;
 
@@ -57,11 +57,8 @@ void comp_set_to_pool(ComponentPool_t *component_pool, int16_t entt_id, void *co
     return;
 }
 void *comp_get_from_pool(ComponentPool_t *component_pool, int16_t entt_id) {
-    void *returned_component_pointer = NULL;
-    Camera_Comp_t *component_pool_data = (Camera_Comp_t*) component_pool->data;
-    returned_component_pointer = (void *) &component_pool_data[entt_id];
 
-    return returned_component_pointer;
+    return (component_pool->data + (entt_id * component_pool->data_type_size));
 }
 void comp_remove_from_pool(ComponentPool_t *component_pool, int16_t entt_id) {
     Camera_Comp_t *component_pool_data = (Camera_Comp_t*) component_pool->data;

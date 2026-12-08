@@ -241,10 +241,10 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     };
     BoxCollider_Comp_t chopper_boxcollider = chopper_sprite.rec;
     KeyboardControl_Comp_t chopper_keyboard_control = {
-        .up_velocity.y=-80,
-        .down_velocity.y=80,
-        .left_velocity.x=-80,
-        .right_velocity.x=80,
+        .up_velocity.y=-150,
+        .down_velocity.y=150,
+        .left_velocity.x=-150,
+        .right_velocity.x=150,
     };
     game->camera = (Camera2D) {
         .offset={ .x=WINDOW_WIDTH/2.f, .y=WINDOW_HEIGHT/2.f },
@@ -253,7 +253,6 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
             .x=chopper_transform.position.x, .y=chopper_transform.position.y
         },
     };
-    Camera_Comp_t chopper_camera = &game->camera;
     entts->chopper = world_create_entity(world);
     world_set_component_to_entity(world, entts->chopper, RIGIDBODY_COMP, &chopper_rigidbody);
     world_set_component_to_entity(world, entts->chopper, TRANSFORM_COMP, &chopper_transform);
@@ -261,7 +260,6 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     world_set_component_to_entity(world, entts->chopper, ANIMATION_COMP, &chopper_animation);
     world_set_component_to_entity(world, entts->chopper, BOXCOLLIDER_COMP, &chopper_boxcollider);
     world_set_component_to_entity(world, entts->chopper, KEYBOARDCONTROL_COMP, &chopper_keyboard_control);
-    world_set_component_to_entity(world, entts->chopper, CAMERA_COMP, &chopper_camera);
 
 
     Transform_Comp_t radar_transform = {
@@ -344,6 +342,21 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     }
 
     UnloadFileText(map_file);
+
+
+    float tile_real_size = tile_size*tile_scale;
+    Camera_Comp_t chopper_camera = {
+        .cam=&game->camera,
+        .min={
+            .x=WINDOW_WIDTH/2.f,
+            .y=WINDOW_HEIGHT/2.f
+        },
+        .max={
+            .x=(tile_real_size*num_cols)-WINDOW_WIDTH/2.f,
+            .y=(tile_real_size*num_rows)-WINDOW_HEIGHT/2.f
+        },
+    };
+    world_set_component_to_entity(world, entts->chopper, CAMERA_COMP, &chopper_camera);
 
 
     Transform_Comp_t truck_transform = {

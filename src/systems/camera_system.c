@@ -1,6 +1,7 @@
 #include "camera_system.h"
 
 #include <raylib.h>
+#include <raymath.h>
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -32,6 +33,10 @@ void camera_system_update(System_t *camera_system, World_t *world) {
         Camera_Comp_t *camera_entt = SYSTEM_GET_COMP(world, CAMERA_COMP, entt_id);
         Transform_Comp_t *transform_entt = SYSTEM_GET_COMP(world, TRANSFORM_COMP, entt_id);
 
-        (*camera_entt)->target = transform_entt->position;
+        Vector2 *cam_target = &camera_entt->cam->target;
+
+        *cam_target = transform_entt->position;
+        cam_target->x=Clamp(cam_target->x, camera_entt->min.x, camera_entt->max.x);
+        cam_target->y=Clamp(cam_target->y, camera_entt->min.y, camera_entt->max.y);
     }
 }

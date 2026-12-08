@@ -18,6 +18,7 @@ static void comp_remove_from_pool(ComponentPool_t *component_pool, int16_t entt_
  \
 ComponentPool_t create_pool_func_name(void) { \
     ComponentPool_t component_pool = {0}; \
+    component_pool.data_type_size = sizeof(component_type); \
     component_pool.resize = &comp_pool_resize; \
     component_pool.set_comp = &comp_set_to_pool; \
     component_pool.get_comp = &comp_get_from_pool; \
@@ -35,7 +36,7 @@ void comp_pool_resize(ComponentPool_t *component_pool, int16_t size_to_add) { \
     log_info("re-sizing %s component pool", str_component_name); \
     int16_t old_length = component_pool->length; \
     int16_t new_size = old_length + size_to_add; \
-    size_t new_memory_size = sizeof(component_type) * new_size; \
+    size_t new_memory_size = component_pool->data_type_size * new_size; \
     component_pool->data = MemRealloc(component_pool->data, new_memory_size); \
     component_pool->length = new_size; \
     component_type *component_pool_data = (component_type*) component_pool->data; \

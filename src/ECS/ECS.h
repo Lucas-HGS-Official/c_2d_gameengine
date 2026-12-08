@@ -35,6 +35,7 @@ typedef struct System_t {
 typedef struct ComponentPool_t {
     void *data;
     int16_t length;
+    size_t data_type_size;
 
     void (*resize) (struct ComponentPool_t *, int16_t);
     void (*set_comp) (struct ComponentPool_t *, int16_t, void *);

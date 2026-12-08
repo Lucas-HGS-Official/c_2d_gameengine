@@ -144,12 +144,8 @@ void render_game(Game_t *game) {
 
         ClearBackground(RAYWHITE);
 
-    BeginMode2D(game->camera);
-
-        render_system_update(&systems[RENDER_SYS], game->world, game->assets_manager);
+        render_system_update(&systems[RENDER_SYS], &game->camera, game->world, game->assets_manager);
         rendercollider_system_update(&systems[RENDERCOLLIDER_SYS], game->world, game->is_debugging);
-
-    EndMode2D();
 
     EndDrawing();
 
@@ -245,10 +241,10 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     };
     BoxCollider_Comp_t chopper_boxcollider = chopper_sprite.rec;
     KeyboardControl_Comp_t chopper_keyboard_control = {
-        .up_velocity.y=-50,
-        .down_velocity.y=50,
-        .left_velocity.x=-50,
-        .right_velocity.x=50,
+        .up_velocity.y=-80,
+        .down_velocity.y=80,
+        .left_velocity.x=-80,
+        .right_velocity.x=80,
     };
     game->camera = (Camera2D) {
         .offset={ .x=WINDOW_WIDTH/2.f, .y=WINDOW_HEIGHT/2.f },
@@ -279,6 +275,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
         .rec.height = 64,
         .rec.width = 64,
         .z_index = 2,
+        .is_fixed = true,
         .color = WHITE,
     };
     Animation_Comp_t radar_animation = {

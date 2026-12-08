@@ -30,7 +30,7 @@ System_t init_render_system() {
 
     return new_render_system;
 }
-void render_system_update(System_t *render_system,  World_t *world, AssetsManager_t *assets_manager) {
+void render_system_update(System_t *render_system, Camera2D *camera,  World_t *world, AssetsManager_t *assets_manager) {
     Transform_Comp_t *transform_entt = NULL;
     Sprite_Comp_t *sprite_entt = NULL;
 
@@ -68,7 +68,15 @@ void render_system_update(System_t *render_system,  World_t *world, AssetsManage
         };
         Rectangle entt_src_rec = sprite_entt->rec;
 
-        DrawTexturePro(entt_texture, entt_src_rec, entt_dest_rec, sprite_entt->origin, transform_entt->rotation, sprite_entt->color);
+        if (!sprite_entt->is_fixed) {
+            BeginMode2D(*camera);
+
+            DrawTexturePro(entt_texture, entt_src_rec, entt_dest_rec, sprite_entt->origin, transform_entt->rotation, sprite_entt->color);
+
+            EndMode2D();
+        } else {
+            DrawTexturePro(entt_texture, entt_src_rec, entt_dest_rec, sprite_entt->origin, transform_entt->rotation, sprite_entt->color);
+        }
     }
     darray_free(render_entt_darr);
 

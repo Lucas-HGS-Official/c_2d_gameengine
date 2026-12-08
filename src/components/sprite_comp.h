@@ -1,5 +1,6 @@
 #pragma once
 
+#include <stdbool.h>
 #include <stdint.h>
 
 #include <raylib.h>
@@ -15,6 +16,7 @@ typedef struct Sprite_Comp_t {
     Vector2 origin;
     uint32_t z_index;
     TEXTURES_E texture_id;
+    bool is_fixed;
 } Sprite_Comp_t;
 
 ComponentPool_t init_sprite_comp_pool(void);

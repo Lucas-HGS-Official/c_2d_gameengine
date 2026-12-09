@@ -49,9 +49,7 @@ typedef struct World_t {
     int16_t signatures_len;
 
     ComponentPool_t comp_pools[MAX_COMPONENTS];
-    int comp_pools_size;
     System_t systems[MAX_SYSTEMS];
-    int systems_size;
 
     bool is_world_initialized;
 } World_t;
@@ -66,9 +64,6 @@ ComponentPool_t init_comp_pool(size_t comp_type_size);
 
 World_t *world_create_world(void);
 void destroy_world(World_t *world);
-
-// int world_create_new_comp_pool(World_t *world, ComponentPool_t (*init_comp_pool_func)(void), int16_t comp_pool_id);
-// int world_create_new_system(World_t *world, System_t (*init_system_func)(void), int16_t system_id);
 
 int16_t world_create_entity(World_t *world);
 void world_kill_entity(World_t *world, int16_t entt_id);

@@ -165,7 +165,6 @@ void setup_game(Game_t *game) {
     comp_pools[BOXCOLLIDER_COMP] = init_comp_pool(sizeof(BoxCollider_Comp_t));
     comp_pools[KEYBOARDCONTROL_COMP] = init_comp_pool(sizeof(KeyboardControl_Comp_t));
     comp_pools[CAMERA_COMP] = init_comp_pool(sizeof(Camera_Comp_t));
-    world->comp_pools_size = NUM_COMPONENTS;
 
     systems[MOVEMENT_SYS] = init_movement_system();
     systems[RENDER_SYS] = init_render_system();
@@ -175,7 +174,6 @@ void setup_game(Game_t *game) {
     systems[DAMAGE_SYS] = init_damage_system();
     systems[KEYBOARDCONTROL_SYS] = init_keyboard_control_system();
     systems[CAMERA_SYS] = init_camera_system();
-    world->systems_size = NUM_SYSTEMS;
 
     game_load_lvl(game, 0);
 

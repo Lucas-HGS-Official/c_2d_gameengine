@@ -259,13 +259,11 @@ void destroy_world(World_t *world) {
             destroy_entities(&world->systems[i].entities);
         }
     }
-    // MemFree(world->systems);
     for (int i=0; i<MAX_COMPONENTS; i++) {
         if (world->comp_pools[i].is_pool_initialized) {
             destroy_pool_data(&world->comp_pools[i]);
         }
     }
-    // MemFree(world->comp_pools);
 
     if (world->signatures_len != 0) {
         MemFree(world->signatures);
@@ -276,40 +274,6 @@ void destroy_world(World_t *world) {
 
     return;
 }
-
-// int world_create_new_comp_pool(World_t *world, ComponentPool_t (*init_comp_pool_func)(void), int16_t comp_pool_id) {
-//     if (comp_pool_id < world->comp_pools_size && comp_pool_id > 0) {
-//         world->comp_pools[comp_pool_id] = init_comp_pool_func();
-//
-//         return comp_pool_id;
-//     }
-//     if (comp_pool_id > world->comp_pools_size) {
-//         world->comp_pools_size = comp_pool_id;
-//     }
-//     size_t new_size = sizeof(ComponentPool_t)*(world->comp_pools_size+1);
-//     world->comp_pools = MemRealloc(world->comp_pools, new_size);
-//     world->comp_pools[world->comp_pools_size] = init_comp_pool_func();
-//     world->comp_pools_size++;
-//
-//     return world->comp_pools_size-1;
-// }
-// int world_create_new_system(World_t *world, System_t (*init_system_func)(void), int16_t system_id) {
-//     if (system_id < world->systems_size && system_id > 0) {
-//         world->systems[system_id] = init_system_func();
-//
-//         return system_id;
-//     }
-//
-//     if (system_id > world->systems_size) {
-//         world->systems_size = system_id;
-//     }
-//     size_t new_size = sizeof(System_t)*(world->systems_size+1);
-//     world->systems = MemRealloc(world->systems, new_size);
-//     world->systems[world->systems_size] = init_system_func();
-//     world->systems_size++;
-//
-//     return world->systems_size-1;
-// }
 
 int16_t world_create_entity(World_t *world) {
     Entities_t *free_ids = &world->entts_free_ids;

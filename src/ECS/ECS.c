@@ -83,9 +83,6 @@ void entities_remove_entity(Entities_t *entity, int16_t id) {
             entity->id_list[i] = entity->id_list[entity->length-1];
             entity->length--;
 
-            if (i == entity->length-1) {
-                entity->length--;
-            }
             // log_info("entity %i removed", id);
         }
     }

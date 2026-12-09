@@ -9,7 +9,6 @@
 
 #include "ECS.h"
 #include "game.h"
-#include "base_system.h"
 #include "assets_manager.h"
 #include "transform_comp.h"
 #include "sprite_comp.h"

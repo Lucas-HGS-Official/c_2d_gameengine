@@ -8,7 +8,6 @@
 
 #include "ECS.h"
 #include "game.h"
-#include "base_system.h"
 #include "transform_comp.h"
 #include "boxcollider_comp.h"
 

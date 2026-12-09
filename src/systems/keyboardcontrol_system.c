@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 #include "ECS.h"
-#include "base_system.h"
 #include "game.h"
 #include "event_bus.h"
 #include "keyboardcontrol_comp.h"

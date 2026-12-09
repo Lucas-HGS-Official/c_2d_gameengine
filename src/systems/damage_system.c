@@ -7,7 +7,6 @@
 #include "event_bus.h"
 #include "log_dot_c/log.h"
 
-#include "base_system.h"
 
 #include "collision_event.h"
 #include "boxcollider_comp.h"

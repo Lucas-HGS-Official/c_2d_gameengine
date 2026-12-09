@@ -6,7 +6,6 @@
 
 #include "ECS.h"
 #include "game.h"
-#include "base_system.h"
 #include "rigidbody_comp.h"
 #include "transform_comp.h"
 

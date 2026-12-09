@@ -7,7 +7,6 @@
 
 #include "ECS.h"
 #include "game.h"
-#include "base_system.h"
 #include "sprite_comp.h"
 #include "animation_comp.h"
 

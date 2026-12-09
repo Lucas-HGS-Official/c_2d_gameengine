@@ -14,7 +14,6 @@
 #include "transform_comp.h"
 #include "boxcollider_comp.h"
 
-#include "base_system.h"
 
 
 System_t init_collision_system(void) {

@@ -11,7 +11,6 @@
 
 #include "camera_comp.h"
 
-#include "base_system.h"
 #include "transform_comp.h"
 
 

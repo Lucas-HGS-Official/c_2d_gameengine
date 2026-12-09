@@ -10,7 +10,6 @@
 
 #define SLOTS_TO_ADD 100
 
-// #define COMPONENT_IMPLEMENTATION(Camera_Comp_t, create_pool_func_name, str_component_name)
 static void comp_pool_resize(ComponentPool_t *component_pool, int16_t size_to_add);
 static void comp_set_to_pool(ComponentPool_t *component_pool, int16_t entt_id, void *comp);
 static void *comp_get_from_pool(ComponentPool_t *component_pool, int16_t entt_id);
@@ -39,9 +38,8 @@ void comp_pool_resize(ComponentPool_t *component_pool, int16_t size_to_add) {
     size_t new_memory_size = component_pool->data_type_size * new_size;
     component_pool->data = MemRealloc(component_pool->data, new_memory_size);
     component_pool->length = new_size;
-    Camera_Comp_t *component_pool_data = (Camera_Comp_t*) component_pool->data;
     for (int i=old_length; i<component_pool->length; i++) {
-        component_pool_data[i] =  (Camera_Comp_t) {0}; // TODO
+        comp_remove_from_pool(component_pool, i);\
     }
     component_pool->length = new_size;
 
@@ -51,8 +49,11 @@ void comp_set_to_pool(ComponentPool_t *component_pool, int16_t entt_id, void *co
     if (entt_id >= component_pool->length) {
         component_pool->resize(component_pool, entt_id+SLOTS_TO_ADD);
     }
-    Camera_Comp_t *component_pool_data = (Camera_Comp_t *) component_pool->data;
-    component_pool_data[entt_id] = *(Camera_Comp_t *)component;
+    unsigned char *comp = comp_get_from_pool(component_pool, entt_id);
+    unsigned char *new_comp = component;
+    for (size_t i=0; i<component_pool->data_type_size; i++) {
+        comp[i]=new_comp[i];
+    }
 
     return;
 }
@@ -61,8 +62,10 @@ void *comp_get_from_pool(ComponentPool_t *component_pool, int16_t entt_id) {
     return (component_pool->data + (entt_id * component_pool->data_type_size));
 }
 void comp_remove_from_pool(ComponentPool_t *component_pool, int16_t entt_id) {
-    Camera_Comp_t *component_pool_data = (Camera_Comp_t*) component_pool->data;
-    component_pool_data[entt_id] = (Camera_Comp_t) {0};
+    unsigned char *comp = comp_get_from_pool(component_pool, entt_id);
+    for (size_t i=0; i<component_pool->data_type_size; i++) {
+        comp[i]=0;
+    }
 
     return;
 }

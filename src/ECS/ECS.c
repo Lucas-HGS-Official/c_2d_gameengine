@@ -80,7 +80,9 @@ void entities_add_entity(Entities_t *entity, int16_t id) {
 void entities_remove_entity(Entities_t *entity, int16_t id) {
     for (int16_t i=0; i<entity->length; i++) {
         if (entity->id_list[i] == id) {
-            entity->id_list[i] = -1;
+            entity->id_list[i] = entity->id_list[entity->length-1];
+            entity->length--;
+
             if (i == entity->length-1) {
                 entity->length--;
             }

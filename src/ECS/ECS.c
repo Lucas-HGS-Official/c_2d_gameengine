@@ -33,7 +33,7 @@ void destroy_pool(ComponentPool_t *pool);
 static void comp_pool_resize_pool(ComponentPool_t *component_pool, int16_t size_to_add);
 static void comp_pool_set_comp(ComponentPool_t *component_pool, int16_t entt_id, void *comp);
 static void *comp_pool_get_comp(ComponentPool_t *component_pool, int16_t entt_id);
-static void comp_pool_remove_from_comp(ComponentPool_t *component_pool, int16_t entt_id);
+static void comp_pool_remove_comp(ComponentPool_t *component_pool, int16_t entt_id);
 
 
 void world_add_entity_to_systems(World_t *world, int16_t entt_id);
@@ -197,7 +197,7 @@ void comp_pool_resize_pool(ComponentPool_t *component_pool, int16_t size_to_add)
     component_pool->data = MemRealloc(component_pool->data, new_memory_size);
     component_pool->length = new_size;
     for (int i=old_length; i<component_pool->length; i++) {
-        comp_pool_remove_from_comp(component_pool, i);
+        comp_pool_remove_comp(component_pool, i);
     }
     component_pool->length = new_size;
 
@@ -219,7 +219,7 @@ void *comp_pool_get_comp(ComponentPool_t *component_pool, int16_t entt_id) {
 
     return (component_pool->data + (entt_id * component_pool->data_type_size));
 }
-void comp_pool_remove_from_comp(ComponentPool_t *component_pool, int16_t entt_id) {
+void comp_pool_remove_comp(ComponentPool_t *component_pool, int16_t entt_id) {
     unsigned char *comp = comp_pool_get_comp(component_pool, entt_id);
     for (size_t i=0; i<component_pool->data_type_size; i++) {
         comp[i]=0;
@@ -364,7 +364,7 @@ void world_remove_component_from_entity(World_t *world, int16_t entt_id, int com
 
     BITCLEAR(world->signatures[entt_id].signature, comp_type);
     ComponentPool_t *comp_pool = &world->comp_pools[comp_type];
-    comp_pool_remove_from_comp(comp_pool, entt_id);
+    comp_pool_remove_comp(comp_pool, entt_id);
 
     return;
 }

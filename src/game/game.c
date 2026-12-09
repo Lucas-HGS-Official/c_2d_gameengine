@@ -22,6 +22,7 @@
 #include "camera_system.c"
 
 #include "boxcollider_comp.h"
+#include "projectileemitter_comp.h"
 #include "camera_comp.h"
 #include "animation_comp.h"
 #include "rigidbody_comp.h"
@@ -165,6 +166,7 @@ void setup_game(Game_t *game) {
     comp_pools[BOXCOLLIDER_COMP] = init_comp_pool(sizeof(BoxCollider_Comp_t));
     comp_pools[KEYBOARDCONTROL_COMP] = init_comp_pool(sizeof(KeyboardControl_Comp_t));
     comp_pools[CAMERA_COMP] = init_comp_pool(sizeof(Camera_Comp_t));
+    comp_pools[PROJECTILEEMITTER_COMP] = init_comp_pool(sizeof(ProjectileEmitter_comp_t));
 
     systems[MOVEMENT_SYS] = init_movement_system();
     systems[RENDER_SYS] = init_render_system();
@@ -251,6 +253,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
             .x=chopper_transform.position.x, .y=chopper_transform.position.y
         },
     };
+    ProjectileEmitter_comp_t chopper_emitter = {};
     entts->chopper = world_create_entity(world);
     world_set_component_to_entity(world, entts->chopper, RIGIDBODY_COMP, &chopper_rigidbody);
     world_set_component_to_entity(world, entts->chopper, TRANSFORM_COMP, &chopper_transform);
@@ -258,6 +261,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     world_set_component_to_entity(world, entts->chopper, ANIMATION_COMP, &chopper_animation);
     world_set_component_to_entity(world, entts->chopper, BOXCOLLIDER_COMP, &chopper_boxcollider);
     world_set_component_to_entity(world, entts->chopper, KEYBOARDCONTROL_COMP, &chopper_keyboard_control);
+    world_set_component_to_entity(world, entts->chopper, PROJECTILEEMITTER_COMP, &chopper_emitter);
 
 
     Transform_Comp_t radar_transform = {

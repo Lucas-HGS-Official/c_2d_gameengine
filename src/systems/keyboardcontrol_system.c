@@ -1,4 +1,4 @@
-#include "keyboardcontrol_system.h"
+#pragma once
 
 #include <raylib.h>
 #include <stdint.h>

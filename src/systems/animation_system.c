@@ -1,4 +1,4 @@
-#include "animation_system.h"
+#pragma once
 
 #include <stdint.h>
 

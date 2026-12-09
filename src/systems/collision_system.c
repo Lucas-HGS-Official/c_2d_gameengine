@@ -1,4 +1,4 @@
-#include "collision_system.h"
+#pragma once
 
 #include <raylib.h>
 #include <stdbool.h>

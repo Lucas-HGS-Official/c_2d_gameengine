@@ -1,4 +1,4 @@
-#include "damage_system.h"
+#pragma once
 
 #include <stdint.h>
 

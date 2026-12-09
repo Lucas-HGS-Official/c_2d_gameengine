@@ -8,8 +8,7 @@ INCLUDE_PATH = $(INCLUDE_PATH_LIBS) $(INCLUDE_PATH_ENGINE)
 
 SRC_FILES_LIBS = libs/log_dot_c/*.c \
 				 libs/darray/*.c
-SRC_FILES_ENGINE = src/systems/*.c \
-				   src/ECS/*.c \
+SRC_FILES_ENGINE = src/ECS/*.c \
 				   src/assets_manager/*.c \
 				   src/event_bus/*.c
 SRC_FILES = src/*.c \

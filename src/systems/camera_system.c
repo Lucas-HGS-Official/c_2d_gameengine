@@ -1,4 +1,4 @@
-#include "camera_system.h"
+#pragma once
 
 #include <raylib.h>
 #include <raymath.h>

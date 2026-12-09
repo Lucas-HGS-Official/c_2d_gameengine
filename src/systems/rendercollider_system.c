@@ -1,4 +1,4 @@
-#include "rendercollider_system.h"
+#pragma once
 
 #include <raylib.h>
 #include <stdbool.h>

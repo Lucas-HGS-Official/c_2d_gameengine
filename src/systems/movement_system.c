@@ -1,4 +1,4 @@
-#include "movement_system.h"
+#pragma once
 
 #include <stdint.h>
 

@@ -1,4 +1,4 @@
-#include "render_system.h"
+#pragma once
 
 #include <stdint.h>
 #include <stdlib.h>

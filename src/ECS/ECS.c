@@ -207,8 +207,8 @@ void comp_pool_set_comp(ComponentPool_t *component_pool, int16_t entt_id, void *
     if (entt_id >= component_pool->length) {
         comp_pool_resize_pool(component_pool, entt_id+SLOTS_TO_ADD);
     }
-    unsigned char *comp = comp_pool_get_comp(component_pool, entt_id);
-    unsigned char *new_comp = component;
+    uint8_t *comp = comp_pool_get_comp(component_pool, entt_id);
+    uint8_t *new_comp = component;
     for (size_t i=0; i<component_pool->data_type_size; i++) {
         comp[i]=new_comp[i];
     }
@@ -220,7 +220,7 @@ void *comp_pool_get_comp(ComponentPool_t *component_pool, int16_t entt_id) {
     return (component_pool->data + (entt_id * component_pool->data_type_size));
 }
 void comp_pool_remove_comp(ComponentPool_t *component_pool, int16_t entt_id) {
-    unsigned char *comp = comp_pool_get_comp(component_pool, entt_id);
+    uint8_t *comp = comp_pool_get_comp(component_pool, entt_id);
     for (size_t i=0; i<component_pool->data_type_size; i++) {
         comp[i]=0;
     }
@@ -254,12 +254,16 @@ void destroy_world(World_t *world) {
     destroy_entities(&world->entts_free_ids);
     log_info("freed all entities in the world struct");
 
-    for (int i=0; i<world->systems_size; i++) {
-        destroy_entities(&world->systems[i].entities);
+    for (int i=0; i<MAX_SYSTEMS; i++) {
+        if (world->systems[i].is_system_initialized) {
+            destroy_entities(&world->systems[i].entities);
+        }
     }
     // MemFree(world->systems);
-    for (int i=0; i<world->comp_pools_size; i++) {
-        destroy_pool_data(&world->comp_pools[i]);
+    for (int i=0; i<MAX_COMPONENTS; i++) {
+        if (world->comp_pools[i].is_pool_initialized) {
+            destroy_pool_data(&world->comp_pools[i]);
+        }
     }
     // MemFree(world->comp_pools);
 
@@ -388,7 +392,7 @@ bool world_has_system(World_t *world, int system_to_check) {
 }
 void world_add_entity_to_systems(World_t *world, int16_t entt_id) {
     // log_info("adding entity %i to systems", entt_id);
-    for (int i=0; i<world->systems_size; i++) {
+    for (int i=0; i<MAX_SYSTEMS; i++) {
         if (!world_has_system(world, i)) {
             continue;
         }
@@ -420,7 +424,7 @@ void world_add_entity_to_systems(World_t *world, int16_t entt_id) {
 }
 void world_remove_entity_from_systems(World_t *world, int16_t entt_id) {
     log_info("removing entity %i from systems", entt_id);
-    for (int i=0; i<world->systems_size; i++) {
+    for (int i=0; i<MAX_SYSTEMS; i++) {
         if (!world_has_system(world, i)) {
             continue;
         }

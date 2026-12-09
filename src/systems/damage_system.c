@@ -36,7 +36,7 @@ void damage_system_update(System_t *damage_system, World_t *world) {
             continue;
         }
 
-        BoxCollider_Comp_t *boxcollider_entt = SYSTEM_GET_COMP(world, BOXCOLLIDER_COMP, entt_id);
+        BoxCollider_Comp_t *boxcollider_entt = world_get_component_of_entity(world, entt_id, BOXCOLLIDER_COMP);
     }
 }
 

@@ -25,8 +25,8 @@ void animation_system_update(System_t *animation_system, World_t *world, float d
             continue;
         }
 
-        Sprite_Comp_t *sprite_entt = SYSTEM_GET_COMP(world, SPRITE_COMP, entt_id);
-        Animation_Comp_t *animation_entt = SYSTEM_GET_COMP(world, ANIMATION_COMP, entt_id);
+        Sprite_Comp_t *sprite_entt = world_get_component_of_entity(world, entt_id, SPRITE_COMP);
+        Animation_Comp_t *animation_entt = world_get_component_of_entity(world, entt_id, ANIMATION_COMP);
 
         if (animation_entt->current_frame >= animation_entt->num_frames) {
             animation_entt->current_frame = 0;

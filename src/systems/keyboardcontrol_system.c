@@ -37,9 +37,9 @@ static void _keyboard_control_system_update(System_t *keyboard_control_system, W
             continue;
         }
 
-        KeyboardControl_Comp_t *keyboard_control_entt = SYSTEM_GET_COMP(world, KEYBOARDCONTROL_COMP, entt_id);
-        RigidBody_Comp_t *rigidbody_entt = SYSTEM_GET_COMP(world, RIGIDBODY_COMP, entt_id);
-        Sprite_Comp_t *sprite_entt = SYSTEM_GET_COMP(world, SPRITE_COMP, entt_id);
+        KeyboardControl_Comp_t *keyboard_control_entt = world_get_component_of_entity(world, entt_id, KEYBOARDCONTROL_COMP);
+        RigidBody_Comp_t *rigidbody_entt = world_get_component_of_entity(world, entt_id, RIGIDBODY_COMP);
+        Sprite_Comp_t *sprite_entt = world_get_component_of_entity(world, entt_id, SPRITE_COMP);
 
         switch (key) {
             case KEY_UP:

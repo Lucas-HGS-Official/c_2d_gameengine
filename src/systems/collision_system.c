@@ -31,8 +31,8 @@ void collision_system_update(System_t *collision_system, Game_t *game, World_t *
             continue;
         }
 
-        Transform_Comp_t *transform_entt = SYSTEM_GET_COMP(world, TRANSFORM_COMP, entt_id);
-        BoxCollider_Comp_t *boxcollider_entt = SYSTEM_GET_COMP(world, BOXCOLLIDER_COMP, entt_id);
+        Transform_Comp_t *transform_entt = world_get_component_of_entity(world, entt_id, TRANSFORM_COMP);
+        BoxCollider_Comp_t *boxcollider_entt = world_get_component_of_entity(world, entt_id, BOXCOLLIDER_COMP);
 
         Rectangle collision_box_entt = {
             .width=boxcollider_entt->width,
@@ -54,8 +54,8 @@ void collision_system_update(System_t *collision_system, Game_t *game, World_t *
                 continue;
             }
 
-            Transform_Comp_t *transform_collided_entt = SYSTEM_GET_COMP(world, TRANSFORM_COMP, entt_collision_check_id);
-            BoxCollider_Comp_t *boxcollider_collided_entt = SYSTEM_GET_COMP(world, BOXCOLLIDER_COMP, entt_collision_check_id);
+            Transform_Comp_t *transform_collided_entt = world_get_component_of_entity(world, entt_collision_check_id, TRANSFORM_COMP);
+            BoxCollider_Comp_t *boxcollider_collided_entt = world_get_component_of_entity(world, entt_collision_check_id, BOXCOLLIDER_COMP);
 
             Rectangle collided_box_entt = {
                 .width=boxcollider_collided_entt->width,

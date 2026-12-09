@@ -10,6 +10,9 @@
 #include "log_dot_c/log.h"
 
 
+#define SLOTS_TO_ADD 100
+
+
 void destroy_entities(Entities_t *entity);
 
 void entities_add_entity(Entities_t *entity, int16_t id);
@@ -26,6 +29,11 @@ void system_remove_entity(System_t *system, int16_t entity_id);
 ComponentPool_t *comp_pool_create_pool(void);
 void destroy_pool_data(ComponentPool_t *pool);
 void destroy_pool(ComponentPool_t *pool);
+
+static void comp_pool_resize_pool(ComponentPool_t *component_pool, int16_t size_to_add);
+static void comp_pool_set_comp(ComponentPool_t *component_pool, int16_t entt_id, void *comp);
+static void *comp_pool_get_comp(ComponentPool_t *component_pool, int16_t entt_id);
+static void comp_pool_remove_from_comp(ComponentPool_t *component_pool, int16_t entt_id);
 
 
 void world_add_entity_to_systems(World_t *world, int16_t entt_id);
@@ -144,7 +152,17 @@ void system_remove_entity(System_t *system, int16_t entity_id) {
     return;
 }
 
+ComponentPool_t init_comp_pool(size_t comp_type_size) {
+    ComponentPool_t component_pool = {0};
+    component_pool.data_type_size = comp_type_size;
 
+    comp_pool_resize_pool(&component_pool, SLOTS_TO_ADD);
+
+    component_pool.is_pool_initialized = true;
+    log_info("%s pool initilized", "camera");
+
+    return component_pool;
+}
 ComponentPool_t *comp_pool_create_pool(void) {
     ComponentPool_t *new_pool = MemAlloc(sizeof(ComponentPool_t));
     *new_pool = (ComponentPool_t) {0};
@@ -168,6 +186,45 @@ void destroy_pool(ComponentPool_t *pool) {
     destroy_pool_data(pool);
     MemFree(pool);
     log_info("freed component pool");
+
+    return;
+}
+
+void comp_pool_resize_pool(ComponentPool_t *component_pool, int16_t size_to_add) {
+    log_info("re-sizing %s component pool", "camera");
+    int16_t old_length = component_pool->length;
+    int16_t new_size = old_length + size_to_add;
+    size_t new_memory_size = component_pool->data_type_size * new_size;
+    component_pool->data = MemRealloc(component_pool->data, new_memory_size);
+    component_pool->length = new_size;
+    for (int i=old_length; i<component_pool->length; i++) {
+        comp_pool_remove_from_comp(component_pool, i);
+    }
+    component_pool->length = new_size;
+
+    return;
+}
+void comp_pool_set_comp(ComponentPool_t *component_pool, int16_t entt_id, void *component) {
+    if (entt_id >= component_pool->length) {
+        comp_pool_resize_pool(component_pool, entt_id+SLOTS_TO_ADD);
+    }
+    unsigned char *comp = comp_pool_get_comp(component_pool, entt_id);
+    unsigned char *new_comp = component;
+    for (size_t i=0; i<component_pool->data_type_size; i++) {
+        comp[i]=new_comp[i];
+    }
+
+    return;
+}
+void *comp_pool_get_comp(ComponentPool_t *component_pool, int16_t entt_id) {
+
+    return (component_pool->data + (entt_id * component_pool->data_type_size));
+}
+void comp_pool_remove_from_comp(ComponentPool_t *component_pool, int16_t entt_id) {
+    unsigned char *comp = comp_pool_get_comp(component_pool, entt_id);
+    for (size_t i=0; i<component_pool->data_type_size; i++) {
+        comp[i]=0;
+    }
 
     return;
 }
@@ -286,7 +343,7 @@ void world_set_component_to_entity(World_t *world, int16_t entt_id, int comp_typ
         return;
     }
     BITSET(world->signatures[entt_id].signature, comp_type);
-    world->comp_pools[comp_type].set_comp(&world->comp_pools[comp_type], entt_id, comp);
+    comp_pool_set_comp(&world->comp_pools[comp_type], entt_id, comp);
 
     return;
 }
@@ -298,7 +355,7 @@ void *world_get_component_of_entity(World_t *world, int16_t entt_id, int comp_ty
     Signature_t entt_signature = world->signatures[entt_id];
     if (BITTEST(entt_signature.signature, comp_type)) {
         ComponentPool_t *comp_pool = &world->comp_pools[comp_type];
-        return comp_pool->get_comp(comp_pool, entt_id);
+        return comp_pool_get_comp(comp_pool, entt_id);
     }
 
     return NULL;
@@ -308,7 +365,7 @@ void world_remove_component_from_entity(World_t *world, int16_t entt_id, int com
 
     BITCLEAR(world->signatures[entt_id].signature, comp_type);
     ComponentPool_t *comp_pool = &world->comp_pools[comp_type];
-    comp_pool->remove_comp(comp_pool, entt_id);
+    comp_pool_remove_from_comp(comp_pool, entt_id);
 
     return;
 }

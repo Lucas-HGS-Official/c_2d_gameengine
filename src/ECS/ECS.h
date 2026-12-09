@@ -37,11 +37,6 @@ typedef struct ComponentPool_t {
     int16_t length;
     size_t data_type_size;
 
-    void (*resize) (struct ComponentPool_t *, int16_t);
-    void (*set_comp) (struct ComponentPool_t *, int16_t, void *);
-    void *(*get_comp) (struct ComponentPool_t *, int16_t);
-    void (*remove_comp) (struct ComponentPool_t *, int16_t);
-
     bool is_pool_initialized;
 } ComponentPool_t;
 
@@ -65,6 +60,8 @@ typedef struct World_t {
 Entities_t init_entities(void);
 
 System_t init_system(int n_args, ...);
+
+ComponentPool_t init_comp_pool(size_t comp_type_size);
 
 
 World_t *world_create_world(void);

@@ -6,7 +6,6 @@
 #include <raylib.h>
 #include <raymath.h>
 
-#include "ECS.h"
 #include "game.h"
 
 
@@ -18,5 +17,3 @@ typedef struct Sprite_Comp_t {
     TEXTURES_E texture_id;
     bool is_fixed;
 } Sprite_Comp_t;
-
-ComponentPool_t init_sprite_comp_pool(void);

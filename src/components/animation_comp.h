@@ -5,8 +5,6 @@
 #include <raylib.h>
 #include <raymath.h>
 
-#include "ECS.h"
-
 
 typedef struct Animation_Comp_t {
     uint32_t num_frames;
@@ -15,6 +13,3 @@ typedef struct Animation_Comp_t {
     float frame_time;
     float timer;
 } Animation_Comp_t;
-
-
-ComponentPool_t init_animation_comp_pool(void);

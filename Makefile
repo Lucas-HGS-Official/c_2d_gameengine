@@ -10,7 +10,6 @@ SRC_FILES_LIBS = libs/log_dot_c/*.c \
 				 libs/darray/*.c
 SRC_FILES_ENGINE = src/systems/*.c \
 				   src/ECS/*.c \
-				   src/components/*.c \
 				   src/assets_manager/*.c \
 				   src/event_bus/*.c
 SRC_FILES = src/*.c \

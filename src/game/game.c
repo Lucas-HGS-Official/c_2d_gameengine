@@ -158,13 +158,13 @@ void setup_game(Game_t *game) {
     ComponentPool_t *comp_pools = world->comp_pools;
     System_t *systems = world->systems;
 
-    comp_pools[TRANSFORM_COMP] = init_transform_comp_pool();
-    comp_pools[RIGIDBODY_COMP] = init_rigidbody_comp_pool();
-    comp_pools[SPRITE_COMP] = init_sprite_comp_pool();
-    comp_pools[ANIMATION_COMP] = init_animation_comp_pool();
-    comp_pools[BOXCOLLIDER_COMP] = init_boxcollider_comp_pool();
-    comp_pools[KEYBOARDCONTROL_COMP] = init_keyboard_control_comp_pool();
-    comp_pools[CAMERA_COMP] = init_camera_comp_pool();
+    comp_pools[TRANSFORM_COMP] = init_comp_pool(sizeof(Transform_Comp_t));
+    comp_pools[RIGIDBODY_COMP] = init_comp_pool(sizeof(RigidBody_Comp_t));
+    comp_pools[SPRITE_COMP] = init_comp_pool(sizeof(Sprite_Comp_t));
+    comp_pools[ANIMATION_COMP] = init_comp_pool(sizeof(Animation_Comp_t));
+    comp_pools[BOXCOLLIDER_COMP] = init_comp_pool(sizeof(BoxCollider_Comp_t));
+    comp_pools[KEYBOARDCONTROL_COMP] = init_comp_pool(sizeof(KeyboardControl_Comp_t));
+    comp_pools[CAMERA_COMP] = init_comp_pool(sizeof(Camera_Comp_t));
     world->comp_pools_size = NUM_COMPONENTS;
 
     systems[MOVEMENT_SYS] = init_movement_system();

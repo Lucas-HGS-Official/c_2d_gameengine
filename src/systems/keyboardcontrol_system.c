@@ -30,28 +30,28 @@ static void _keyboard_control_system_update(System_t *keyboard_control_system, W
             continue;
         }
 
-        KeyboardControl_Comp_t *keyboard_control_entt = world_get_component_of_entity(world, entt_id, KEYBOARDCONTROL_COMP);
-        RigidBody_Comp_t *rigidbody_entt = world_get_component_of_entity(world, entt_id, RIGIDBODY_COMP);
+        KeyboardControl_Comp_t *keyboard_control = world_get_component_of_entity(world, entt_id, KEYBOARDCONTROL_COMP);
+        RigidBody_Comp_t *rigidbody = world_get_component_of_entity(world, entt_id, RIGIDBODY_COMP);
         Sprite_Comp_t *sprite_entt = world_get_component_of_entity(world, entt_id, SPRITE_COMP);
 
         switch (key) {
             case KEY_UP:
-                rigidbody_entt->velocity = keyboard_control_entt->up_velocity;
+                rigidbody->velocity = keyboard_control->up_velocity;
                 sprite_entt->rec.y = sprite_entt->rec.height * 0;
                 break;
 
             case KEY_DOWN:
-                rigidbody_entt->velocity = keyboard_control_entt->down_velocity;
+                rigidbody->velocity = keyboard_control->down_velocity;
                 sprite_entt->rec.y = sprite_entt->rec.height * 2;
                 break;
 
             case KEY_RIGHT:
-                rigidbody_entt->velocity = keyboard_control_entt->right_velocity;
+                rigidbody->velocity = keyboard_control->right_velocity;
                 sprite_entt->rec.y = sprite_entt->rec.height * 1;
                 break;
 
             case KEY_LEFT:
-                rigidbody_entt->velocity = keyboard_control_entt->left_velocity;
+                rigidbody->velocity = keyboard_control->left_velocity;
                 sprite_entt->rec.y = sprite_entt->rec.height * 3;
                 break;
         }

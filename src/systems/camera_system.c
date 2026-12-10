@@ -21,13 +21,13 @@ void camera_system_update(System_t *camera_system, World_t *world) {
             continue;
         }
 
-        Camera_Comp_t *camera_entt = world_get_component_of_entity(world, entt_id, CAMERA_COMP);
-        Transform_Comp_t *transform_entt = world_get_component_of_entity(world, entt_id, TRANSFORM_COMP);
+        Camera_Comp_t *camera = world_get_component_of_entity(world, entt_id, CAMERA_COMP);
+        Transform_Comp_t *transform = world_get_component_of_entity(world, entt_id, TRANSFORM_COMP);
 
-        Vector2 *cam_target = &camera_entt->cam->target;
+        Vector2 *cam_target = &camera->cam->target;
 
-        *cam_target = transform_entt->position;
-        cam_target->x=Clamp(cam_target->x, camera_entt->min.x, camera_entt->max.x);
-        cam_target->y=Clamp(cam_target->y, camera_entt->min.y, camera_entt->max.y);
+        *cam_target = transform->position;
+        cam_target->x=Clamp(cam_target->x, camera->min.x, camera->max.x);
+        cam_target->y=Clamp(cam_target->y, camera->min.y, camera->max.y);
     }
 }

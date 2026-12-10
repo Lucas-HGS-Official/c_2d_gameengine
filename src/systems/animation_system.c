@@ -18,17 +18,17 @@ void animation_system_update(System_t *animation_system, World_t *world, float d
         }
 
         Sprite_Comp_t *sprite_entt = world_get_component_of_entity(world, entt_id, SPRITE_COMP);
-        Animation_Comp_t *animation_entt = world_get_component_of_entity(world, entt_id, ANIMATION_COMP);
+        Animation_Comp_t *animation = world_get_component_of_entity(world, entt_id, ANIMATION_COMP);
 
-        if (animation_entt->current_frame >= animation_entt->num_frames) {
-            animation_entt->current_frame = 0;
+        if (animation->current_frame >= animation->num_frames) {
+            animation->current_frame = 0;
         }
-        if (animation_entt->timer < 0.f) {
-            animation_entt->timer = animation_entt->frame_time;
-            animation_entt->current_frame++;
+        if (animation->timer < 0.f) {
+            animation->timer = animation->frame_time;
+            animation->current_frame++;
         }
-        animation_entt->timer -= dt;
+        animation->timer -= dt;
 
-        sprite_entt->rec.x = sprite_entt->rec.width * animation_entt->current_frame;
+        sprite_entt->rec.x = sprite_entt->rec.width * animation->current_frame;
     }
 }

@@ -21,14 +21,14 @@ void rendercollider_system_update(System_t *rendercollider_system, Camera2D *cam
             continue;
         }
 
-        Transform_Comp_t *transform_entt = world_get_component_of_entity(world, entt_id, TRANSFORM_COMP);
-        BoxCollider_Comp_t *boxcollider_entt = world_get_component_of_entity(world, entt_id, BOXCOLLIDER_COMP);
+        Transform_Comp_t *transform = world_get_component_of_entity(world, entt_id, TRANSFORM_COMP);
+        BoxCollider_Comp_t *boxcollider = world_get_component_of_entity(world, entt_id, BOXCOLLIDER_COMP);
 
         Rectangle collision_box_entt = {
-            .width=boxcollider_entt->width,
-            .height=boxcollider_entt->height,
-            .x=boxcollider_entt->x + transform_entt->position.x,
-            .y=boxcollider_entt->y + transform_entt->position.y,
+            .width=boxcollider->width,
+            .height=boxcollider->height,
+            .x=boxcollider->x + transform->position.x,
+            .y=boxcollider->y + transform->position.y,
         };
 
         BeginMode2D(*camera);

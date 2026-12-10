@@ -23,7 +23,7 @@ static int _comp_z_index(const void * elem1, const void * elem2);
 
 
 void render_system_update(System_t *render_system, Camera2D *camera,  World_t *world, AssetsManager_t *assets_manager) {
-    Transform_Comp_t *transform_entt = NULL;
+    Transform_Comp_t *transform = NULL;
     Sprite_Comp_t *sprite_entt = NULL;
 
     Renderable_Entity *render_entt_darr = NULL;
@@ -34,11 +34,11 @@ void render_system_update(System_t *render_system, Camera2D *camera,  World_t *w
             continue;
         }
 
-        transform_entt = world_get_component_of_entity(world, entt_id, TRANSFORM_COMP);
+        transform = world_get_component_of_entity(world, entt_id, TRANSFORM_COMP);
         sprite_entt = world_get_component_of_entity(world, entt_id, SPRITE_COMP);
 
         Renderable_Entity new_render_entt = {
-            .transform=transform_entt,
+            .transform=transform,
             .sprite=sprite_entt,
         };
 
@@ -49,25 +49,25 @@ void render_system_update(System_t *render_system, Camera2D *camera,  World_t *w
 
     for (int16_t i=0; i<darray_size(render_entt_darr); i++) {
         sprite_entt = render_entt_darr[i].sprite;
-        transform_entt = render_entt_darr[i].transform;
+        transform = render_entt_darr[i].transform;
 
         Texture2D entt_texture = assets_manager->textures_arr[sprite_entt->texture_id];
         Rectangle entt_dest_rec = {
-            .x=transform_entt->position.x,
-            .y=transform_entt->position.y,
-            .width=sprite_entt->rec.width * transform_entt->scale,
-            .height=sprite_entt->rec.height * transform_entt->scale,
+            .x=transform->position.x,
+            .y=transform->position.y,
+            .width=sprite_entt->rec.width * transform->scale,
+            .height=sprite_entt->rec.height * transform->scale,
         };
         Rectangle entt_src_rec = sprite_entt->rec;
 
         if (!sprite_entt->is_fixed) {
             BeginMode2D(*camera);
 
-            DrawTexturePro(entt_texture, entt_src_rec, entt_dest_rec, sprite_entt->origin, transform_entt->rotation, sprite_entt->color);
+            DrawTexturePro(entt_texture, entt_src_rec, entt_dest_rec, sprite_entt->origin, transform->rotation, sprite_entt->color);
 
             EndMode2D();
         } else {
-            DrawTexturePro(entt_texture, entt_src_rec, entt_dest_rec, sprite_entt->origin, transform_entt->rotation, sprite_entt->color);
+            DrawTexturePro(entt_texture, entt_src_rec, entt_dest_rec, sprite_entt->origin, transform->rotation, sprite_entt->color);
         }
     }
     darray_free(render_entt_darr);

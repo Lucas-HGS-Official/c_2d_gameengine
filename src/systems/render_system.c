@@ -5,7 +5,6 @@
 
 #include <raylib.h>
 #include "darray/darray.h"
-#include "log_dot_c/log.h"
 
 #include "ECS.h"
 #include "game.h"
@@ -22,12 +21,7 @@ typedef struct Renderable_Entity {
 
 static int _comp_z_index(const void * elem1, const void * elem2);
 
-System_t init_render_system() {
-    System_t new_render_system = init_system(2, TRANSFORM_COMP, SPRITE_COMP);
-    log_info("render system initialized");
 
-    return new_render_system;
-}
 void render_system_update(System_t *render_system, Camera2D *camera,  World_t *world, AssetsManager_t *assets_manager) {
     Transform_Comp_t *transform_entt = NULL;
     Sprite_Comp_t *sprite_entt = NULL;

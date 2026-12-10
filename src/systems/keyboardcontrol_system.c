@@ -7,7 +7,6 @@
 #include "game.h"
 #include "event_bus.h"
 #include "keyboardcontrol_comp.h"
-#include "log_dot_c/log.h"
 
 #include "keypressed_event.h"
 #include "rigidbody_comp.h"
@@ -17,12 +16,7 @@
 static void _keyboard_control_system_update(System_t *keyboard_control_system, World_t *world, int key);
 static void _on_key_pressed(World_t *world, void *keypressed_event);
 
-System_t init_keyboard_control_system(void) {
-    System_t new_keyboard_control_system = init_system(3, KEYBOARDCONTROL_COMP, RIGIDBODY_COMP, SPRITE_COMP);
-    log_info("movement system initialized");
 
-    return new_keyboard_control_system;
-}
 void keyboard_control_system_subscribe_to_events(EventBus_t *event_bus) {
     EventCallack_t key_pressed_event = { .callback=&_on_key_pressed };
     subscribe_to_event(event_bus, KEY_PRESSED_EVENT, key_pressed_event);

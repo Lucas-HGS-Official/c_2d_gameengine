@@ -4,20 +4,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#include "log_dot_c/log.h"
-
 #include "ECS.h"
 #include "game.h"
 #include "transform_comp.h"
 #include "boxcollider_comp.h"
 
 
-System_t init_rendercollider_system(void) {
-    System_t new_rendercollider_system = init_system(2, TRANSFORM_COMP, BOXCOLLIDER_COMP);
-    log_info("render collider system initialized");
-
-    return new_rendercollider_system;
-}
 void rendercollider_system_update(System_t *rendercollider_system, Camera2D *camera,  World_t *world, bool is_debugging) {
     if (!is_debugging) {
         return;

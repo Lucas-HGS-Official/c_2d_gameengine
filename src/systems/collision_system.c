@@ -8,20 +8,12 @@
 
 #include "ECS.h"
 #include "event_bus.h"
-#include "log_dot_c/log.h"
 #include "game.h"
 
 #include "transform_comp.h"
 #include "boxcollider_comp.h"
 
 
-
-System_t init_collision_system(void) {
-    System_t new_collision_system = init_system(2, TRANSFORM_COMP, BOXCOLLIDER_COMP);
-    log_info("collision system initialized");
-
-    return new_collision_system;
-}
 void collision_system_update(System_t *collision_system, Game_t *game, World_t *world) {
     int16_t n_entitites = collision_system->entities.length;
     for (int16_t i=0; i<n_entitites; i++) {

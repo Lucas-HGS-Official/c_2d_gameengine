@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 #include "animation_comp.h"
-#include "log_dot_c/log.h"
 
 #include "ECS.h"
 #include "game.h"
@@ -11,12 +10,6 @@
 #include "animation_comp.h"
 
 
-System_t init_animation_system() {
-    System_t new_animation_system = init_system(2, SPRITE_COMP, ANIMATION_COMP);
-    log_info("animation system initialized");
-
-    return new_animation_system;
-}
 void animation_system_update(System_t *animation_system, World_t *world, float dt) {
     for (int16_t i=0; i<animation_system->entities.length; i++) {
         int16_t entt_id = animation_system->entities.id_list[i];

@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 #include "ECS.h"
-#include "log_dot_c/log.h"
 #include "game.h"
 
 #include "camera_comp.h"
@@ -14,12 +13,6 @@
 #include "transform_comp.h"
 
 
-System_t init_camera_system(void) {
-    System_t new_camera_system = init_system(2, CAMERA_COMP, TRANSFORM_COMP);
-    log_info("collision system initialized");
-
-    return new_camera_system;
-}
 void camera_system_update(System_t *camera_system, World_t *world) {
     int16_t n_entitites = camera_system->entities.length;
     for (int16_t i=0; i<n_entitites; i++) {

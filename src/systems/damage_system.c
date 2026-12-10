@@ -15,12 +15,6 @@
 static void _on_collision(World_t *world, void *collision_event);
 
 
-System_t init_damage_system(void) {
-    System_t new_damage_system = init_system(1, BOXCOLLIDER_COMP);
-    log_info("damage system initialized");
-
-    return new_damage_system;
-}
 void damage_system_subscribe_to_events(EventBus_t *event_bus) {
     EventCallack_t collision_callback = { .callback = &_on_collision };
     subscribe_to_event(event_bus, COLLISION_EVENT, collision_callback);

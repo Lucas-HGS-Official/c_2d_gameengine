@@ -231,6 +231,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     assets_manager_add_texture(assets_manager, "assets/tilemaps/jungle.png", TILESET_TEXTURE);
     assets_manager_add_texture(assets_manager, "assets/images/chopper-spritesheet.png", CHOPPER_SPRITESHEET_TEXTURE);
     assets_manager_add_texture(assets_manager, "assets/images/radar.png", RADAR_SPRITESHEET_TEXTURE);
+    assets_manager_add_texture(assets_manager, "assets/images/bullet.png", BULLET_TEXTURE);
 
 
     Transform_Comp_t tank_transform = {
@@ -290,7 +291,8 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
 
         .damage=1,
         .on_screen_duration=10.f,
-        .emitting_frequency=.1f,
+        .emitting_frequency=1.f,
+        .velocity.x=100,
 
         .emitting_timer=chopper_emitter.emitting_frequency,
     };

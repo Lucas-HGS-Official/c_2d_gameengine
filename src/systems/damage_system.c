@@ -38,8 +38,8 @@ static void _on_collision(World_t *world, void *collision_event) {
 
     log_info("entity %i is colliding with entity %i", collision.a, collision.b);
 
-    world_kill_entity(world, collision.a);
-    world_kill_entity(world, collision.b);
+    // world_kill_entity(world, collision.a);
+    // world_kill_entity(world, collision.b);
 
     return;
 }

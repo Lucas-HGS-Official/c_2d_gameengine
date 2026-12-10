@@ -7,9 +7,9 @@
 
 typedef struct ProjectileEmitter_comp_t {
     Vector2 velocity;
-    float duration;
-    float timer;
-    int frequency;
+    float on_screen_duration;
+    float emitting_timer;
+    float emitting_frequency;
     int damage;
     int16_t emitting_entt_id;
     bool is_friendly;

@@ -251,6 +251,12 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     world_set_component_to_entity(world, entts->tank, BOXCOLLIDER_COMP,
         &(BoxCollider_Comp_t) { .height=32, .width=32 }
     );
+    world_set_component_to_entity(world, entts->tank, HEALTH_COMP,
+        &(Health_Comp_t) { 100 }
+    );
+    world_set_component_to_entity(world, entts->tank, PROJECTILEEMITTER_COMP,
+        &(ProjectileEmitter_comp_t) { .emitting_entt_id=entts->tank, .is_friendly=false, .damage=1, .on_screen_duration=10.f, .emitting_frequency=1.f, .velocity.x=100, .emitting_timer=1.f, }
+    );
 
 
     entts->chopper = world_create_entity(world);
@@ -272,8 +278,8 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     world_set_component_to_entity(world, entts->chopper, KEYBOARDCONTROL_COMP,
         &(KeyboardControl_Comp_t) { .up_velocity.y=-150, .down_velocity.y=150, .left_velocity.x=-150, .right_velocity.x=150, }
     );
-    world_set_component_to_entity(world, entts->chopper, PROJECTILEEMITTER_COMP,
-        &(ProjectileEmitter_comp_t) { .emitting_entt_id=entts->chopper, .is_friendly=true, .damage=1, .on_screen_duration=10.f, .emitting_frequency=1.f, .velocity.x=100, .emitting_timer=1.f, }
+    world_set_component_to_entity(world, entts->chopper, HEALTH_COMP,
+        &(Health_Comp_t) { 100 }
     );
 
 
@@ -353,6 +359,12 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     );
     world_set_component_to_entity(world, entts->truck, BOXCOLLIDER_COMP,
         &(BoxCollider_Comp_t) { .height=32, .width=32 }
+    );
+    world_set_component_to_entity(world, entts->chopper, HEALTH_COMP,
+        &(Health_Comp_t) { 100 }
+    );
+    world_set_component_to_entity(world, entts->truck, PROJECTILEEMITTER_COMP,
+        &(ProjectileEmitter_comp_t) { .emitting_entt_id=entts->truck, .is_friendly=false, .damage=1, .on_screen_duration=10.f, .emitting_frequency=1.f, .velocity.x=100, .emitting_timer=1.f, }
     );
 
     return;

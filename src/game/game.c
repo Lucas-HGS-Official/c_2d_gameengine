@@ -234,103 +234,58 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     assets_manager_add_texture(assets_manager, "assets/images/bullet.png", BULLET_TEXTURE);
 
 
-    Transform_Comp_t tank_transform = {
-        .position = (Vector2) { .x=10, .y=3 },
-        .rotation = 0.f,
-        .scale = 1.f,
-    };
-    RigidBody_Comp_t tank_rigidbody = {
-        .velocity = (Vector2) { .x=10, .y=0 },
-    };
-    Sprite_Comp_t tank_sprite = {
-        .texture_id = TANK_PANTHER_RIGHT_TEXTURE,
-        .rec.height = 32,
-        .rec.width = 32,
-        .z_index = 1,
-        .color = WHITE,
-    };
-    BoxCollider_Comp_t tank_boxcollider = tank_sprite.rec;
     entts->tank = world_create_entity(world);
-    world_set_component_to_entity(world, entts->tank, RIGIDBODY_COMP, &tank_rigidbody);
-    world_set_component_to_entity(world, entts->tank, TRANSFORM_COMP, &tank_transform);
-    world_set_component_to_entity(world, entts->tank, SPRITE_COMP, &tank_sprite);
-    world_set_component_to_entity(world, entts->tank, BOXCOLLIDER_COMP, &tank_boxcollider);
+    world_set_component_to_entity(world, entts->tank, RIGIDBODY_COMP,
+        &(RigidBody_Comp_t) { .velocity.x=10, .velocity.y=0, }
+    );
+    world_set_component_to_entity(world, entts->tank, TRANSFORM_COMP,
+        &(Transform_Comp_t) { .position.x=10, .position.y=3, .rotation=0.f, .scale=1.f, }
+    );
+    world_set_component_to_entity(world, entts->tank, SPRITE_COMP,
+        &(Sprite_Comp_t) { .texture_id=TANK_PANTHER_RIGHT_TEXTURE, .rec.height=32, .rec.width=32, .z_index=1, .color=WHITE, }
+    );
+    world_set_component_to_entity(world, entts->tank, BOXCOLLIDER_COMP,
+        &(BoxCollider_Comp_t) { .height=32, .width=32 }
+    );
 
 
-    Transform_Comp_t chopper_transform = {
-        .position = (Vector2) { .x=10, .y=50 },
-        .rotation = 0.f,
-        .scale = 1.f,
-    };
-    RigidBody_Comp_t chopper_rigidbody = {
-        .velocity = (Vector2) { 0 },
-    };
-    Sprite_Comp_t chopper_sprite = {
-        .texture_id = CHOPPER_SPRITESHEET_TEXTURE,
-        .rec.height = 32,
-        .rec.width = 32,
-        .z_index = 1,
-        .color = WHITE,
-    };
-    Animation_Comp_t chopper_animation = {
-        .num_frames = 2,
-        .frame_time = .1f,
-        .is_looping = true,
-        .timer = chopper_animation.frame_time,
-    };
-    BoxCollider_Comp_t chopper_boxcollider = chopper_sprite.rec;
-    KeyboardControl_Comp_t chopper_keyboard_control = {
-        .up_velocity.y=-150,
-        .down_velocity.y=150,
-        .left_velocity.x=-150,
-        .right_velocity.x=150,
-    };
-    ProjectileEmitter_comp_t chopper_emitter = {
-        .emitting_entt_id=entts->chopper,
-        .is_friendly=true,
-
-        .damage=1,
-        .on_screen_duration=10.f,
-        .emitting_frequency=1.f,
-        .velocity.x=100,
-
-        .emitting_timer=chopper_emitter.emitting_frequency,
-    };
     entts->chopper = world_create_entity(world);
-    world_set_component_to_entity(world, entts->chopper, RIGIDBODY_COMP, &chopper_rigidbody);
-    world_set_component_to_entity(world, entts->chopper, TRANSFORM_COMP, &chopper_transform);
-    world_set_component_to_entity(world, entts->chopper, SPRITE_COMP, &chopper_sprite);
-    world_set_component_to_entity(world, entts->chopper, ANIMATION_COMP, &chopper_animation);
-    world_set_component_to_entity(world, entts->chopper, BOXCOLLIDER_COMP, &chopper_boxcollider);
-    world_set_component_to_entity(world, entts->chopper, KEYBOARDCONTROL_COMP, &chopper_keyboard_control);
-    world_set_component_to_entity(world, entts->chopper, PROJECTILEEMITTER_COMP, &chopper_emitter);
+    world_set_component_to_entity(world, entts->chopper, RIGIDBODY_COMP,
+        &(RigidBody_Comp_t) { .velocity=(Vector2) { 0 }, }
+    );
+    world_set_component_to_entity(world, entts->chopper, TRANSFORM_COMP,
+        &(Transform_Comp_t) { .position.x=10, .position.y=50, .rotation=0.f, .scale=1.f, }
+    );
+    world_set_component_to_entity(world, entts->chopper, SPRITE_COMP,
+        &(Sprite_Comp_t) { .texture_id=CHOPPER_SPRITESHEET_TEXTURE, .rec.height=32, .rec.width=32, .z_index=1, .color=WHITE, }
+    );
+    world_set_component_to_entity(world, entts->chopper, ANIMATION_COMP,
+        &(Animation_Comp_t) { .num_frames=2, .frame_time=.1f, .is_looping=true, .timer=.1f, }
+    );
+    world_set_component_to_entity(world, entts->chopper, BOXCOLLIDER_COMP,
+        &(BoxCollider_Comp_t) { .height=32, .width=32 }
+    );
+    world_set_component_to_entity(world, entts->chopper, KEYBOARDCONTROL_COMP,
+        &(KeyboardControl_Comp_t) { .up_velocity.y=-150, .down_velocity.y=150, .left_velocity.x=-150, .right_velocity.x=150, }
+    );
+    world_set_component_to_entity(world, entts->chopper, PROJECTILEEMITTER_COMP,
+        &(ProjectileEmitter_comp_t) { .emitting_entt_id=entts->chopper, .is_friendly=true, .damage=1, .on_screen_duration=10.f, .emitting_frequency=1.f, .velocity.x=100, .emitting_timer=1.f, }
+    );
 
 
-    Transform_Comp_t radar_transform = {
-        .position = (Vector2) { .x=WINDOW_WIDTH-64 - 3, .y=3 },
-        .rotation = 0.f,
-        .scale = 1.f,
-    };
-    RigidBody_Comp_t radar_rigidbody = { 0 };
-    Sprite_Comp_t radar_sprite = {
-        .texture_id = RADAR_SPRITESHEET_TEXTURE,
-        .rec.height = 64,
-        .rec.width = 64,
-        .z_index = 2,
-        .is_fixed = true,
-        .color = WHITE,
-    };
-    Animation_Comp_t radar_animation = {
-        .num_frames = 8,
-        .frame_time = .05f,
-        .is_looping = true,
-        .timer = radar_animation.frame_time,
-    };
     entts->radar = world_create_entity(world);
-    world_set_component_to_entity(world, entts->radar, RIGIDBODY_COMP, &radar_rigidbody);
-    world_set_component_to_entity(world, entts->radar, TRANSFORM_COMP, &radar_transform);
-    world_set_component_to_entity(world, entts->radar, SPRITE_COMP, &radar_sprite);
-    world_set_component_to_entity(world, entts->radar, ANIMATION_COMP, &radar_animation);
+    world_set_component_to_entity(world, entts->radar, RIGIDBODY_COMP,
+        &(RigidBody_Comp_t) { 0 }
+    );
+    world_set_component_to_entity(world, entts->radar, TRANSFORM_COMP,
+        &(Transform_Comp_t) { .position=(Vector2) { .x=WINDOW_WIDTH-64 - 3, .y=3 }, .rotation=0.f, .scale=1.f, }
+    );
+    world_set_component_to_entity(world, entts->radar, SPRITE_COMP,
+        &(Sprite_Comp_t) { .texture_id=RADAR_SPRITESHEET_TEXTURE, .rec.height=64, .rec.width=64, .z_index=2, .is_fixed=true, .color=WHITE, }
+    );
+    world_set_component_to_entity(world, entts->radar, ANIMATION_COMP,
+        &(Animation_Comp_t) { .num_frames=8, .frame_time=.05f, .is_looping=true, .timer=.05f, }
+    );
 
 
     int tile_size = 32;
@@ -348,34 +303,20 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
 
             num = map_file[i-2] - '0';
             int src_rec_y = num*tile_size;
-
             num = map_file[i-1] - '0';
             int src_rec_x = num*tile_size;
+            Rectangle src_rec = { .x=src_rec_x, .y=src_rec_y, .width=tile_size, .height=tile_size, };
 
             float tile_true_size = tile_scale*tile_size;
-            Transform_Comp_t tile_transform = {
-                .position={ .x=x*tile_true_size, .y=y*tile_true_size },
-                .rotation=0.f,
-                .scale=tile_scale,
-            };
-
-            Rectangle src_rec = {
-                .x=src_rec_x,
-                .y=src_rec_y,
-                .width=tile_size,
-                .height=tile_size,
-            };
-            Sprite_Comp_t tile_sprite = {
-                .texture_id=TILESET_TEXTURE,
-                .rec = src_rec,
-                .z_index = 0,
-                .color = WHITE,
-            };
 
             int16_t new_tile = world_create_entity(world);
             darray_push(entts->tile_darr, new_tile);
-            world_set_component_to_entity(world, new_tile, TRANSFORM_COMP, &tile_transform);
-            world_set_component_to_entity(world, new_tile, SPRITE_COMP, &tile_sprite);
+            world_set_component_to_entity(world, new_tile, TRANSFORM_COMP,
+                &(Transform_Comp_t) { .position.x=x*tile_true_size, .position.y=y*tile_true_size, .rotation=0.f, .scale=tile_scale, }
+            );
+            world_set_component_to_entity(world, new_tile, SPRITE_COMP,
+                &(Sprite_Comp_t) { .texture_id=TILESET_TEXTURE, .rec=src_rec, .z_index=0, .color=WHITE, }
+            );
 
             x++;
             if (x>=num_cols-1) {
@@ -388,48 +329,27 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     UnloadFileText(map_file);
 
 
-    game->camera = (Camera2D) {
-        .offset={ .x=WINDOW_WIDTH/2.f, .y=WINDOW_HEIGHT/2.f },
-        .zoom=1.f,
-        .target={
-            .x=chopper_transform.position.x, .y=chopper_transform.position.y
-        },
-    };
-    float tile_real_size = tile_size*tile_scale;
-    Camera_Comp_t chopper_camera = {
-        .cam=&game->camera,
-        .min={
-            .x=WINDOW_WIDTH/2.f,
-            .y=WINDOW_HEIGHT/2.f
-        },
-        .max={
-            .x=(tile_real_size*num_cols)-WINDOW_WIDTH/2.f,
-            .y=(tile_real_size*num_rows)-WINDOW_HEIGHT/2.f
-        },
-    };
-    world_set_component_to_entity(world, entts->chopper, CAMERA_COMP, &chopper_camera);
+    float tilemap_real_size = tile_size*tile_scale;
+    Transform_Comp_t *chopper_transform = world_get_component_of_entity(world, entts->chopper, TRANSFORM_COMP);
+    game->camera = (Camera2D) { .offset.x=WINDOW_WIDTH/2.f, .offset.y=WINDOW_HEIGHT/2.f, .zoom=1.f, .target.x=chopper_transform->position.x, .target.y=chopper_transform->position.y, };
+    world_set_component_to_entity(world, entts->chopper, CAMERA_COMP,
+        &(Camera_Comp_t) { .cam=&game->camera, .min.x=WINDOW_WIDTH/2.f, .min.y=WINDOW_HEIGHT/2.f, .max.x=(tilemap_real_size*num_cols)-WINDOW_WIDTH/2.f, .max.y=(tilemap_real_size*num_rows)-WINDOW_HEIGHT/2.f, }
+    );
 
 
-    Transform_Comp_t truck_transform = {
-        .position = (Vector2) { .x=100, .y=3 },
-        .scale=1.f,
-    };
-    Sprite_Comp_t truck_sprite = {
-        .color=WHITE,
-        .texture_id=TRUCK_FORD_LEFT_TEXTURE,
-        .rec.height=32,
-        .rec.width=32,
-        .z_index=2,
-    };
-    RigidBody_Comp_t truck_rigidbody = {
-        .velocity = (Vector2) { .x=-20, .y=0 },
-    };
-    BoxCollider_Comp_t truck_boxcollider = truck_sprite.rec;
     entts->truck = world_create_entity(world);
-    world_set_component_to_entity(world, entts->truck, TRANSFORM_COMP, &truck_transform);
-    world_set_component_to_entity(world, entts->truck, SPRITE_COMP, &truck_sprite);
-    world_set_component_to_entity(world, entts->truck, RIGIDBODY_COMP, &truck_rigidbody);
-    world_set_component_to_entity(world, entts->truck, BOXCOLLIDER_COMP, &truck_boxcollider);
+    world_set_component_to_entity(world, entts->truck, TRANSFORM_COMP,
+        &(Transform_Comp_t) { .position.x=100, .position.y=3, .scale=1.f, }
+    );
+    world_set_component_to_entity(world, entts->truck, SPRITE_COMP,
+        &(Sprite_Comp_t) { .color=WHITE, .texture_id=TRUCK_FORD_LEFT_TEXTURE, .rec.height=32, .rec.width=32, .z_index=2, }
+    );
+    world_set_component_to_entity(world, entts->truck, RIGIDBODY_COMP,
+        &(RigidBody_Comp_t) { .velocity.x=-20, .velocity.y=0, }
+    );
+    world_set_component_to_entity(world, entts->truck, BOXCOLLIDER_COMP,
+        &(BoxCollider_Comp_t) { .height=32, .width=32 }
+    );
 
     return;
 }

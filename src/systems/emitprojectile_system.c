@@ -1,5 +1,6 @@
 #pragma once
 
+#include <raylib.h>
 #include <stdint.h>
 
 #include "ECS.h"
@@ -28,8 +29,17 @@ void emit_projectile_system_update(System_t *emit_projectile_system, World_t *wo
 
             int16_t projectile = world_create_entity(world);
 
+            Vector2 projectile_pos = transform->position;
+            if (world_entity_has_component(world, entt_id, SPRITE_COMP)) {
+                Sprite_Comp_t *sprite_p = world_get_component_of_entity(world, entt_id, SPRITE_COMP);
+                Rectangle sprite_rec = sprite_p->rec;
+
+                projectile_pos.x += (transform->scale * sprite_rec.width)/2;
+                projectile_pos.y += (transform->scale * sprite_rec.height)/2;
+            }
+
             world_set_component_to_entity(world, projectile, TRANSFORM_COMP,
-                &(Transform_Comp_t) { .position=transform->position, .rotation=0.f, .scale=1.f }
+                &(Transform_Comp_t) { .position=projectile_pos, .rotation=0.f, .scale=1.f }
             );
             world_set_component_to_entity(world, projectile, RIGIDBODY_COMP,
                 &(RigidBody_Comp_t) { .velocity=project_emitter->velocity }

@@ -6,6 +6,7 @@
 #include <raylib.h>
 #include <raymath.h>
 #include "darray/darray.h"
+#include "health_comp.h"
 #include "log_dot_c/log.h"
 
 #include "ECS.h"
@@ -30,6 +31,7 @@
 #include "sprite_comp.h"
 #include "transform_comp.h"
 #include "keyboardcontrol_comp.h"
+#include "health_comp.h"
 
 #include "keypressed_event.h"
 
@@ -185,6 +187,8 @@ void setup_game(Game_t *game) {
     comp_pools[PROJECTILEEMITTER_COMP] = init_comp_pool(sizeof(ProjectileEmitter_comp_t));
     log_info("projectile emitter component pool initialized");
 
+    comp_pools[HEALTH_COMP] = init_comp_pool(sizeof(Health_Comp_t));
+    log_info("health component pool initialized");
 
 
     systems[MOVEMENT_SYS] = init_system(2, TRANSFORM_COMP, RIGIDBODY_COMP);

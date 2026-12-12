@@ -4,9 +4,9 @@
 #include <stdint.h>
 
 #include "ECS.h"
-#include "boxcollider_comp.h"
 #include "game.h"
 
+#include "boxcollider_comp.h"
 #include "projectile_comp.h"
 #include "projectileemitter_comp.h"
 #include "rigidbody_comp.h"
@@ -14,7 +14,7 @@
 #include "transform_comp.h"
 
 
-static void _on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, int16_t entt_id);
+static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, int16_t entt_id);
 
 
 void emit_projectile_system_update(System_t *emit_projectile_system, World_t *world, float dt) {
@@ -30,7 +30,7 @@ void emit_projectile_system_update(System_t *emit_projectile_system, World_t *wo
 
         if (project_emitter->emitting_timer <= 0) {
             project_emitter->emitting_timer = project_emitter->emitting_frequency;
-            _on_update(world, *transform, *project_emitter, entt_id);
+            _emit_projectile_on_update(world, *transform, *project_emitter, entt_id);
         } else {
             project_emitter->emitting_timer -= dt;
         }
@@ -40,7 +40,7 @@ void emit_projectile_system_update(System_t *emit_projectile_system, World_t *wo
 }
 
 
-static void _on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, int16_t entt_id) {
+static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, int16_t entt_id) {
     int16_t projectile = world_create_entity(world);
 
     if (world_entity_has_component(world, entt_id, SPRITE_COMP)) {

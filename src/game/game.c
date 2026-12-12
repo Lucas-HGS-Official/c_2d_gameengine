@@ -22,6 +22,7 @@
 #include "keyboardcontrol_system.c"
 #include "camera_system.c"
 #include "emitprojectile_system.c"
+#include "projectilelife_system.c"
 
 #include "boxcollider_comp.h"
 #include "projectileemitter_comp.h"
@@ -139,6 +140,7 @@ void update_game(Game_t *game, float dt) {
     damage_system_update(&systems[DAMAGE_SYS], game->world);
     camera_system_update(&systems[CAMERA_SYS], game->world);
     emit_projectile_system_update(&systems[EMITPROJECTILE_SYS], game->world, dt);
+    projectile_life_system_update(&systems[PROJECTILELIFE_SYS], game->world, dt);
 
     world_update(game->world);
 
@@ -183,6 +185,7 @@ void setup_game(Game_t *game) {
     comp_pools[HEALTH_COMP] = init_comp_pool(sizeof(Health_Comp_t));
     log_info("health component pool initialized");
     comp_pools[PROJECTILE_COMP] = init_comp_pool(sizeof(Projectile_Comp_t));
+    log_info("projectile component pool initialized");
 
 
     systems[MOVEMENT_SYS] = init_system(2, TRANSFORM_COMP, RIGIDBODY_COMP);
@@ -203,6 +206,8 @@ void setup_game(Game_t *game) {
     log_info("collision system initialized");
     systems[EMITPROJECTILE_SYS] = init_system(2, PROJECTILEEMITTER_COMP, TRANSFORM_COMP);
     log_info("emit projectile system initilized");
+    systems[PROJECTILELIFE_SYS] = init_system(1, PROJECTILE_COMP);
+    log_info("projectile life system initilized");
 
 
     game_load_lvl(game, 0);

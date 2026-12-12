@@ -32,6 +32,7 @@
 #include "transform_comp.h"
 #include "keyboardcontrol_comp.h"
 #include "health_comp.h"
+#include "projectile_comp.h"
 
 #include "keypressed_event.h"
 
@@ -165,56 +166,41 @@ void setup_game(Game_t *game) {
 
     comp_pools[TRANSFORM_COMP] = init_comp_pool(sizeof(Transform_Comp_t));
     log_info("transform component pool initialized");
-
     comp_pools[RIGIDBODY_COMP] = init_comp_pool(sizeof(RigidBody_Comp_t));
     log_info("rigid-body component pool initialized");
-
     comp_pools[SPRITE_COMP] = init_comp_pool(sizeof(Sprite_Comp_t));
     log_info("sprite component pool initialized");
-
     comp_pools[ANIMATION_COMP] = init_comp_pool(sizeof(Animation_Comp_t));
     log_info("animation component pool initialized");
-
     comp_pools[BOXCOLLIDER_COMP] = init_comp_pool(sizeof(BoxCollider_Comp_t));
     log_info("bos collider component pool initialized");
-
     comp_pools[KEYBOARDCONTROL_COMP] = init_comp_pool(sizeof(KeyboardControl_Comp_t));
     log_info("keyboard control component pool initialized");
-
     comp_pools[CAMERA_COMP] = init_comp_pool(sizeof(Camera_Comp_t));
     log_info("camera component pool initialized");
-
     comp_pools[PROJECTILEEMITTER_COMP] = init_comp_pool(sizeof(ProjectileEmitter_comp_t));
     log_info("projectile emitter component pool initialized");
-
     comp_pools[HEALTH_COMP] = init_comp_pool(sizeof(Health_Comp_t));
     log_info("health component pool initialized");
+    comp_pools[PROJECTILE_COMP] = init_comp_pool(sizeof(Projectile_Comp_t));
 
 
     systems[MOVEMENT_SYS] = init_system(2, TRANSFORM_COMP, RIGIDBODY_COMP);
     log_info("movement system initialized");
-
     systems[RENDER_SYS] = init_system(2, TRANSFORM_COMP, SPRITE_COMP);
     log_info("render system initialized");
-
     systems[ANIMATION_SYS] = init_system(2, SPRITE_COMP, ANIMATION_COMP);
     log_info("animation system initialized");
-
     systems[COLLISION_SYS] = init_system(2, TRANSFORM_COMP, BOXCOLLIDER_COMP);
     log_info("collision system initialized");
-
     systems[RENDERCOLLIDER_SYS] = init_system(2, TRANSFORM_COMP, BOXCOLLIDER_COMP);
     log_info("render collider system initialized");
-
     systems[DAMAGE_SYS] = init_system(1, BOXCOLLIDER_COMP);
     log_info("damage system initialized");
-
     systems[KEYBOARDCONTROL_SYS] = init_system(3, KEYBOARDCONTROL_COMP, RIGIDBODY_COMP, SPRITE_COMP);
     log_info("keyboard control system initialized");
-
     systems[CAMERA_SYS] = init_system(2, CAMERA_COMP, TRANSFORM_COMP);
     log_info("collision system initialized");
-
     systems[EMITPROJECTILE_SYS] = init_system(2, PROJECTILEEMITTER_COMP, TRANSFORM_COMP);
     log_info("emit projectile system initilized");
 

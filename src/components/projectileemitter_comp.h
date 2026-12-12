@@ -11,6 +11,5 @@ typedef struct ProjectileEmitter_comp_t {
     float emitting_timer;
     float emitting_frequency;
     int damage;
-    int16_t emitting_entt_id;
     bool is_friendly;
 } ProjectileEmitter_comp_t;

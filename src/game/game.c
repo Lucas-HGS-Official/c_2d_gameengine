@@ -243,10 +243,15 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
         &(RigidBody_Comp_t) { .velocity.x=10, .velocity.y=0, }
     );
     world_set_component_to_entity(world, entts->tank, TRANSFORM_COMP,
-        &(Transform_Comp_t) { .position.x=10, .position.y=3, .rotation=0.f, .scale=1.f, }
+        &(Transform_Comp_t) {
+            .position.x=10, .position.y=3, .rotation=0.f, .scale=1.f,
+        }
     );
     world_set_component_to_entity(world, entts->tank, SPRITE_COMP,
-        &(Sprite_Comp_t) { .texture_id=TANK_PANTHER_RIGHT_TEXTURE, .rec.height=32, .rec.width=32, .z_index=1, .color=WHITE, }
+        &(Sprite_Comp_t) {
+            .texture_id=TANK_PANTHER_RIGHT_TEXTURE, .z_index=1, .color=WHITE,
+            .rec.height=32, .rec.width=32,
+        }
     );
     world_set_component_to_entity(world, entts->tank, BOXCOLLIDER_COMP,
         &(BoxCollider_Comp_t) { .height=32, .width=32 }
@@ -255,7 +260,10 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
         &(Health_Comp_t) { 100 }
     );
     world_set_component_to_entity(world, entts->tank, PROJECTILEEMITTER_COMP,
-        &(ProjectileEmitter_comp_t) { .emitting_entt_id=entts->tank, .is_friendly=false, .damage=1, .on_screen_duration=10.f, .emitting_frequency=1.f, .velocity.x=100, .emitting_timer=1.f, }
+        &(ProjectileEmitter_comp_t) {
+            .is_friendly=false, .damage=1,
+            .on_screen_duration=10.f, .emitting_frequency=1.f, .velocity.x=100,
+            .emitting_timer=1.f, }
     );
 
 
@@ -264,19 +272,29 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
         &(RigidBody_Comp_t) { .velocity=(Vector2) { 0 }, }
     );
     world_set_component_to_entity(world, entts->chopper, TRANSFORM_COMP,
-        &(Transform_Comp_t) { .position.x=10, .position.y=50, .rotation=0.f, .scale=1.f, }
+        &(Transform_Comp_t) {
+            .position.x=10, .position.y=50, .rotation=0.f, .scale=1.f,
+        }
     );
     world_set_component_to_entity(world, entts->chopper, SPRITE_COMP,
-        &(Sprite_Comp_t) { .texture_id=CHOPPER_SPRITESHEET_TEXTURE, .rec.height=32, .rec.width=32, .z_index=1, .color=WHITE, }
+        &(Sprite_Comp_t) {
+            .texture_id=CHOPPER_SPRITESHEET_TEXTURE, .z_index=1, .color=WHITE,
+            .rec.height=32, .rec.width=32,
+        }
     );
     world_set_component_to_entity(world, entts->chopper, ANIMATION_COMP,
-        &(Animation_Comp_t) { .num_frames=2, .frame_time=.1f, .is_looping=true, .timer=.1f, }
+        &(Animation_Comp_t) {
+            .num_frames=2, .frame_time=.1f, .is_looping=true, .timer=.1f,
+        }
     );
     world_set_component_to_entity(world, entts->chopper, BOXCOLLIDER_COMP,
         &(BoxCollider_Comp_t) { .height=32, .width=32 }
     );
     world_set_component_to_entity(world, entts->chopper, KEYBOARDCONTROL_COMP,
-        &(KeyboardControl_Comp_t) { .up_velocity.y=-150, .down_velocity.y=150, .left_velocity.x=-150, .right_velocity.x=150, }
+        &(KeyboardControl_Comp_t) {
+            .up_velocity.y=-150, .down_velocity.y=150,
+            .left_velocity.x=-150, .right_velocity.x=150,
+        }
     );
     world_set_component_to_entity(world, entts->chopper, HEALTH_COMP,
         &(Health_Comp_t) { 100 }
@@ -288,13 +306,22 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
         &(RigidBody_Comp_t) { 0 }
     );
     world_set_component_to_entity(world, entts->radar, TRANSFORM_COMP,
-        &(Transform_Comp_t) { .position=(Vector2) { .x=WINDOW_WIDTH-64 - 3, .y=3 }, .rotation=0.f, .scale=1.f, }
+        &(Transform_Comp_t) {
+            .position.x=WINDOW_WIDTH-64 - 3, .position.y=3,
+            .rotation=0.f, .scale=1.f,
+        }
     );
     world_set_component_to_entity(world, entts->radar, SPRITE_COMP,
-        &(Sprite_Comp_t) { .texture_id=RADAR_SPRITESHEET_TEXTURE, .rec.height=64, .rec.width=64, .z_index=2, .is_fixed=true, .color=WHITE, }
+        &(Sprite_Comp_t) {
+            .texture_id=RADAR_SPRITESHEET_TEXTURE, .z_index=2, .is_fixed=true,
+            .color=WHITE,
+            .rec.height=64, .rec.width=64,
+        }
     );
     world_set_component_to_entity(world, entts->radar, ANIMATION_COMP,
-        &(Animation_Comp_t) { .num_frames=8, .frame_time=.05f, .is_looping=true, .timer=.05f, }
+        &(Animation_Comp_t) {
+            .num_frames=8, .frame_time=.05f, .is_looping=true, .timer=.05f,
+        }
     );
 
 
@@ -315,17 +342,26 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
             int src_rec_y = num*tile_size;
             num = map_file[i-1] - '0';
             int src_rec_x = num*tile_size;
-            Rectangle src_rec = { .x=src_rec_x, .y=src_rec_y, .width=tile_size, .height=tile_size, };
+            Rectangle src_rec = {
+                .x=src_rec_x, .y=src_rec_y,
+                .width=tile_size, .height=tile_size,
+            };
 
             float tile_true_size = tile_scale*tile_size;
 
             int16_t new_tile = world_create_entity(world);
             darray_push(entts->tile_darr, new_tile);
             world_set_component_to_entity(world, new_tile, TRANSFORM_COMP,
-                &(Transform_Comp_t) { .position.x=x*tile_true_size, .position.y=y*tile_true_size, .rotation=0.f, .scale=tile_scale, }
+                &(Transform_Comp_t) {
+                    .position.x=x*tile_true_size, .position.y=y*tile_true_size,
+                    .rotation=0.f, .scale=tile_scale,
+                }
             );
             world_set_component_to_entity(world, new_tile, SPRITE_COMP,
-                &(Sprite_Comp_t) { .texture_id=TILESET_TEXTURE, .rec=src_rec, .z_index=0, .color=WHITE, }
+                &(Sprite_Comp_t) {
+                    .texture_id=TILESET_TEXTURE, .z_index=0, .color=WHITE,
+                    .rec=src_rec,
+                }
             );
 
             x++;
@@ -341,9 +377,20 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
 
     float tilemap_real_size = tile_size*tile_scale;
     Transform_Comp_t *chopper_transform = world_get_component_of_entity(world, entts->chopper, TRANSFORM_COMP);
-    game->camera = (Camera2D) { .offset.x=WINDOW_WIDTH/2.f, .offset.y=WINDOW_HEIGHT/2.f, .zoom=1.f, .target.x=chopper_transform->position.x, .target.y=chopper_transform->position.y, };
+    game->camera = (Camera2D) {
+        .offset.x=WINDOW_WIDTH/2.f, .offset.y=WINDOW_HEIGHT/2.f, .zoom=1.f,
+        .target.x=chopper_transform->position.x,
+        .target.y=chopper_transform->position.y,
+    };
     world_set_component_to_entity(world, entts->chopper, CAMERA_COMP,
-        &(Camera_Comp_t) { .cam=&game->camera, .min.x=WINDOW_WIDTH/2.f, .min.y=WINDOW_HEIGHT/2.f, .max.x=(tilemap_real_size*num_cols)-WINDOW_WIDTH/2.f, .max.y=(tilemap_real_size*num_rows)-WINDOW_HEIGHT/2.f, }
+        &(Camera_Comp_t) {
+            .cam=&game->camera,
+
+            .min.x=WINDOW_WIDTH/2.f, .min.y=WINDOW_HEIGHT/2.f,
+
+            .max.x=(tilemap_real_size*num_cols)-WINDOW_WIDTH/2.f,
+            .max.y=(tilemap_real_size*num_rows)-WINDOW_HEIGHT/2.f,
+        }
     );
 
 
@@ -352,7 +399,10 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
         &(Transform_Comp_t) { .position.x=100, .position.y=3, .scale=1.f, }
     );
     world_set_component_to_entity(world, entts->truck, SPRITE_COMP,
-        &(Sprite_Comp_t) { .color=WHITE, .texture_id=TRUCK_FORD_LEFT_TEXTURE, .rec.height=32, .rec.width=32, .z_index=2, }
+        &(Sprite_Comp_t) {
+            .color=WHITE, .texture_id=TRUCK_FORD_LEFT_TEXTURE, .z_index=2,
+            .rec.height=32, .rec.width=32,
+        }
     );
     world_set_component_to_entity(world, entts->truck, RIGIDBODY_COMP,
         &(RigidBody_Comp_t) { .velocity.x=-20, .velocity.y=0, }
@@ -364,7 +414,10 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
         &(Health_Comp_t) { 100 }
     );
     world_set_component_to_entity(world, entts->truck, PROJECTILEEMITTER_COMP,
-        &(ProjectileEmitter_comp_t) { .emitting_entt_id=entts->truck, .is_friendly=false, .damage=1, .on_screen_duration=10.f, .emitting_frequency=1.f, .velocity.x=100, .emitting_timer=1.f, }
+        &(ProjectileEmitter_comp_t) {
+            .is_friendly=false, .damage=1,
+            .on_screen_duration=10.f, .emitting_frequency=1.f, .velocity.x=100,
+            .emitting_timer=1.f, }
     );
 
     return;

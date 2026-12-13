@@ -36,7 +36,7 @@ void damage_system_update(System_t *damage_system, World_t *world) {
 static void _on_collision(World_t *world, void *collision_event) {
     Collision_Event_t collision = *(Collision_Event_t*)collision_event;
 
-    log_info("entity %i is colliding with entity %i", collision.a, collision.b);
+    // log_info("entity %i is colliding with entity %i", collision.a, collision.b);
 
     // world_kill_entity(world, collision.a);
     // world_kill_entity(world, collision.b);

@@ -16,7 +16,7 @@
 
 
 typedef struct Signature_t {
-    char signature[SIGNATURE_SIZE];
+    uint8_t signature[SIGNATURE_SIZE];
 } Signature_t;
 
 typedef struct Entities_t {

@@ -29,13 +29,13 @@ void render_system_update(System_t *render_system, Camera2D *camera,  World_t *w
     Renderable_Entity *render_entt_darr = NULL;
 
     for (int16_t i=0; i<render_system->entities.length; i++) {
-        int16_t entt_id = render_system->entities.id_list[i];
-        if (entt_id < 0) {
+        entity_t id = render_system->entities.id_list[i];
+        if (id < 0) {
             continue;
         }
 
-        transform = world_get_component_of_entity(world, entt_id, TRANSFORM_COMP);
-        sprite_entt = world_get_component_of_entity(world, entt_id, SPRITE_COMP);
+        transform = world_get_component_of_entity(world, id, TRANSFORM_COMP);
+        sprite_entt = world_get_component_of_entity(world, id, SPRITE_COMP);
 
         Renderable_Entity new_render_entt = {
             .transform=transform,

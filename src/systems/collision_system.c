@@ -17,13 +17,13 @@
 void collision_system_update(System_t *collision_system, Game_t *game, World_t *world) {
     int16_t n_entitites = collision_system->entities.length;
     for (int16_t i=0; i<n_entitites; i++) {
-        int16_t entt_id = collision_system->entities.id_list[i];
-        if (entt_id < 0) {
+        entity_t id = collision_system->entities.id_list[i];
+        if (id < 0) {
             continue;
         }
 
-        Transform_Comp_t *transform = world_get_component_of_entity(world, entt_id, TRANSFORM_COMP);
-        BoxCollider_Comp_t *boxcollider = world_get_component_of_entity(world, entt_id, BOXCOLLIDER_COMP);
+        Transform_Comp_t *transform = world_get_component_of_entity(world, id, TRANSFORM_COMP);
+        BoxCollider_Comp_t *boxcollider = world_get_component_of_entity(world, id, BOXCOLLIDER_COMP);
 
         Rectangle collision_box_entt = {
             .width=boxcollider->width,
@@ -34,14 +34,14 @@ void collision_system_update(System_t *collision_system, Game_t *game, World_t *
 
         bool is_colliding = false;
 
-        int16_t collided_entt = entt_id;
+        entity_t collided_entt = id;
 
         for (int16_t j=i; j<n_entitites; j++) {
-            int16_t entt_collision_check_id = collision_system->entities.id_list[j];
+            entity_t entt_collision_check_id = collision_system->entities.id_list[j];
             if (entt_collision_check_id < 0) {
                 continue;
             }
-            if (entt_id == entt_collision_check_id) {
+            if (id == entt_collision_check_id) {
                 continue;
             }
 
@@ -60,7 +60,7 @@ void collision_system_update(System_t *collision_system, Game_t *game, World_t *
                 collided_entt = entt_collision_check_id;
 
                 Collision_Event_t collision_event = {
-                    .a=entt_id,
+                    .a=id,
                     .b=collided_entt,
                 };
 

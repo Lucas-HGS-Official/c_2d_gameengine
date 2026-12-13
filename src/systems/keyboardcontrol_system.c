@@ -25,14 +25,14 @@ void keyboard_control_system_subscribe_to_events(EventBus_t *event_bus) {
 }
 static void _keyboard_control_system_update(System_t *keyboard_control_system, World_t *world, int key) {
     for (int16_t i=0; i<keyboard_control_system->entities.length; i++) {
-        int16_t entt_id = keyboard_control_system->entities.id_list[i];
-        if (entt_id < 0) {
+        entity_t id = keyboard_control_system->entities.id_list[i];
+        if (id < 0) {
             continue;
         }
 
-        KeyboardControl_Comp_t *keyboard_control = world_get_component_of_entity(world, entt_id, KEYBOARDCONTROL_COMP);
-        RigidBody_Comp_t *rigidbody = world_get_component_of_entity(world, entt_id, RIGIDBODY_COMP);
-        Sprite_Comp_t *sprite_entt = world_get_component_of_entity(world, entt_id, SPRITE_COMP);
+        KeyboardControl_Comp_t *keyboard_control = world_get_component_of_entity(world, id, KEYBOARDCONTROL_COMP);
+        RigidBody_Comp_t *rigidbody = world_get_component_of_entity(world, id, RIGIDBODY_COMP);
+        Sprite_Comp_t *sprite_entt = world_get_component_of_entity(world, id, SPRITE_COMP);
 
         switch (key) {
             case KEY_UP:

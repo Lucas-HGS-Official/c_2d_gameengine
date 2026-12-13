@@ -16,27 +16,27 @@
 #include "keypressed_event.h"
 
 
-static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, int16_t entt_id);
+static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, entity_t id);
 static void _emit_projectile_on_keypressed_event(World_t *world, void *keypressed_event);
 
 
 void emit_projectile_system_update(System_t *emit_projectile_system, World_t *world, float dt) {
     int16_t n_entitites = emit_projectile_system->entities.length;
     for (int16_t i=0; i<n_entitites; i++) {
-        int16_t entt_id = emit_projectile_system->entities.id_list[i];
-        if (entt_id < 0) {
+        entity_t id = emit_projectile_system->entities.id_list[i];
+        if (id < 0) {
             continue;
         }
 
-        ProjectileEmitter_comp_t *project_emitter = world_get_component_of_entity(world, entt_id, PROJECTILEEMITTER_COMP);
-        Transform_Comp_t *transform = world_get_component_of_entity(world, entt_id, TRANSFORM_COMP);
+        ProjectileEmitter_comp_t *project_emitter = world_get_component_of_entity(world, id, PROJECTILEEMITTER_COMP);
+        Transform_Comp_t *transform = world_get_component_of_entity(world, id, TRANSFORM_COMP);
 
         if (project_emitter->emitting_frequency==0) {
             continue;
         }
         if (project_emitter->emitting_timer <= 0) {
             project_emitter->emitting_timer = project_emitter->emitting_frequency;
-            _emit_projectile_on_update(world, *transform, *project_emitter, entt_id);
+            _emit_projectile_on_update(world, *transform, *project_emitter, id);
         } else {
             project_emitter->emitting_timer -= dt;
         }
@@ -46,11 +46,11 @@ void emit_projectile_system_update(System_t *emit_projectile_system, World_t *wo
 }
 
 
-static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, int16_t entt_id) {
-    int16_t projectile = world_create_entity(world);
+static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, entity_t id) {
+    entity_t projectile = world_create_entity(world);
 
-    if (world_entity_has_component(world, entt_id, SPRITE_COMP)) {
-        Sprite_Comp_t *sprite_p = world_get_component_of_entity(world, entt_id, SPRITE_COMP);
+    if (world_entity_has_component(world, id, SPRITE_COMP)) {
+        Sprite_Comp_t *sprite_p = world_get_component_of_entity(world, id, SPRITE_COMP);
         Rectangle sprite_rec = sprite_p->rec;
 
         transform.position.x += (transform.scale * sprite_rec.width)/2;
@@ -77,7 +77,7 @@ static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transfor
     world_set_component_to_entity(world, projectile, PROJECTILE_COMP,
         &(Projectile_Comp_t) {
             .damage=emitter.damage, .duration_timer=emitter.on_screen_duration,
-            .is_friendly=emitter.is_friendly, .emitting_entt_id=entt_id,
+            .is_friendly=emitter.is_friendly, .emitting_entt_id=id,
         }
     );
 }
@@ -103,14 +103,14 @@ static void _emit_projectile_on_keypressed_event(World_t *world, void *keypresse
     System_t *emit_projectile_system = &world->systems[EMITPROJECTILE_SYS];
     int16_t n_entitites = emit_projectile_system->entities.length;
     for (int16_t i=0; i<n_entitites; i++) {
-        int16_t entt_id = emit_projectile_system->entities.id_list[i];
-        if (entt_id < 0 || !world_entity_has_component(world, entt_id, CAMERA_COMP)) {
+        entity_t id = emit_projectile_system->entities.id_list[i];
+        if (id < 0 || !world_entity_has_component(world, id, CAMERA_COMP)) {
             continue;
         }
 
-        ProjectileEmitter_comp_t *project_emitter = world_get_component_of_entity(world, entt_id, PROJECTILEEMITTER_COMP);
-        Transform_Comp_t *transform = world_get_component_of_entity(world, entt_id, TRANSFORM_COMP);
-        RigidBody_Comp_t *rigidbody = world_get_component_of_entity(world, entt_id, RIGIDBODY_COMP);
+        ProjectileEmitter_comp_t *project_emitter = world_get_component_of_entity(world, id, PROJECTILEEMITTER_COMP);
+        Transform_Comp_t *transform = world_get_component_of_entity(world, id, TRANSFORM_COMP);
+        RigidBody_Comp_t *rigidbody = world_get_component_of_entity(world, id, RIGIDBODY_COMP);
 
         Vector2 projectile_velocity=project_emitter->velocity;
         int direction_x = 0;
@@ -124,7 +124,7 @@ static void _emit_projectile_on_keypressed_event(World_t *world, void *keypresse
         ProjectileEmitter_comp_t projetile_emitted= *project_emitter;
         projetile_emitted.velocity = projectile_velocity;
 
-        _emit_projectile_on_update(world, *transform, projetile_emitted, entt_id);
+        _emit_projectile_on_update(world, *transform, projetile_emitted, id);
     }
 
     return;

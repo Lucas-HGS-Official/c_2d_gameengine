@@ -3,8 +3,10 @@
 #include <stdarg.h>
 #include <stdint.h>
 
+#include "ECS.h"
+
 
 typedef struct Collision_Event_t {
-    int16_t a;
-    int16_t b;
+    entity_t a;
+    entity_t b;
 } Collision_Event_t;

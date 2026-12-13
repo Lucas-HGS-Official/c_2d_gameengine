@@ -5,7 +5,7 @@
 #include "ECS.h"
 #include "game.h"
 #include "event_bus.h"
-#include "log_dot_c/log.h"
+// #include "log_dot_c/log.h"
 
 
 #include "collision_event.h"
@@ -24,12 +24,12 @@ void damage_system_subscribe_to_events(EventBus_t *event_bus) {
 void damage_system_update(System_t *damage_system, World_t *world) {
     int16_t n_entitites = damage_system->entities.length;
     for (int16_t i=0; i<n_entitites; i++) {
-        int16_t entt_id = damage_system->entities.id_list[i];
-        if (entt_id < 0) {
+        entity_t id = damage_system->entities.id_list[i];
+        if (id < 0) {
             continue;
         }
 
-        BoxCollider_Comp_t *boxcollider = world_get_component_of_entity(world, entt_id, BOXCOLLIDER_COMP);
+        BoxCollider_Comp_t *boxcollider = world_get_component_of_entity(world, id, BOXCOLLIDER_COMP);
     }
 }
 

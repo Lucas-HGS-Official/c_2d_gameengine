@@ -133,6 +133,7 @@ void update_game(Game_t *game, float dt) {
 
     damage_system_subscribe_to_events(game->event_bus);
     keyboard_control_system_subscribe_to_events(game->event_bus);
+    emitprojectile_system_subscribe_to_events(game->event_bus);
 
     movement_system_update(&systems[MOVEMENT_SYS], game->world, dt);
     animation_system_update(&systems[ANIMATION_SYS], game->world, dt);
@@ -283,12 +284,18 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     );
     world_set_component_to_entity(world, entts->chopper, KEYBOARDCONTROL_COMP,
         &(KeyboardControl_Comp_t) {
-            .up_velocity.y=-150, .down_velocity.y=150,
-            .left_velocity.x=-150, .right_velocity.x=150,
+            .up_velocity.y=-80, .down_velocity.y=150,
+            .left_velocity.x=-80, .right_velocity.x=150,
         }
     );
     world_set_component_to_entity(world, entts->chopper, HEALTH_COMP,
         &(Health_Comp_t) { 100 }
+    );
+    world_set_component_to_entity(world, entts->chopper, PROJECTILEEMITTER_COMP,
+        &(ProjectileEmitter_comp_t) {
+            .damage=1, .emitting_frequency=0, .is_friendly=true,
+            .on_screen_duration=10.f, .velocity={ 200, 200 },
+        }
     );
 
 

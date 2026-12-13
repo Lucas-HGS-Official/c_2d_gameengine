@@ -190,7 +190,6 @@ void destroy_pool(ComponentPool_t *pool) {
 }
 
 void comp_pool_resize_pool(ComponentPool_t *component_pool, int16_t size_to_add) {
-    log_info("re-sizing %s component pool", "camera");
     int16_t old_length = component_pool->length;
     int16_t new_size = old_length + size_to_add;
     size_t new_memory_size = component_pool->data_type_size * new_size;
@@ -337,7 +336,6 @@ void world_remove_component_from_entity(World_t *world, int16_t entt_id, int com
     return;
 }
 bool world_entity_has_component(World_t *world, int16_t entt_id, int comp_type) {
-    log_info("testing component %i for entity %i", comp_type, entt_id);
 
     return BITTEST(world->signatures[entt_id].signature, comp_type);
 }
@@ -387,7 +385,6 @@ void world_add_entity_to_systems(World_t *world, int16_t entt_id) {
     return;
 }
 void world_remove_entity_from_systems(World_t *world, int16_t entt_id) {
-    log_info("removing entity %i from systems", entt_id);
     for (int i=0; i<MAX_SYSTEMS; i++) {
         if (!world_has_system(world, i)) {
             continue;

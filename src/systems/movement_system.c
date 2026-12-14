@@ -9,7 +9,7 @@
 
 
 void movement_system_update(System_t *movement_system, World_t *world, float dt) {
-    for (int16_t i=0; i<movement_system->entities.length; i++) {
+    for (int i=0; i<movement_system->entities.length; i++) {
         entity_t id = movement_system->entities.id_list[i];
         if (id < 0) {
             continue;

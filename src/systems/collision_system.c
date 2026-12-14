@@ -15,8 +15,8 @@
 
 
 void collision_system_update(System_t *collision_system, Game_t *game, World_t *world) {
-    int16_t n_entitites = collision_system->entities.length;
-    for (int16_t i=0; i<n_entitites; i++) {
+    int n_entitites = collision_system->entities.length;
+    for (int i=0; i<n_entitites; i++) {
         entity_t id = collision_system->entities.id_list[i];
         if (id < 0) {
             continue;

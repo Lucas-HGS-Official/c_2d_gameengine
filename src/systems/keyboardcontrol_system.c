@@ -24,7 +24,7 @@ void keyboard_control_system_subscribe_to_events(EventBus_t *event_bus) {
     return;
 }
 static void _keyboard_control_system_update(System_t *keyboard_control_system, World_t *world, int key) {
-    for (int16_t i=0; i<keyboard_control_system->entities.length; i++) {
+    for (int i=0; i<keyboard_control_system->entities.length; i++) {
         entity_t id = keyboard_control_system->entities.id_list[i];
         if (id < 0) {
             continue;

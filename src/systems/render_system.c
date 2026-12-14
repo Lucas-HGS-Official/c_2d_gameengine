@@ -28,7 +28,7 @@ void render_system_update(System_t *render_system, Camera2D *camera,  World_t *w
 
     Renderable_Entity *render_entt_darr = NULL;
 
-    for (int16_t i=0; i<render_system->entities.length; i++) {
+    for (int i=0; i<render_system->entities.length; i++) {
         entity_t id = render_system->entities.id_list[i];
         if (id < 0) {
             continue;
@@ -47,7 +47,7 @@ void render_system_update(System_t *render_system, Camera2D *camera,  World_t *w
 
     qsort(render_entt_darr, darray_size(render_entt_darr), sizeof(Renderable_Entity), _comp_z_index);
 
-    for (int16_t i=0; i<darray_size(render_entt_darr); i++) {
+    for (int i=0; i<darray_size(render_entt_darr); i++) {
         sprite_entt = render_entt_darr[i].sprite;
         transform = render_entt_darr[i].transform;
 

@@ -62,7 +62,7 @@ void destroy_entities(Entities_t *entity) {
     return;
 }
 void entities_add_entity(Entities_t *entity, entity_t id) {
-    for (entity_t i=0; i<entity->length; i++) {
+    for (int i=0; i<entity->length; i++) {
         if (entity->id_list[i] < 0) {
             entity->id_list[i] = id;
 
@@ -78,7 +78,7 @@ void entities_add_entity(Entities_t *entity, entity_t id) {
     return;
 }
 void entities_remove_entity(Entities_t *entity, entity_t id) {
-    for (entity_t i=0; i<entity->length; i++) {
+    for (int i=0; i<entity->length; i++) {
         if (entity->id_list[i] == id) {
             entity->id_list[i] = entity->id_list[entity->length-1];
             entity->length--;
@@ -95,7 +95,7 @@ void entities_remove_entity(Entities_t *entity, entity_t id) {
 System_t *system_create_system(void) {
     System_t *new_system = MemAlloc(sizeof(System_t));
 
-    for (int i=0; i<BITSLOT(MAX_COMPONENTS); i++) {
+    for (uint16_t i=0; i<BITSLOT(MAX_COMPONENTS); i++) {
         BITCLEAR(new_system->requirement.signature, i);
     }
     new_system->entities = init_entities();
@@ -395,8 +395,8 @@ void world_remove_entity_from_systems(World_t *world, entity_t id) {
     return;
 }
 void world_update(World_t *world) {
-    int16_t n_entts_to_add = world->entts_to_add.length;
-    for (int16_t i=0; i<n_entts_to_add; i++) {
+    int n_entts_to_add = world->entts_to_add.length;
+    for (int i=0; i<n_entts_to_add; i++) {
         entity_t id = world->entts_to_add.id_list[i];
         if (id == -1) {
             continue;
@@ -406,8 +406,8 @@ void world_update(World_t *world) {
         }
     }
 
-    int16_t n_entts_to_kill = world->entts_to_kill.length;
-    for (int16_t i=0; i<n_entts_to_kill; i++) {
+    int n_entts_to_kill = world->entts_to_kill.length;
+    for (int i=0; i<n_entts_to_kill; i++) {
         entity_t id = world->entts_to_kill.id_list[i];
         if (id == -1) {
             continue;
@@ -417,7 +417,7 @@ void world_update(World_t *world) {
             entities_add_entity(&world->entts_free_ids, id);
 
             Signature_t *entt_signature = &world->signatures[id];
-            for (int i=0; i<BITNSLOTS(SIGNATURE_SIZE); i++) {
+            for (uint16_t i=0; i<BITNSLOTS(SIGNATURE_SIZE); i++) {
                 BITCLEAR(entt_signature->signature, i);
             }
         }

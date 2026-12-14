@@ -284,8 +284,8 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     );
     world_set_component_to_entity(world, entts->chopper, KEYBOARDCONTROL_COMP,
         &(KeyboardControl_Comp_t) {
-            .up_velocity.y=-80, .down_velocity.y=150,
-            .left_velocity.x=-80, .right_velocity.x=150,
+            .up_velocity.y=-80, .down_velocity.y=80,
+            .left_velocity.x=-80, .right_velocity.x=80,
         }
     );
     world_set_component_to_entity(world, entts->chopper, HEALTH_COMP,

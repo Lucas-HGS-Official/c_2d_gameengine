@@ -9,12 +9,12 @@
 #include "projectile_comp.h"
 
 
-static void _projectile_life_on_update(World_t *world, Projectile_Comp_t projetile, entity_t id);
+static void _projectile_life_on_update(World_t *world, entity_t id);
 
 
 void projectile_life_system_update(System_t *projectile_life_system, World_t *world, float dt) {
-    int16_t n_entitites = projectile_life_system->entities.length;
-    for (int16_t i=0; i<n_entitites; i++) {
+    int n_entitites = projectile_life_system->entities.length;
+    for (int i=0; i<n_entitites; i++) {
         entity_t id = projectile_life_system->entities.id_list[i];
         if (id < 0) {
             continue;
@@ -22,7 +22,7 @@ void projectile_life_system_update(System_t *projectile_life_system, World_t *wo
 
         Projectile_Comp_t *projetile = world_get_component_of_entity(world, id, PROJECTILE_COMP);
         if (projetile->duration_timer <= 0) {
-            _projectile_life_on_update(world, *projetile, id);
+            _projectile_life_on_update(world, id);
         } else {
             projetile->duration_timer -= dt;
         }
@@ -33,7 +33,7 @@ void projectile_life_system_update(System_t *projectile_life_system, World_t *wo
 }
 
 
-static void _projectile_life_on_update(World_t *world, Projectile_Comp_t projetile, entity_t id) {
+static void _projectile_life_on_update(World_t *world, entity_t id) {
     world_kill_entity(world, id);
 
     return;

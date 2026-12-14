@@ -21,8 +21,8 @@ static void _emit_projectile_on_keypressed_event(World_t *world, void *keypresse
 
 
 void emit_projectile_system_update(System_t *emit_projectile_system, World_t *world, float dt) {
-    int16_t n_entitites = emit_projectile_system->entities.length;
-    for (int16_t i=0; i<n_entitites; i++) {
+    int n_entitites = emit_projectile_system->entities.length;
+    for (int i=0; i<n_entitites; i++) {
         entity_t id = emit_projectile_system->entities.id_list[i];
         if (id < 0) {
             continue;
@@ -101,8 +101,8 @@ static void _emit_projectile_on_keypressed_event(World_t *world, void *keypresse
     }
 
     System_t *emit_projectile_system = &world->systems[EMITPROJECTILE_SYS];
-    int16_t n_entitites = emit_projectile_system->entities.length;
-    for (int16_t i=0; i<n_entitites; i++) {
+    int n_entitites = emit_projectile_system->entities.length;
+    for (int i=0; i<n_entitites; i++) {
         entity_t id = emit_projectile_system->entities.id_list[i];
         if (id < 0 || !world_entity_has_component(world, id, CAMERA_COMP)) {
             continue;

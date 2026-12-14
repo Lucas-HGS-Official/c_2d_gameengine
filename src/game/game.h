@@ -59,6 +59,8 @@ typedef enum EVENTS_E {
 } EVENTS_E;
 
 typedef enum LEVELS_E {
+    FIRST_LVL,
+
     NUM_LVLS,
 } LEVELS_E ;
 

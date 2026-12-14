@@ -49,8 +49,10 @@ typedef struct World_t {
     Signature_t *signatures;
     long signatures_len;
 
-    char **tags;
+    char *tags[20];
+    int tags_len;
     entity_t **ids_per_tag;
+    int ids_per_tag_len;
 
     ComponentPool_t comp_pools[MAX_COMPONENTS];
     System_t systems[MAX_SYSTEMS];

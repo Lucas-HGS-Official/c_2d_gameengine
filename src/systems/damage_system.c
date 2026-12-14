@@ -30,11 +30,17 @@ void damage_system_update(System_t *damage_system, World_t *world) {
         }
 
         BoxCollider_Comp_t *boxcollider = world_get_component_of_entity(world, id, BOXCOLLIDER_COMP);
+        if (boxcollider->height) {
+
+        }
     }
 }
 
 static void _on_collision(World_t *world, void *collision_event) {
     Collision_Event_t collision = *(Collision_Event_t*)collision_event;
+    if (world->is_world_initialized || collision.a) {
+
+    }
 
     // log_info("entity %i is colliding with entity %i", collision.a, collision.b);
 

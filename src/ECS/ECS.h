@@ -41,6 +41,22 @@ typedef struct ComponentPool_t {
     bool is_pool_initialized;
 } ComponentPool_t;
 
+
+typedef struct NameList_t {
+    char *names[20];
+    int len;
+} NameList_t;
+
+typedef struct Tags_t {
+    NameList_t list;
+    Entities_t ids;
+} Tags_t;
+
+typedef struct Groups_t {
+    NameList_t list;
+    Entities_t *ids;
+} Groups_t;
+
 typedef struct World_t {
     Entity_t biggest_entity_id;
     Entities_t entts_to_add;
@@ -49,15 +65,8 @@ typedef struct World_t {
     Signature_t *signatures;
     long signatures_len;
 
-    char *tags[20];
-    int tags_len;
-    Entity_t *id_per_tag;
-    int id_per_tag_len;
-
-    char *groups[20];
-    int groups_len;
-    Entity_t **ids_per_group;
-    int ids_per_group_len;
+    Tags_t tags;
+    Groups_t groups;
 
     ComponentPool_t comp_pools[MAX_COMPONENTS];
     System_t systems[MAX_SYSTEMS];
@@ -87,3 +96,13 @@ bool world_entity_has_component(World_t *world, Entity_t id, int comp_type);
 void world_remove_system(World_t *world, int system_to_remove);
 bool world_has_system(World_t *world, int system_to_check);
 void world_update(World_t *world);
+
+void world_tag_entity(World_t *world, char tag_name[20], Entity_t id);
+bool world_entity_has_tag(World_t *world, char tag_name[20], Entity_t id);
+void world_remove_tag_from_entity(World_t *world, char tag_name[20], Entity_t id);
+Entity_t world_get_tagged_entity(World_t *world, char tag_name[20]);
+
+void world_group_entity(World_t *world, char group_name[20], Entity_t id);
+bool world_entity_has_group(World_t *world, char group_name[20], Entity_t id);
+void world_remove_group_from_entity(World_t *world, char group_name[20], Entity_t id);
+Entity_t world_get_grouped_entities(World_t *world, char group_name[20]);

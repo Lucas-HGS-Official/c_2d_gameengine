@@ -14,14 +14,14 @@
 
 #define MAX_SYSTEMS 32
 
-typedef int16_t entity_t;
+typedef int16_t Entity_t;
 
 typedef struct Signature_t {
     uint8_t signature[SIGNATURE_SIZE];
 } Signature_t;
 
 typedef struct Entities_t {
-    entity_t *id_list;
+    Entity_t *id_list;
     int16_t length;
     bool is_enttities_initialized;
 } Entities_t;
@@ -42,7 +42,7 @@ typedef struct ComponentPool_t {
 } ComponentPool_t;
 
 typedef struct World_t {
-    entity_t biggest_entity_id;
+    Entity_t biggest_entity_id;
     Entities_t entts_to_add;
     Entities_t entts_to_kill;
     Entities_t  entts_free_ids;
@@ -51,8 +51,13 @@ typedef struct World_t {
 
     char *tags[20];
     int tags_len;
-    entity_t **ids_per_tag;
-    int ids_per_tag_len;
+    Entity_t *id_per_tag;
+    int id_per_tag_len;
+
+    char *groups[20];
+    int groups_len;
+    Entity_t **ids_per_group;
+    int ids_per_group_len;
 
     ComponentPool_t comp_pools[MAX_COMPONENTS];
     System_t systems[MAX_SYSTEMS];
@@ -71,13 +76,13 @@ ComponentPool_t init_comp_pool(size_t comp_type_size);
 World_t *world_create_world(void);
 void destroy_world(World_t *world);
 
-entity_t world_create_entity(World_t *world);
-void world_kill_entity(World_t *world, entity_t id);
+Entity_t world_create_entity(World_t *world);
+void world_kill_entity(World_t *world, Entity_t id);
 
-void world_set_component_to_entity(World_t *world, entity_t id, int comp_type, void *comp);
-void *world_get_component_of_entity(World_t *world, entity_t id, int comp_type);
-void world_remove_component_from_entity(World_t *world, entity_t id, int comp_type);
-bool world_entity_has_component(World_t *world, entity_t id, int comp_type);
+void world_set_component_to_entity(World_t *world, Entity_t id, int comp_type, void *comp);
+void *world_get_component_of_entity(World_t *world, Entity_t id, int comp_type);
+void world_remove_component_from_entity(World_t *world, Entity_t id, int comp_type);
+bool world_entity_has_component(World_t *world, Entity_t id, int comp_type);
 
 void world_remove_system(World_t *world, int system_to_remove);
 bool world_has_system(World_t *world, int system_to_check);

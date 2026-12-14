@@ -24,7 +24,7 @@ void damage_system_subscribe_to_events(EventBus_t *event_bus) {
 void damage_system_update(System_t *damage_system, World_t *world) {
     int n_entitites = damage_system->entities.length;
     for (int i=0; i<n_entitites; i++) {
-        entity_t id = damage_system->entities.id_list[i];
+        Entity_t id = damage_system->entities.id_list[i];
         if (id < 0) {
             continue;
         }

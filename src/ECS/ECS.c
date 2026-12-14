@@ -15,29 +15,29 @@
 
 void destroy_entities(Entities_t *entity);
 
-void entities_add_entity(Entities_t *entity, entity_t id);
-void entities_remove_entity(Entities_t *entity, entity_t id);
+void entities_add_entity(Entities_t *entity, Entity_t id);
+void entities_remove_entity(Entities_t *entity, Entity_t id);
 
 
 System_t *system_create_system(void);
 void destroy_system(System_t *system);
 
-void system_add_entity(System_t *system, entity_t id);
-void system_remove_entity(System_t *system, entity_t id);
+void system_add_entity(System_t *system, Entity_t id);
+void system_remove_entity(System_t *system, Entity_t id);
 
 
 ComponentPool_t *comp_pool_create_pool(void);
 void destroy_pool_data(ComponentPool_t *pool);
 void destroy_pool(ComponentPool_t *pool);
 
-static void comp_pool_resize_pool(ComponentPool_t *component_pool, entity_t size_to_add);
-static void comp_pool_set_comp(ComponentPool_t *component_pool, entity_t id, void *comp);
-static void *comp_pool_get_comp(ComponentPool_t *component_pool, entity_t id);
-static void comp_pool_remove_comp(ComponentPool_t *component_pool, entity_t id);
+static void comp_pool_resize_pool(ComponentPool_t *component_pool, Entity_t size_to_add);
+static void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t id, void *comp);
+static void *comp_pool_get_comp(ComponentPool_t *component_pool, Entity_t id);
+static void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity_t id);
 
 
-void world_add_entity_to_systems(World_t *world, entity_t id);
-void world_remove_entity_from_systems(World_t *world, entity_t id);
+void world_add_Entity_to_systems(World_t *world, Entity_t id);
+void world_remove_entity_from_systems(World_t *world, Entity_t id);
 
 
 // Allocates memory for the entities
@@ -61,7 +61,7 @@ void destroy_entities(Entities_t *entity) {
 
     return;
 }
-void entities_add_entity(Entities_t *entity, entity_t id) {
+void entities_add_entity(Entities_t *entity, Entity_t id) {
     for (int i=0; i<entity->length; i++) {
         if (entity->id_list[i] < 0) {
             entity->id_list[i] = id;
@@ -69,15 +69,15 @@ void entities_add_entity(Entities_t *entity, entity_t id) {
             return;
         }
     }
-    entity_t ids_len = entity->length;
-    entity->id_list = MemRealloc(entity->id_list, sizeof(entity_t)*(ids_len+1));
+    Entity_t ids_len = entity->length;
+    entity->id_list = MemRealloc(entity->id_list, sizeof(Entity_t)*(ids_len+1));
     entity->id_list[ids_len] = id;
     entity->length++;
     // log_info("entity %i added", id);
 
     return;
 }
-void entities_remove_entity(Entities_t *entity, entity_t id) {
+void entities_remove_entity(Entities_t *entity, Entity_t id) {
     for (int i=0; i<entity->length; i++) {
         if (entity->id_list[i] == id) {
             entity->id_list[i] = entity->id_list[entity->length-1];
@@ -136,14 +136,14 @@ System_t init_system(int n_args, ...) {
 
     return new_system;
 }
-void system_add_entity(System_t *system, entity_t id) {
+void system_add_entity(System_t *system, Entity_t id) {
 
     // log_info("adding entity %i to system", id);
     entities_add_entity(&system->entities, id);
 
     return;
 }
-void system_remove_entity(System_t *system, entity_t id) {
+void system_remove_entity(System_t *system, Entity_t id) {
 
     // log_info("removing entity %i to system", id);
     entities_remove_entity(&system->entities, id);
@@ -202,7 +202,7 @@ void comp_pool_resize_pool(ComponentPool_t *component_pool, int16_t size_to_add)
 
     return;
 }
-void comp_pool_set_comp(ComponentPool_t *component_pool, entity_t id, void *component) {
+void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t id, void *component) {
     if (id >= component_pool->length) {
         comp_pool_resize_pool(component_pool, id+SLOTS_TO_ADD);
     }
@@ -214,11 +214,11 @@ void comp_pool_set_comp(ComponentPool_t *component_pool, entity_t id, void *comp
 
     return;
 }
-void *comp_pool_get_comp(ComponentPool_t *component_pool, entity_t id) {
+void *comp_pool_get_comp(ComponentPool_t *component_pool, Entity_t id) {
 
     return (component_pool->data + (id * component_pool->data_type_size));
 }
-void comp_pool_remove_comp(ComponentPool_t *component_pool, entity_t id) {
+void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity_t id) {
     uint8_t *comp = comp_pool_get_comp(component_pool, id);
     for (size_t i=0; i<component_pool->data_type_size; i++) {
         comp[i]=0;
@@ -274,9 +274,9 @@ void destroy_world(World_t *world) {
     return;
 }
 
-entity_t world_create_entity(World_t *world) {
+Entity_t world_create_entity(World_t *world) {
     Entities_t *free_ids = &world->entts_free_ids;
-    entity_t id=0;
+    Entity_t id=0;
     if (free_ids->length <= 0) {
         id = world->biggest_entity_id;
         world->biggest_entity_id++;
@@ -297,12 +297,12 @@ entity_t world_create_entity(World_t *world) {
 
     return id;
 }
-void world_kill_entity(World_t *world, entity_t id) {
+void world_kill_entity(World_t *world, Entity_t id) {
     entities_add_entity(&world->entts_to_kill, id);
 
     return;
 }
-void world_set_component_to_entity(World_t *world, entity_t id, int comp_type, void *comp) {
+void world_set_component_to_entity(World_t *world, Entity_t id, int comp_type, void *comp) {
     if (id >= world->signatures_len) {
         log_info("no space for new signature");
 
@@ -313,7 +313,7 @@ void world_set_component_to_entity(World_t *world, entity_t id, int comp_type, v
 
     return;
 }
-void *world_get_component_of_entity(World_t *world, entity_t id, int comp_type) {
+void *world_get_component_of_entity(World_t *world, Entity_t id, int comp_type) {
     if (id == -1) {
         return NULL;
     }
@@ -326,7 +326,7 @@ void *world_get_component_of_entity(World_t *world, entity_t id, int comp_type) 
 
     return NULL;
 }
-void world_remove_component_from_entity(World_t *world, entity_t id, int comp_type) {
+void world_remove_component_from_entity(World_t *world, Entity_t id, int comp_type) {
     log_info("removing %i component from entity %i", comp_type, id);
 
     BITCLEAR(world->signatures[id].signature, comp_type);
@@ -335,7 +335,7 @@ void world_remove_component_from_entity(World_t *world, entity_t id, int comp_ty
 
     return;
 }
-bool world_entity_has_component(World_t *world, entity_t id, int comp_type) {
+bool world_entity_has_component(World_t *world, Entity_t id, int comp_type) {
 
     return BITTEST(world->signatures[id].signature, comp_type);
 }
@@ -352,7 +352,7 @@ bool world_has_system(World_t *world, int system_to_check) {
 
     return world->systems[system_to_check].is_system_initialized;
 }
-void world_add_entity_to_systems(World_t *world, entity_t id) {
+void world_add_Entity_to_systems(World_t *world, Entity_t id) {
     // log_info("adding entity %i to systems", id);
     for (int i=0; i<MAX_SYSTEMS; i++) {
         if (!world_has_system(world, i)) {
@@ -384,7 +384,7 @@ void world_add_entity_to_systems(World_t *world, entity_t id) {
 
     return;
 }
-void world_remove_entity_from_systems(World_t *world, entity_t id) {
+void world_remove_entity_from_systems(World_t *world, Entity_t id) {
     for (int i=0; i<MAX_SYSTEMS; i++) {
         if (!world_has_system(world, i)) {
             continue;
@@ -397,18 +397,18 @@ void world_remove_entity_from_systems(World_t *world, entity_t id) {
 void world_update(World_t *world) {
     int n_entts_to_add = world->entts_to_add.length;
     for (int i=0; i<n_entts_to_add; i++) {
-        entity_t id = world->entts_to_add.id_list[i];
+        Entity_t id = world->entts_to_add.id_list[i];
         if (id == -1) {
             continue;
         } else {
-            world_add_entity_to_systems(world, id);
+            world_add_Entity_to_systems(world, id);
             entities_remove_entity(&world->entts_to_add, id);
         }
     }
 
     int n_entts_to_kill = world->entts_to_kill.length;
     for (int i=0; i<n_entts_to_kill; i++) {
-        entity_t id = world->entts_to_kill.id_list[i];
+        Entity_t id = world->entts_to_kill.id_list[i];
         if (id == -1) {
             continue;
         } else {

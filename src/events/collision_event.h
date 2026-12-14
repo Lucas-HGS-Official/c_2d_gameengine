@@ -7,6 +7,6 @@
 
 
 typedef struct Collision_Event_t {
-    entity_t a;
-    entity_t b;
+    Entity_t a;
+    Entity_t b;
 } Collision_Event_t;

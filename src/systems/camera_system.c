@@ -16,7 +16,7 @@
 void camera_system_update(System_t *camera_system, World_t *world) {
     int n_entitites = camera_system->entities.length;
     for (int i=0; i<n_entitites; i++) {
-        entity_t id = camera_system->entities.id_list[i];
+        Entity_t id = camera_system->entities.id_list[i];
         if (id < 0) {
             continue;
         }

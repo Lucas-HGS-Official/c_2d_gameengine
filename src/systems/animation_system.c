@@ -12,7 +12,7 @@
 
 void animation_system_update(System_t *animation_system, World_t *world, float dt) {
     for (int i=0; i<animation_system->entities.length; i++) {
-        entity_t id = animation_system->entities.id_list[i];
+        Entity_t id = animation_system->entities.id_list[i];
         if (id < 0) {
             continue;
         }

@@ -16,14 +16,14 @@
 #include "keypressed_event.h"
 
 
-static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, entity_t id);
+static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, Entity_t id);
 static void _emit_projectile_on_keypressed_event(World_t *world, void *keypressed_event);
 
 
 void emit_projectile_system_update(System_t *emit_projectile_system, World_t *world, float dt) {
     int n_entitites = emit_projectile_system->entities.length;
     for (int i=0; i<n_entitites; i++) {
-        entity_t id = emit_projectile_system->entities.id_list[i];
+        Entity_t id = emit_projectile_system->entities.id_list[i];
         if (id < 0) {
             continue;
         }
@@ -46,8 +46,8 @@ void emit_projectile_system_update(System_t *emit_projectile_system, World_t *wo
 }
 
 
-static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, entity_t id) {
-    entity_t projectile = world_create_entity(world);
+static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, Entity_t id) {
+    Entity_t projectile = world_create_entity(world);
 
     if (world_entity_has_component(world, id, SPRITE_COMP)) {
         Sprite_Comp_t *sprite_p = world_get_component_of_entity(world, id, SPRITE_COMP);
@@ -103,7 +103,7 @@ static void _emit_projectile_on_keypressed_event(World_t *world, void *keypresse
     System_t *emit_projectile_system = &world->systems[EMITPROJECTILE_SYS];
     int n_entitites = emit_projectile_system->entities.length;
     for (int i=0; i<n_entitites; i++) {
-        entity_t id = emit_projectile_system->entities.id_list[i];
+        Entity_t id = emit_projectile_system->entities.id_list[i];
         if (id < 0 || !world_entity_has_component(world, id, CAMERA_COMP)) {
             continue;
         }

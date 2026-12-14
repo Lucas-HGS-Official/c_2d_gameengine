@@ -39,11 +39,11 @@
 
 
 struct Game_Entts_t {
-    entity_t *tile_darr;
-    entity_t tank;
-    entity_t truck;
-    entity_t chopper;
-    entity_t radar;
+    Entity_t *tile_darr;
+    Entity_t tank;
+    Entity_t truck;
+    Entity_t chopper;
+    Entity_t radar;
 
     bool is_game_entts_initialized;
 };
@@ -347,7 +347,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
 
             float tile_true_size = tile_scale*tile_size;
 
-            entity_t new_tile = world_create_entity(world);
+            Entity_t new_tile = world_create_entity(world);
             darray_push(entts->tile_darr, new_tile);
             world_set_component_to_entity(world, new_tile, TRANSFORM_COMP,
                 &(Transform_Comp_t) {

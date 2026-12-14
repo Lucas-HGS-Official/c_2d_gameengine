@@ -16,7 +16,7 @@ void rendercollider_system_update(System_t *rendercollider_system, Camera2D *cam
     }
     int n_entitites = rendercollider_system->entities.length;
     for (int i=0; i<n_entitites; i++) {
-        entity_t id = rendercollider_system->entities.id_list[i];
+        Entity_t id = rendercollider_system->entities.id_list[i];
         if (id < 0) {
             continue;
         }

@@ -17,7 +17,7 @@
 void collision_system_update(System_t *collision_system, Game_t *game, World_t *world) {
     int n_entitites = collision_system->entities.length;
     for (int i=0; i<n_entitites; i++) {
-        entity_t id = collision_system->entities.id_list[i];
+        Entity_t id = collision_system->entities.id_list[i];
         if (id < 0) {
             continue;
         }
@@ -34,10 +34,10 @@ void collision_system_update(System_t *collision_system, Game_t *game, World_t *
 
         bool is_colliding = false;
 
-        entity_t collided_entt = id;
+        Entity_t collided_entt = id;
 
         for (int16_t j=i; j<n_entitites; j++) {
-            entity_t entt_collision_check_id = collision_system->entities.id_list[j];
+            Entity_t entt_collision_check_id = collision_system->entities.id_list[j];
             if (entt_collision_check_id < 0) {
                 continue;
             }

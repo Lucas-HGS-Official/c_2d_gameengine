@@ -29,7 +29,7 @@ void render_system_update(System_t *render_system, Camera2D *camera,  World_t *w
     Renderable_Entity *render_entt_darr = NULL;
 
     for (int i=0; i<render_system->entities.length; i++) {
-        entity_t id = render_system->entities.id_list[i];
+        Entity_t id = render_system->entities.id_list[i];
         if (id < 0) {
             continue;
         }

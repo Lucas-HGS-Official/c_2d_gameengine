@@ -1,4 +1,5 @@
 // Simple hash table implemented in C.
+#define _GNU_SOURCE
 
 #include "ht.h"
 

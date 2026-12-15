@@ -3,7 +3,7 @@
     "arguments": [
       "/usr/bin/clang",
       "-c",
-      "-std=c99",
+      "-std=c23",
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
@@ -27,7 +27,7 @@
     "arguments": [
       "/usr/bin/clang",
       "-c",
-      "-std=c99",
+      "-std=c23",
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
@@ -51,7 +51,7 @@
     "arguments": [
       "/usr/bin/clang",
       "-c",
-      "-std=c99",
+      "-std=c23",
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
@@ -75,7 +75,7 @@
     "arguments": [
       "/usr/bin/clang",
       "-c",
-      "-std=c99",
+      "-std=c23",
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
@@ -99,7 +99,7 @@
     "arguments": [
       "/usr/bin/clang",
       "-c",
-      "-std=c99",
+      "-std=c23",
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
@@ -123,7 +123,7 @@
     "arguments": [
       "/usr/bin/clang",
       "-c",
-      "-std=c99",
+      "-std=c23",
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
@@ -147,7 +147,7 @@
     "arguments": [
       "/usr/bin/clang",
       "-c",
-      "-std=c99",
+      "-std=c23",
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
@@ -171,7 +171,7 @@
     "arguments": [
       "/usr/bin/clang",
       "-c",
-      "-std=c99",
+      "-std=c23",
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
@@ -257,7 +257,7 @@
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
-      "-std=c99",
+      "-std=c23",
       "-ferror-limit",
       "19",
       "-fgnuc-version=4.2.1",
@@ -268,12 +268,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/main-a42742.o",
+      "/tmp/main-ab0a7d.o",
       "src/main.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/main.c",
-    "output": "/tmp/main-a42742.o"
+    "output": "/tmp/main-ab0a7d.o"
   },
   {
     "arguments": [
@@ -341,7 +341,7 @@
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
-      "-std=c99",
+      "-std=c23",
       "-ferror-limit",
       "19",
       "-fgnuc-version=4.2.1",
@@ -352,12 +352,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/game-4c3704.o",
+      "/tmp/game-ee3045.o",
       "src/game/game.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/game/game.c",
-    "output": "/tmp/game-4c3704.o"
+    "output": "/tmp/game-ee3045.o"
   },
   {
     "arguments": [
@@ -425,7 +425,7 @@
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
-      "-std=c99",
+      "-std=c23",
       "-ferror-limit",
       "19",
       "-fgnuc-version=4.2.1",
@@ -436,12 +436,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/log-b6d7b4.o",
+      "/tmp/log-895a86.o",
       "libs/log_dot_c/log.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/libs/log_dot_c/log.c",
-    "output": "/tmp/log-b6d7b4.o"
+    "output": "/tmp/log-895a86.o"
   },
   {
     "arguments": [
@@ -509,7 +509,7 @@
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
-      "-std=c99",
+      "-std=c23",
       "-ferror-limit",
       "19",
       "-fgnuc-version=4.2.1",
@@ -520,12 +520,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/darray-4248e5.o",
+      "/tmp/darray-92f603.o",
       "libs/darray/darray.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/libs/darray/darray.c",
-    "output": "/tmp/darray-4248e5.o"
+    "output": "/tmp/darray-92f603.o"
   },
   {
     "arguments": [
@@ -593,7 +593,7 @@
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
-      "-std=c99",
+      "-std=c23",
       "-ferror-limit",
       "19",
       "-fgnuc-version=4.2.1",
@@ -604,12 +604,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/ht-70d260.o",
+      "/tmp/ht-8bae1a.o",
       "libs/benhoyt_ht/ht.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/libs/benhoyt_ht/ht.c",
-    "output": "/tmp/ht-70d260.o"
+    "output": "/tmp/ht-8bae1a.o"
   },
   {
     "arguments": [
@@ -677,7 +677,7 @@
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
-      "-std=c99",
+      "-std=c23",
       "-ferror-limit",
       "19",
       "-fgnuc-version=4.2.1",
@@ -688,12 +688,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/ECS-9d49aa.o",
+      "/tmp/ECS-14325b.o",
       "src/ECS/ECS.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/ECS/ECS.c",
-    "output": "/tmp/ECS-9d49aa.o"
+    "output": "/tmp/ECS-14325b.o"
   },
   {
     "arguments": [
@@ -761,7 +761,7 @@
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
-      "-std=c99",
+      "-std=c23",
       "-ferror-limit",
       "19",
       "-fgnuc-version=4.2.1",
@@ -772,12 +772,12 @@
       "-x",
       "c",
       "-o",
-      "/tmp/assets_manager-63aab5.o",
+      "/tmp/assets_manager-5ebfaa.o",
       "src/assets_manager/assets_manager.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/assets_manager/assets_manager.c",
-    "output": "/tmp/assets_manager-63aab5.o"
+    "output": "/tmp/assets_manager-5ebfaa.o"
   },
   {
     "arguments": [
@@ -845,7 +845,7 @@
       "-Wextra",
       "-Wall",
       "-Wfatal-errors",
-      "-std=c99",
+      "-std=c23",
       "-ferror-limit",
       "19",
       "-fgnuc-version=4.2.1",
@@ -856,11 +856,11 @@
       "-x",
       "c",
       "-o",
-      "/tmp/event_bus-0d48dd.o",
+      "/tmp/event_bus-34b34a.o",
       "src/event_bus/event_bus.c"
     ],
     "directory": "/home/lhgs/dev/C/c_2d_gameengine",
     "file": "/home/lhgs/dev/C/c_2d_gameengine/src/event_bus/event_bus.c",
-    "output": "/tmp/event_bus-0d48dd.o"
+    "output": "/tmp/event_bus-34b34a.o"
   }
 ]

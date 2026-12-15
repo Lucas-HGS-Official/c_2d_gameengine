@@ -1,5 +1,5 @@
 CC = clang
-LANG_STD = -std=c99
+LANG_STD = -std=c23
 COMPILER_FLAGS = -Wextra -Wall -Wfatal-errors
 
 INCLUDE_PATH_LIBS = -I"./libs/"

@@ -20,16 +20,11 @@ static inline void entities_remove_entity(Entities_t *entities, Entity_t id);
 static inline void entities_add_entity_to_pos(Entities_t *entities, Entity_t id, int position);
 
 
-static inline System_t *system_create_system(void);
-static inline void destroy_system(System_t *system);
-
 static inline void system_add_entity(System_t *system, Entity_t id);
 static inline void system_remove_entity(System_t *system, Entity_t id);
 
 
-static inline ComponentPool_t *comp_pool_create_pool(void);
 static inline void destroy_pool_data(ComponentPool_t *pool);
-static inline void destroy_pool(ComponentPool_t *pool);
 
 static inline void comp_pool_resize_pool(ComponentPool_t *component_pool, Entity_t size_to_add);
 static inline void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t id, void *comp);
@@ -41,8 +36,8 @@ static inline void world_add_Entity_to_systems(World_t *world, Entity_t id);
 static inline void world_remove_entity_from_systems(World_t *world, Entity_t id);
 
 
-static inline void destroy_tags(Tags_t *tags);
-static inline void destroy_groups(Groups_t *groups);
+// static inline void destroy_tags(Tags_t *tags);
+// static inline void destroy_groups(Groups_t *groups);
 
 
 // Allocates memory for the entities
@@ -110,7 +105,7 @@ static inline void entities_add_entity_to_pos(Entities_t *entities, Entity_t id,
 
 
 // Allocates memory for the system
-static inline System_t *system_create_system(void) {
+System_t *system_create_system(void) {
     System_t *new_system = MemAlloc(sizeof(System_t));
 
     for (uint16_t i=0; i<BITSLOT(MAX_COMPONENTS); i++) {
@@ -122,7 +117,7 @@ static inline System_t *system_create_system(void) {
     return new_system;
 }
 // Frees memory for the system
-static inline void destroy_system(System_t *system) {
+void destroy_system(System_t *system) {
     if (!system->is_system_initialized) {
         log_info("system not initialized");
 
@@ -180,7 +175,7 @@ ComponentPool_t init_comp_pool(size_t comp_type_size) {
 
     return component_pool;
 }
-static inline ComponentPool_t *comp_pool_create_pool(void) {
+ComponentPool_t *comp_pool_create_pool(void) {
     ComponentPool_t *new_pool = MemAlloc(sizeof(ComponentPool_t));
     *new_pool = (ComponentPool_t) {0};
     log_info("component pool initialized");
@@ -194,7 +189,7 @@ static inline void destroy_pool_data(ComponentPool_t *pool) {
 
     return;
 }
-static inline void destroy_pool(ComponentPool_t *pool) {
+void destroy_pool(ComponentPool_t *pool) {
     if (!pool->is_pool_initialized) {
         log_info("component pool not initialized");
 

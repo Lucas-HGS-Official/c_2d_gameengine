@@ -79,8 +79,12 @@ typedef struct World_t {
 Entities_t init_entities(void);
 
 System_t init_system(int n_args, ...);
+System_t *system_create_system(void);
+void destroy_system(System_t *system);
 
 ComponentPool_t init_comp_pool(size_t comp_type_size);
+ComponentPool_t *comp_pool_create_pool(void);
+void destroy_pool(ComponentPool_t *pool);
 
 
 World_t *world_create_world(void);

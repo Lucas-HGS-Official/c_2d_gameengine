@@ -7,7 +7,8 @@ INCLUDE_PATH_ENGINE = -I"./src/components/" -I"./src/ECS" -I"./src/systems/" -I"
 INCLUDE_PATH = $(INCLUDE_PATH_LIBS) $(INCLUDE_PATH_ENGINE)
 
 SRC_FILES_LIBS = libs/log_dot_c/*.c \
-				 libs/darray/*.c
+				 libs/darray/*.c \
+				 libs/benhoyt_ht/*.c
 SRC_FILES_ENGINE = src/ECS/*.c \
 				   src/assets_manager/*.c \
 				   src/event_bus/*.c

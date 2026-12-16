@@ -17,7 +17,6 @@ static inline void destroy_entities(Entities_t *entities);
 
 static inline void entities_add_entity(Entities_t *entities, Entity_t id);
 static inline void entities_remove_entity(Entities_t *entities, Entity_t id);
-static inline void entities_add_entity_to_pos(Entities_t *entities, Entity_t id, int position);
 
 
 static inline void system_add_entity(System_t *system, Entity_t id);
@@ -34,10 +33,6 @@ static inline void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity
 
 static inline void world_add_Entity_to_systems(World_t *world, Entity_t id);
 static inline void world_remove_entity_from_systems(World_t *world, Entity_t id);
-
-
-// static inline void destroy_tags(Tags_t *tags);
-// static inline void destroy_groups(Groups_t *groups);
 
 
 // Allocates memory for the entities
@@ -86,19 +81,6 @@ static inline void entities_remove_entity(Entities_t *entities, Entity_t id) {
             // log_info("entity %i removed", id);
         }
     }
-
-    return;
-}
-static inline void entities_add_entity_to_pos(Entities_t *entities, Entity_t id, int position) {
-    if (position >= entities->length) {
-        entities->id_list = MemRealloc(entities->id_list, sizeof(Entity_t)*(position+1));
-        entities->id_list[position] = id;
-        entities->length = position+1;
-
-        return;
-    }
-
-    entities->id_list[position] = id;
 
     return;
 }
@@ -442,61 +424,57 @@ void world_update(World_t *world) {
     return;
 }
 
-//
-// void world_tag_entity(World_t *world, char tag_name[20], Entity_t id) {
-//     NameList_t name_list = world->tags.list;
-//
-//     bool is_tag_name_in_list = false;
-//     int i=0;
-//     for (; i<name_list.len; i++) {
-//         if (TextIsEqual(name_list.names[i], tag_name)) {
-//             is_tag_name_in_list = true;
-//
-//             break;
-//         }
-//     }
-//     if (!is_tag_name_in_list) {
-//         size_t type_size = sizeof(char)*20;
-//         size_t current_size = (type_size) * name_list.len;
-//         name_list.names = MemRealloc(name_list.names, current_size + type_size);
-//
-//         name_list.names[name_list.len] = tag_name;
-//         name_list.len++;
-//     }
-//
-//     entities_add_entity(&world->tags.ids, id);
-//     entities_add_entity_to_pos(&world->tags.ids, id, i);
-//
-//     return;
-// }
-// bool world_entity_has_tag(World_t *world, char tag_name[20], Entity_t id) {
-//     NameList_t name_list = world->tags.list;
-//
-//     bool is_tag_name_in_list = false;
-//     int i=0;
-//     for (; i<name_list.len; i++) {
-//         if (TextIsEqual(name_list.names[i], tag_name)) {
-//             is_tag_name_in_list = true;
-//
-//             break;
-//         }
-//     }
-//     if (is_tag_name_in_list && world->tags.ids.id_list[i] == id) {
-//         return true;
-//     }
-//
-//
-//     return false;
-// }
-// void world_remove_tag_from_entity(World_t *world, char tag_name[20], Entity_t id) {
-//
-//     return;
-// }
-// Entity_t world_get_tagged_entity(World_t *world, char tag_name[20]) {
-//
-//     return (Entity_t) 0;
-// }
-//
+static inline uint16_t _hash_key(char *key) {
+    uint16_t hash=ComputeCRC32((unsigned char*)key, TextLength(key));
+    int index = (int)hash/MAX_TAGS_HT_LENGTH;
+
+    return index;
+}
+void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
+    int index = _hash_key(tag_name);
+    if (!tags_table->table[index].is_filled) {
+        tags_table->table[index] = (Tag_t) {
+            .is_filled=true,
+            .is_active=true,
+            .id=id,
+        };
+        TextCopy(tags_table->table[index].name, tag_name);
+        tags_table->table_load++;
+    } else {
+        log_error("tag table already filled for this name");
+    }
+
+    return;
+}
+bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
+    int index = _hash_key(tag_name);
+    Tag_t *tag = &tags_table->table[index];
+    if (
+        tag->is_filled && tag->is_active &&
+        TextIsEqual(tag->name, tag_name) && tag->id == id
+    ) {
+        return true;
+    }
+
+    return false;
+}
+void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
+    int index = _hash_key(tag_name);
+    Tag_t *tag = &tags_table->table[index];
+    tag->is_active = false;
+
+    return;
+}
+Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]) {
+    int index = _hash_key(tag_name);
+    Tag_t *tag = &tags_table->table[index];
+    if (tag->is_active && TextIsEqual(tag->name, tag_name)) {
+        return tag->id;
+    }
+
+    return (Entity_t) -1;
+}
+
 // void destroy_tags(Tags_t *tags) {
 //     if (!tags->list.len) {
 //         return;

@@ -7,6 +7,9 @@
 #include "bitmap_macros/bitmap_macros.h"
 
 
+#define MAX_TAGS_HT_LENGTH 200
+#define MAX_GROUPS_HT_LENGTH 200
+
 #define MAX_ENTITY_PER_SYSTEM 200
 
 #define MAX_COMPONENTS 32
@@ -41,22 +44,27 @@ typedef struct ComponentPool_t {
     bool is_pool_initialized;
 } ComponentPool_t;
 
+typedef struct Tag_t {
+    char name[32];
+    Entity_t id;
+    bool is_filled;
+    bool is_active;
+} Tag_t;
+typedef struct Tags_ht_t {
+    Tag_t table[MAX_TAGS_HT_LENGTH];
+    int table_load;
+} Tags_ht_t;
 
-typedef struct NameList_t {
-    char **names;
-    int len;
-} NameList_t;
-
-typedef struct Tags_t {
-    NameList_t list;
+typedef struct Group_t {
+    char name[32];
     Entities_t ids;
-} Tags_t;
-
-typedef struct Groups_t {
-    NameList_t list;
-    Entities_t *ids_lists;
-    int ids_lists_len;
-} Groups_t;
+    bool is_empty;
+    bool is_active;
+} Group_t;
+typedef struct Groups_ht_t {
+    Group_t table[MAX_GROUPS_HT_LENGTH];
+    int table_load;
+} Groups_ht_t;
 
 typedef struct World_t {
     Entity_t biggest_entity_id;
@@ -66,8 +74,8 @@ typedef struct World_t {
     Signature_t *signatures;
     long signatures_len;
 
-    Tags_t tags;
-    Groups_t groups;
+    Tags_ht_t tags;
+    Groups_ht_t groups;
 
     ComponentPool_t comp_pools[MAX_COMPONENTS];
     System_t systems[MAX_SYSTEMS];
@@ -103,11 +111,11 @@ bool world_has_system(World_t *world, int system_to_check);
 void world_update(World_t *world);
 
 
-// void world_tag_entity(World_t *world, char tag_name[20], Entity_t id);
-// bool world_entity_has_tag(World_t *world, char tag_name[20], Entity_t id);
-// void world_remove_tag_from_entity(World_t *world, char tag_name[20], Entity_t id);
-// Entity_t world_get_tagged_entity(World_t *world, char tag_name[20]);
-//
+void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id);
+bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id);
+void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id);
+Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]);
+
 // void world_group_entity(World_t *world, char group_name[20], Entity_t id);
 // bool world_entity_has_group(World_t *world, char group_name[20], Entity_t id);
 // void world_remove_group_from_entity(World_t *world, char group_name[20], Entity_t id);

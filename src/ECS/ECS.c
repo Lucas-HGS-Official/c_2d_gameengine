@@ -426,7 +426,7 @@ void world_update(World_t *world) {
 
 static inline uint16_t _hash_key(char *key) {
     uint16_t hash=ComputeCRC32((unsigned char*)key, TextLength(key));
-    int index = (int)hash/MAX_TAGS_HT_LENGTH;
+    int index = (int)hash%MAX_TAGS_HT_LENGTH;
 
     return index;
 }

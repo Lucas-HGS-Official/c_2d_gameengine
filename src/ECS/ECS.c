@@ -430,49 +430,61 @@ static inline uint16_t _hash_tag_name(char *key) {
 
     return index;
 }
-void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
+static inline int _find_empty_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
     int index = _hash_tag_name(tag_name);
-    if (!tags_table->table[index].is_filled) {
-        tags_table->table[index] = (Tag_t) {
-            .is_filled=true,
-            .is_active=true,
-            .id=id,
-        };
-        TextCopy(tags_table->table[index].name, tag_name);
-        tags_table->table_load++;
-    } else {
+    Tag_t *tags = tags_table->table;
+
+    if (!tags[index].is_filled) { return index; }
+    else {
         for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
-            if (tags_table->table[index].is_filled) {
+            if (tags[i].is_filled) { continue; }
+
+            return i;
+        }
+        log_error("no empty slots to the right of this hash");
+    }
+
+    return -1;
+}
+static inline int _find_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
+    int index = _hash_tag_name(tag_name);
+    Tag_t *tags = tags_table->table;
+
+    if (TextIsEqual(tags[index].name, tag_name)) { return index; }
+    else {
+        for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
+            if (!tags[i].is_active || !TextIsEqual(tags[i].name, tag_name)) {
                 continue;
             }
-            tags_table->table[index] = (Tag_t) {
-                .is_filled=true,
-                .is_active=true,
-                .id=id,
-            };
-            TextCopy(tags_table->table[index].name, tag_name);
-            tags_table->table_load++;
 
-            break;
+            return i;
         }
+        log_error("the tag is not to the right of this hash");
     }
+
+    return -1;
+}
+void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
+    int index = _find_empty_tag_slot(tags_table, tag_name);
+    tags_table->table[index] = (Tag_t) {
+        .is_filled=true,
+        .is_active=true,
+        .id=id,
+    };
+    TextCopy(tags_table->table[index].name, tag_name);
+    tags_table->table_load++;
 
     return;
 }
 bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int index = _hash_tag_name(tag_name);
+    int index = _find_tag_slot(tags_table, tag_name);
     Tag_t *tag = &tags_table->table[index];
-    if (
-        tag->is_filled && tag->is_active &&
-        TextIsEqual(tag->name, tag_name) && tag->id == id
-    ) {
-        return true;
-    }
+    if (tag->id == id) { return true; }
 
     return false;
 }
 void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int index = _hash_tag_name(tag_name);
+    int index = _find_tag_slot(tags_table, tag_name);
     Tag_t *tag = &tags_table->table[index];
     if (tag->id == id) {
         tag->is_active = false;
@@ -481,13 +493,10 @@ void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Enti
     return;
 }
 Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]) {
-    int index = _hash_tag_name(tag_name);
+    int index = _find_tag_slot(tags_table, tag_name);
     Tag_t *tag = &tags_table->table[index];
-    if (tag->is_active && TextIsEqual(tag->name, tag_name)) {
-        return tag->id;
-    }
 
-    return (Entity_t) -1;
+    return tag->id;
 }
 
 
@@ -535,10 +544,18 @@ void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t
 
     return;
 }
-// bool world_entity_has_group(World_t *world, char group_name[32], Entity_t id) {
-//
-//     return false;
-// }
+bool world_entity_has_group(Groups_ht_t *groups_table, char group_name[32], Entity_t id) {
+    int index = _hash_group_name(group_name);
+    Group_t *group = &groups_table->table[index];
+    if (
+        group->is_filled && group->is_active &&
+        TextIsEqual(group->name, group_name)
+    ) {
+        return true;
+    }
+
+    return false;
+}
 // void world_remove_group_from_entity(World_t *world, char group_name[32], Entity_t id) {
 //
 //     return;

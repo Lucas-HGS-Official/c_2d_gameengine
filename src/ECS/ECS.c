@@ -441,7 +441,20 @@ void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
         TextCopy(tags_table->table[index].name, tag_name);
         tags_table->table_load++;
     } else {
-        log_error("tag table already filled for this name");
+        for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
+            if (tags_table->table[index].is_filled) {
+                continue;
+            }
+            tags_table->table[index] = (Tag_t) {
+                .is_filled=true,
+                .is_active=true,
+                .id=id,
+            };
+            TextCopy(tags_table->table[index].name, tag_name);
+            tags_table->table_load++;
+
+            break;
+        }
     }
 
     return;
@@ -475,15 +488,6 @@ Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]) {
     return (Entity_t) -1;
 }
 
-// void destroy_tags(Tags_t *tags) {
-//     if (!tags->list.len) {
-//         return;
-//     }
-//     MemFree(tags->list.names);
-//     destroy_entities(&tags->ids);
-//
-//     return;
-// }
 //
 // void world_group_entity(World_t *world, char group_name[20], Entity_t id) {
 //

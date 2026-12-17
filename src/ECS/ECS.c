@@ -424,14 +424,14 @@ void world_update(World_t *world) {
     return;
 }
 
-static inline uint16_t _hash_key(char *key) {
+static inline uint16_t _hash_tag_name(char *key) {
     uint16_t hash=ComputeCRC32((unsigned char*)key, TextLength(key));
     int index = (int)hash%MAX_TAGS_HT_LENGTH;
 
     return index;
 }
 void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int index = _hash_key(tag_name);
+    int index = _hash_tag_name(tag_name);
     if (!tags_table->table[index].is_filled) {
         tags_table->table[index] = (Tag_t) {
             .is_filled=true,
@@ -460,7 +460,7 @@ void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
     return;
 }
 bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int index = _hash_key(tag_name);
+    int index = _hash_tag_name(tag_name);
     Tag_t *tag = &tags_table->table[index];
     if (
         tag->is_filled && tag->is_active &&
@@ -472,14 +472,16 @@ bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id)
     return false;
 }
 void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int index = _hash_key(tag_name);
+    int index = _hash_tag_name(tag_name);
     Tag_t *tag = &tags_table->table[index];
-    tag->is_active = false;
+    if (tag->id == id) {
+        tag->is_active = false;
+    }
 
     return;
 }
 Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]) {
-    int index = _hash_key(tag_name);
+    int index = _hash_tag_name(tag_name);
     Tag_t *tag = &tags_table->table[index];
     if (tag->is_active && TextIsEqual(tag->name, tag_name)) {
         return tag->id;
@@ -488,20 +490,60 @@ Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]) {
     return (Entity_t) -1;
 }
 
-//
-// void world_group_entity(World_t *world, char group_name[20], Entity_t id) {
-//
-//     return;
-// }
-// bool world_entity_has_group(World_t *world, char group_name[20], Entity_t id) {
+
+static inline uint16_t _hash_group_name(char *key) {
+    uint16_t hash=ComputeCRC32((unsigned char*)key, TextLength(key));
+    int index = (int)hash%MAX_GROUPS_HT_LENGTH;
+
+    return index;
+}
+void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t id) {
+    int index = _hash_group_name(group_name);
+    Group_t *table = groups_table->table;
+    if (!table[index].is_filled) {
+        table[index] = (Group_t) {
+            .is_filled=true,
+            .is_active=true,
+        };
+        TextCopy(table[index].name, group_name);
+        entities_add_entity(&table[index].ids, id);
+        groups_table->table_load++;
+    } else if (TextIsEqual(table[index].name, group_name)) {
+        entities_add_entity(&table[index].ids, id);
+        groups_table->table_load++;
+    } else {
+        for (int i=index; i<MAX_GROUPS_HT_LENGTH; i++) {
+            if (!TextIsEqual(table[i].name, group_name) || table[i].is_filled) {
+                continue;
+            }
+            if (!table[i].is_filled) {
+                table[i] = (Group_t) {
+                    .is_filled=true,
+                    .is_active=true,
+                };
+                TextCopy(table[i].name, group_name);
+                entities_add_entity(&table[i].ids, id);
+                groups_table->table_load++;
+            } else if (TextIsEqual(table[i].name, group_name)) {
+                entities_add_entity(&table[i].ids, id);
+                groups_table->table_load++;
+            }
+
+            break;
+        }
+    }
+
+    return;
+}
+// bool world_entity_has_group(World_t *world, char group_name[32], Entity_t id) {
 //
 //     return false;
 // }
-// void world_remove_group_from_entity(World_t *world, char group_name[20], Entity_t id) {
+// void world_remove_group_from_entity(World_t *world, char group_name[32], Entity_t id) {
 //
 //     return;
 // }
-// Entities_t world_get_grouped_entities(World_t *world, char group_name[20]) {
+// Entities_t world_get_grouped_entities(World_t *world, char group_name[32]) {
 //
 //     return (Entities_t) {0};
 // }

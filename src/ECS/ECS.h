@@ -58,7 +58,7 @@ typedef struct Tags_ht_t {
 typedef struct Group_t {
     char name[32];
     Entities_t ids;
-    bool is_empty;
+    bool is_filled;
     bool is_active;
 } Group_t;
 typedef struct Groups_ht_t {
@@ -116,7 +116,7 @@ bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id)
 void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id);
 Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]);
 
-// void world_group_entity(World_t *world, char group_name[20], Entity_t id);
-// bool world_entity_has_group(World_t *world, char group_name[20], Entity_t id);
-// void world_remove_group_from_entity(World_t *world, char group_name[20], Entity_t id);
-// Entities_t world_get_grouped_entities(World_t *world, char group_name[20]);
+void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t id);
+// bool world_entity_has_group(World_t *world, char group_name[32], Entity_t id);
+// void world_remove_group_from_entity(World_t *world, char group_name[32], Entity_t id);
+// Entities_t world_get_grouped_entities(World_t *world, char group_name[32]);

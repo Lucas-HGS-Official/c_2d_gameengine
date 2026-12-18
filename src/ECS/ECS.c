@@ -472,6 +472,9 @@ static inline int _find_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
 }
 void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
     int index = _find_empty_tag_slot(tags_table, tag_name);
+    if (index<0) {
+        return;
+    }
     tags_table->table[index] = (Tag_t) {
         .is_filled=true,
         .is_active=true,
@@ -484,6 +487,9 @@ void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
 }
 bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
     int index = _find_tag_slot(tags_table, tag_name);
+    if (index<0) {
+        return false;
+    }
     Tag_t *tag = &tags_table->table[index];
     if (tag->id == id) { return true; }
 
@@ -491,6 +497,9 @@ bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id)
 }
 void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
     int index = _find_tag_slot(tags_table, tag_name);
+    if (index<0) {
+        return;
+    }
     Tag_t *tag = &tags_table->table[index];
     if (tag->id == id) {
         tag->is_active = false;
@@ -500,6 +509,9 @@ void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Enti
 }
 Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]) {
     int index = _find_tag_slot(tags_table, tag_name);
+    if (index<0) {
+        return -1;
+    }
     Tag_t *tag = &tags_table->table[index];
 
     return tag->id;
@@ -517,14 +529,22 @@ static inline int _find_group_slot(Groups_ht_t *groups_table, char group_name[32
     Group_t *groups = groups_table->table;
 
     for (int i=index; i<MAX_GROUPS_HT_LENGTH; i++) {
-        if (groups[i].is_filled || !TextIsEqual(groups[index].name, group_name)) {
+        if (
+            groups[i].is_filled ||
+            !groups[i].is_active ||
+            !TextIsEqual(groups[index].name, group_name)
+        ) {
             continue;
         }
 
         return i;
     }
     for (int i=0; i<index; i++) {
-        if (groups[i].is_filled || !TextIsEqual(groups[index].name, group_name)) {
+        if (
+            groups[i].is_filled ||
+            !groups[i].is_active ||
+            !TextIsEqual(groups[index].name, group_name)
+        ) {
             continue;
         }
 
@@ -539,14 +559,14 @@ static inline int _find_filled_group_slot(Groups_ht_t *groups_table, char group_
     Group_t *groups = groups_table->table;
 
     for (int i=index; i<MAX_GROUPS_HT_LENGTH; i++) {
-        if (!TextIsEqual(groups[index].name, group_name)) {
+        if (!groups[i].is_active || !TextIsEqual(groups[index].name, group_name)) {
             continue;
         }
 
         return i;
     }
     for (int i=0; i<index; i++) {
-        if (!TextIsEqual(groups[index].name, group_name)) {
+        if (!groups[i].is_active || !TextIsEqual(groups[index].name, group_name)) {
             continue;
         }
 
@@ -558,6 +578,9 @@ static inline int _find_filled_group_slot(Groups_ht_t *groups_table, char group_
 }
 void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t id) {
     int index = _find_group_slot(groups_table, group_name);
+    if (index<0) {
+        return;
+    }
     Group_t *table = groups_table->table;
     if (!table[index].is_filled) {
         table[index] = (Group_t) {
@@ -575,8 +598,11 @@ void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t
 }
 bool world_entity_has_group(Groups_ht_t *groups_table, char group_name[32], Entity_t id) {
     int index = _find_filled_group_slot(groups_table, group_name);
+    if (index<0) {
+        return false;
+    }
     Group_t *group = &groups_table->table[index];
-    if (group->is_active && TextIsEqual(group->name, group_name) ) {
+    if (group->is_active) {
         for (int i=0; i<group->ids.length; i++) {
             if (group->ids.id_list[i] == id) { return true; }
         }
@@ -593,6 +619,9 @@ void world_remove_group(Groups_ht_t *groups_table, char group_name[32]) {
 }
 void world_remove_entity_from_group(Groups_ht_t *groups_table, char group_name[32], Entity_t id) {
     int index = _find_filled_group_slot(groups_table, group_name);
+    if (index<0) {
+        return;
+    }
     Group_t *group = &groups_table->table[index];
     if (!group->is_active) {
         return;
@@ -607,6 +636,9 @@ void world_remove_entity_from_group(Groups_ht_t *groups_table, char group_name[3
 }
 Entities_t world_get_grouped_entities(Groups_ht_t *groups_table, char group_name[32]) {
     int index = _find_filled_group_slot(groups_table, group_name);
+    if (index<0) {
+        return (Entities_t) {0};
+    }
     Group_t *group = &groups_table->table[index];
     if (group->is_active) {
         return group->ids;

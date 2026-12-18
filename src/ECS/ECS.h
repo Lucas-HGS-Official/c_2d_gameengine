@@ -51,8 +51,10 @@ typedef struct Tag_t {
     bool is_active;
 } Tag_t;
 typedef struct Tags_ht_t {
-    Tag_t table[MAX_TAGS_HT_LENGTH];
-    int table_load;
+    Tag_t per_tag[MAX_TAGS_HT_LENGTH];
+    Tag_t per_entity[MAX_TAGS_HT_LENGTH];
+    int per_tag_load;
+    int per_entity_load;
 } Tags_ht_t;
 
 typedef struct Group_t {

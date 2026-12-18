@@ -436,7 +436,7 @@ static inline uint16_t _hash_tag_name(char *key) {
 }
 static inline int _find_empty_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
     int index = _hash_tag_name(tag_name);
-    Tag_t *tags = tags_table->table;
+    Tag_t *tags = tags_table->per_tag;
 
     for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
         if (tags[i].is_filled) { continue; }
@@ -454,7 +454,7 @@ static inline int _find_empty_tag_slot(Tags_ht_t *tags_table, char tag_name[32])
 }
 static inline int _find_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
     int index = _hash_tag_name(tag_name);
-    Tag_t *tags = tags_table->table;
+    Tag_t *tags = tags_table->per_tag;
 
     for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
         if (!tags[i].is_active || !TextIsEqual(tags[i].name, tag_name)) {
@@ -479,13 +479,13 @@ void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
     if (index<0) {
         return;
     }
-    tags_table->table[index] = (Tag_t) {
+    tags_table->per_tag[index] = (Tag_t) {
         .is_filled=true,
         .is_active=true,
         .id=id,
     };
-    TextCopy(tags_table->table[index].name, tag_name);
-    tags_table->table_load++;
+    TextCopy(tags_table->per_tag[index].name, tag_name);
+    tags_table->per_tag_load++;
 
     return;
 }
@@ -494,7 +494,7 @@ bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id)
     if (index<0) {
         return false;
     }
-    Tag_t *tag = &tags_table->table[index];
+    Tag_t *tag = &tags_table->per_tag[index];
     if (tag->id == id) { return true; }
 
     return false;
@@ -504,7 +504,7 @@ void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Enti
     if (index<0) {
         return;
     }
-    Tag_t *tag = &tags_table->table[index];
+    Tag_t *tag = &tags_table->per_tag[index];
     if (tag->id == id) {
         tag->is_active = false;
     }
@@ -516,7 +516,7 @@ Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]) {
     if (index<0) {
         return -1;
     }
-    Tag_t *tag = &tags_table->table[index];
+    Tag_t *tag = &tags_table->per_tag[index];
 
     return tag->id;
 }

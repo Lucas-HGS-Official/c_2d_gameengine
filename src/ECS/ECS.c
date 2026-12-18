@@ -439,7 +439,12 @@ static inline int _find_empty_tag_slot(Tags_ht_t *tags_table, char tag_name[32])
 
         return i;
     }
-    log_error("no empty slots to the right of this hash");
+    for (int i=0; i<index; i++) {
+        if (tags[i].is_filled) { continue; }
+
+        return i;
+    }
+    log_error("tags hash-table completely filled");
 
     return -1;
 }
@@ -447,17 +452,21 @@ static inline int _find_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
     int index = _hash_tag_name(tag_name);
     Tag_t *tags = tags_table->table;
 
-    if (TextIsEqual(tags[index].name, tag_name)) { return index; }
-    else {
-        for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
-            if (!tags[i].is_active || !TextIsEqual(tags[i].name, tag_name)) {
-                continue;
-            }
-
-            return i;
+    for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
+        if (!tags[i].is_active || !TextIsEqual(tags[i].name, tag_name)) {
+            continue;
         }
-        log_error("the tag is not to the right of this hash");
+
+        return i;
     }
+    for (int i=0; i<index; i++) {
+        if (!tags[i].is_active || !TextIsEqual(tags[i].name, tag_name)) {
+            continue;
+        }
+
+        return i;
+    }
+    log_error("tags hash-table completely filled");
 
     return -1;
 }
@@ -514,7 +523,14 @@ static inline int _find_group_slot(Groups_ht_t *groups_table, char group_name[32
 
         return i;
     }
-    log_error("the group is not to the right of this hash");
+    for (int i=0; i<index; i++) {
+        if (groups[i].is_filled || !TextIsEqual(groups[index].name, group_name)) {
+            continue;
+        }
+
+        return i;
+    }
+    log_error("group hash-table completely filled");
 
     return -1;
 }
@@ -529,7 +545,14 @@ static inline int _find_filled_group_slot(Groups_ht_t *groups_table, char group_
 
         return i;
     }
-    log_error("the group is not to the right of this hash");
+    for (int i=0; i<index; i++) {
+        if (!TextIsEqual(groups[index].name, group_name)) {
+            continue;
+        }
+
+        return i;
+    }
+    log_error("group hash-table completely filled");
 
     return -1;
 }

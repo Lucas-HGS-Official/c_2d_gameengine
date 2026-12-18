@@ -518,6 +518,21 @@ static inline int _find_group_slot(Groups_ht_t *groups_table, char group_name[32
 
     return -1;
 }
+static inline int _find_filled_group_slot(Groups_ht_t *groups_table, char group_name[32]) {
+    int index = _hash_group_name(group_name);
+    Group_t *groups = groups_table->table;
+
+    for (int i=index; i<MAX_GROUPS_HT_LENGTH; i++) {
+        if (!TextIsEqual(groups[index].name, group_name)) {
+            continue;
+        }
+
+        return i;
+    }
+    log_error("the group is not to the right of this hash");
+
+    return -1;
+}
 void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t id) {
     int index = _find_group_slot(groups_table, group_name);
     Group_t *table = groups_table->table;
@@ -536,7 +551,7 @@ void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t
     return;
 }
 bool world_entity_has_group(Groups_ht_t *groups_table, char group_name[32], Entity_t id) {
-    int index = _find_group_slot(groups_table, group_name); // TODO: only find FILLED group slot
+    int index = _find_filled_group_slot(groups_table, group_name);
     Group_t *group = &groups_table->table[index];
     if (group->is_active && TextIsEqual(group->name, group_name) ) {
         for (int i=0; i<group->ids.length; i++) {
@@ -546,23 +561,35 @@ bool world_entity_has_group(Groups_ht_t *groups_table, char group_name[32], Enti
 
     return false;
 }
-// void world_remove_group_from_entity(World_t *world, char group_name[32], Entity_t id) {
-//
-//     return;
-// }
-// Entities_t world_get_grouped_entities(World_t *world, char group_name[32]) {
-//
-//     return (Entities_t) {0};
-// }
-//
-// void destroy_groups(Groups_t *groups) {
-//     if (!groups->list.len) {
-//         return;
-//     }
-//     MemFree(groups->list.names);
-//     for (int i=0; i<groups->ids_lists_len; i++) {
-//         destroy_entities(&groups->ids_lists[i]);
-//     }
-//
-//     return;
-// }
+void world_remove_group(Groups_ht_t *groups_table, char group_name[32]) {
+    int index = _find_filled_group_slot(groups_table, group_name);
+    Group_t *group = &groups_table->table[index];
+    group->is_active = false;
+
+    return;
+}
+void world_remove_entity_from_group(Groups_ht_t *groups_table, char group_name[32], Entity_t id) {
+    int index = _find_filled_group_slot(groups_table, group_name);
+    Group_t *group = &groups_table->table[index];
+    if (!group->is_active) {
+        return;
+    }
+    for (int i=0; i<group->ids.length; i++) {
+        if (group->ids.id_list[i] == id) {
+            entities_remove_entity(&group->ids, id);
+        }
+    }
+
+    return;
+}
+Entities_t world_get_grouped_entities(Groups_ht_t *groups_table, char group_name[32]) {
+    int index = _find_filled_group_slot(groups_table, group_name);
+    Group_t *group = &groups_table->table[index];
+    if (group->is_active) {
+        return group->ids;
+    }
+
+    return (Entities_t) {0};
+}
+
+// TODO: Search the left of the hash tables

@@ -407,7 +407,7 @@ void world_update(World_t *world) {
     int n_entts_to_kill = world->entts_to_kill.length;
     for (int i=0; i<n_entts_to_kill; i++) {
         Entity_t id = world->entts_to_kill.id_list[i];
-        if (id == -1) {
+        if (id < 0) {
             continue;
         } else {
             world_remove_entity_from_systems(world, id);
@@ -418,6 +418,10 @@ void world_update(World_t *world) {
             for (uint16_t i=0; i<BITNSLOTS(SIGNATURE_SIZE); i++) {
                 BITCLEAR(entt_signature->signature, i);
             }
+
+            // world_remove_all_tag_from_entity(world->tags, id);
+            // world_remove_entity_from_all_group(world->groups, id);
+            // TODO: remove all tags and all groups an entity has
         }
     }
 

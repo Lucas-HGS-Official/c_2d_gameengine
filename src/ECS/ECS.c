@@ -614,5 +614,3 @@ Entities_t world_get_grouped_entities(Groups_ht_t *groups_table, char group_name
 
     return (Entities_t) {0};
 }
-
-// TODO: Search the left of the hash tables

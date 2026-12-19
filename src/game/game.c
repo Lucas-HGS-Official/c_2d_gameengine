@@ -231,7 +231,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
 
 
     entts->tank = world_create_entity(world);
-    world_group_entity(&world->groups, "enemies", entts->tank);
+    world_tag_entity(&world->tags, "enemies", entts->tank);
     world_set_component_to_entity(world, entts->tank, RIGIDBODY_COMP,
         &(RigidBody_Comp_t) { .velocity.x=10, .velocity.y=0, }
     );

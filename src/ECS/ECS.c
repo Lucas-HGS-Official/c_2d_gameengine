@@ -434,7 +434,13 @@ static inline uint16_t _hash_tag_name(char *key) {
 
     return index;
 }
-static inline int _find_empty_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
+static inline uint16_t _hash_tag_id(Entity_t key) {
+    uint16_t hash=ComputeCRC32((unsigned char*)&key, sizeof(Entity_t));
+    int index = (int)hash%MAX_TAGS_HT_LENGTH;
+
+    return index;
+}
+static inline int _find_empty_pertag_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
     int index = _hash_tag_name(tag_name);
     Tag_t *tags = tags_table->per_tag;
 
@@ -452,7 +458,7 @@ static inline int _find_empty_tag_slot(Tags_ht_t *tags_table, char tag_name[32])
 
     return -1;
 }
-static inline int _find_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
+static inline int _find_pertag_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
     int index = _hash_tag_name(tag_name);
     Tag_t *tags = tags_table->per_tag;
 
@@ -471,26 +477,68 @@ static inline int _find_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
         return i;
     }
     log_error("tags hash-table completely filled");
+
+    return -1;
+}
+static inline int _find_perid_tag_slot(Tags_ht_t *tags_table, Entity_t id) {
+    int index = _hash_tag_id(id);
+    Tag_t *tags = tags_table->per_entity;
+
+    for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
+        if (!tags[i].is_active || tags[i].id == id) {
+            continue;
+        }
+
+        return i;
+    }
+    for (int i=0; i<index; i++) {
+        if (!tags[i].is_active || tags[i].id == id) {
+            continue;
+        }
+
+        return i;
+    }
+    log_error("tags id hash-table completely filled");
+
+    return -1;
+}
+static inline int _find_empty_perid_tag_slot(Tags_ht_t *tags_table, Entity_t id) {
+    int index = _hash_tag_id(id);
+    Tag_t *tags = tags_table->per_entity;
+
+    for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
+        if (tags[i].is_filled) { continue; }
+
+        return i;
+    }
+    for (int i=0; i<index; i++) {
+        if (tags[i].is_filled) { continue; }
+
+        return i;
+    }
+    log_error("tags id hash-table completely filled");
 
     return -1;
 }
 void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int index = _find_empty_tag_slot(tags_table, tag_name);
-    if (index<0) {
+    int pertag_index = _find_empty_pertag_tag_slot(tags_table, tag_name);
+    int perid_index = _find_empty_perid_tag_slot(tags_table, id);
+    if (pertag_index<0 || perid_index<0) {
         return;
     }
-    tags_table->per_tag[index] = (Tag_t) {
+    Tag_t new_tag = {
         .is_filled=true,
         .is_active=true,
         .id=id,
     };
-    TextCopy(tags_table->per_tag[index].name, tag_name);
+    TextCopy(new_tag.name, tag_name);
+    tags_table->per_tag[pertag_index] = new_tag;
     tags_table->per_tag_load++;
 
     return;
 }
 bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int index = _find_tag_slot(tags_table, tag_name);
+    int index = _find_pertag_tag_slot(tags_table, tag_name);
     if (index<0) {
         return false;
     }
@@ -500,19 +548,24 @@ bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id)
     return false;
 }
 void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int index = _find_tag_slot(tags_table, tag_name);
-    if (index<0) {
+    int pertag_index = _find_empty_pertag_tag_slot(tags_table, tag_name);
+    int perid_index = _find_empty_perid_tag_slot(tags_table, id);
+    if (pertag_index<0 || perid_index<0) {
         return;
     }
-    Tag_t *tag = &tags_table->per_tag[index];
-    if (tag->id == id) {
-        tag->is_active = false;
+    Tag_t *tag_per_tag = &tags_table->per_tag[pertag_index];
+    if (tag_per_tag->id == id) {
+        tag_per_tag->is_active = false;
+    }
+    Tag_t *tag_per_id = &tags_table->per_entity[perid_index];
+    if (tag_per_id->id == id) {
+        tag_per_id->is_active = false;
     }
 
     return;
 }
 Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]) {
-    int index = _find_tag_slot(tags_table, tag_name);
+    int index = _find_pertag_tag_slot(tags_table, tag_name);
     if (index<0) {
         return -1;
     }

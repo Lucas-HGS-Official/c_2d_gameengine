@@ -63,9 +63,17 @@ typedef struct Group_t {
     bool is_filled;
     bool is_active;
 } Group_t;
+typedef struct RGroup_t {
+    char *names[32];
+    Entity_t id;
+    bool is_filled;
+    bool is_active;
+} RGroup_t;
 typedef struct Groups_ht_t {
-    Group_t table[MAX_GROUPS_HT_LENGTH];
-    int table_load;
+    Group_t per_group[MAX_GROUPS_HT_LENGTH];
+    RGroup_t per_entity[MAX_GROUPS_HT_LENGTH];
+    int per_group_load;
+    int per_entity_load;
 } Groups_ht_t;
 
 typedef struct World_t {

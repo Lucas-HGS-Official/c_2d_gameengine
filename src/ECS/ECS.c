@@ -251,7 +251,7 @@ void destroy_world(World_t *world) {
     // destroy_tags(&world->tags);
     // destroy_groups(&world->groups);
     for (int i=0; i<MAX_GROUPS_HT_LENGTH; i++) {
-        destroy_entities(&world->groups.table[i].ids);
+        destroy_entities(&world->groups.per_group[i].ids);
     }
 
     for (int i=0; i<MAX_SYSTEMS; i++) {
@@ -586,7 +586,7 @@ static inline uint16_t _hash_group_name(char *key) {
 }
 static inline int _find_group_slot(Groups_ht_t *groups_table, char group_name[32]) {
     int index = _hash_group_name(group_name);
-    Group_t *groups = groups_table->table;
+    Group_t *groups = groups_table->per_group;
 
     for (int i=index; i<MAX_GROUPS_HT_LENGTH; i++) {
         if (
@@ -616,7 +616,7 @@ static inline int _find_group_slot(Groups_ht_t *groups_table, char group_name[32
 }
 static inline int _find_filled_group_slot(Groups_ht_t *groups_table, char group_name[32]) {
     int index = _hash_group_name(group_name);
-    Group_t *groups = groups_table->table;
+    Group_t *groups = groups_table->per_group;
 
     for (int i=index; i<MAX_GROUPS_HT_LENGTH; i++) {
         if (!groups[i].is_active || !TextIsEqual(groups[index].name, group_name)) {
@@ -641,17 +641,17 @@ void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t
     if (index<0) {
         return;
     }
-    Group_t *table = groups_table->table;
-    if (!table[index].is_filled) {
-        table[index] = (Group_t) {
+    Group_t *per_group = groups_table->per_group;
+    if (!per_group[index].is_filled) {
+        per_group[index] = (Group_t) {
             .is_filled=true,
             .is_active=true,
         };
-        TextCopy(table[index].name, group_name);
-        entities_add_entity(&table[index].ids, id);
-        groups_table->table_load++;
+        TextCopy(per_group[index].name, group_name);
+        entities_add_entity(&per_group[index].ids, id);
+        groups_table->per_group_load++;
     } else {
-        entities_add_entity(&table[index].ids, id);
+        entities_add_entity(&per_group[index].ids, id);
     }
 
     return;
@@ -661,7 +661,7 @@ bool world_entity_has_group(Groups_ht_t *groups_table, char group_name[32], Enti
     if (index<0) {
         return false;
     }
-    Group_t *group = &groups_table->table[index];
+    Group_t *group = &groups_table->per_group[index];
     if (group->is_active) {
         for (int i=0; i<group->ids.length; i++) {
             if (group->ids.id_list[i] == id) { return true; }
@@ -672,7 +672,7 @@ bool world_entity_has_group(Groups_ht_t *groups_table, char group_name[32], Enti
 }
 void world_remove_group(Groups_ht_t *groups_table, char group_name[32]) {
     int index = _find_filled_group_slot(groups_table, group_name);
-    Group_t *group = &groups_table->table[index];
+    Group_t *group = &groups_table->per_group[index];
     group->is_active = false;
 
     return;
@@ -682,7 +682,7 @@ void world_remove_entity_from_group(Groups_ht_t *groups_table, char group_name[3
     if (index<0) {
         return;
     }
-    Group_t *group = &groups_table->table[index];
+    Group_t *group = &groups_table->per_group[index];
     if (!group->is_active) {
         return;
     }
@@ -699,7 +699,7 @@ Entities_t world_get_grouped_entities(Groups_ht_t *groups_table, char group_name
     if (index<0) {
         return (Entities_t) {0};
     }
-    Group_t *group = &groups_table->table[index];
+    Group_t *group = &groups_table->per_group[index];
     if (group->is_active) {
         return group->ids;
     }

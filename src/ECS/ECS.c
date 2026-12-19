@@ -250,6 +250,9 @@ void destroy_world(World_t *world) {
 
     // destroy_tags(&world->tags);
     // destroy_groups(&world->groups);
+    for (int i=0; i<MAX_GROUPS_HT_LENGTH; i++) {
+        destroy_entities(&world->groups.table[i].ids);
+    }
 
     for (int i=0; i<MAX_SYSTEMS; i++) {
         if (world->systems[i].is_system_initialized) {

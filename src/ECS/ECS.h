@@ -7,8 +7,8 @@
 #include "bitmap_macros/bitmap_macros.h"
 
 
-#define MAX_TAGS_HT_LENGTH 200
-#define MAX_GROUPS_HT_LENGTH 200
+#define TAGS_HT_SIZE 200
+#define GROUPS_HT_SIZE 200
 
 #define MAX_ENTITY_PER_SYSTEM 200
 
@@ -51,8 +51,8 @@ typedef struct Tag_t {
     bool is_active;
 } Tag_t;
 typedef struct Tags_ht_t {
-    Tag_t per_tag[MAX_TAGS_HT_LENGTH];
-    Tag_t per_entity[MAX_TAGS_HT_LENGTH];
+    Tag_t per_tag[TAGS_HT_SIZE];
+    Tag_t per_entity[TAGS_HT_SIZE];
     int per_tag_load;
     int per_entity_load;
 } Tags_ht_t;
@@ -70,8 +70,8 @@ typedef struct RGroup_t {
     bool is_active;
 } RGroup_t;
 typedef struct Groups_ht_t {
-    Group_t per_group[MAX_GROUPS_HT_LENGTH];
-    RGroup_t per_entity[MAX_GROUPS_HT_LENGTH];
+    Group_t per_group[GROUPS_HT_SIZE];
+    RGroup_t per_entity[GROUPS_HT_SIZE];
     int per_group_load;
     int per_entity_load;
 } Groups_ht_t;

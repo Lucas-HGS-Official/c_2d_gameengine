@@ -65,7 +65,8 @@ typedef struct Group_t {
     bool is_active;
 } Group_t;
 typedef struct RGroup_t {
-    char *names[32];
+    Name_t names[GROUPS_HT_SIZE];
+    int names_len;
     Entity_t id;
     bool is_filled;
     bool is_active;

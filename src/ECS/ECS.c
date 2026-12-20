@@ -641,44 +641,71 @@ void world_group_entity(Groups_ht_t *groups_table, Name_t group_name, Entity_t i
             .id=id,
         };
     }
-    per_id[perid_index].names; // TODO
+    Name_t *name = &per_id[perid_index].names[per_id[perid_index].names_len];
+    TextCopy(*name, group_name);
+    per_id[perid_index].names_len++;
 
     return;
 }
 bool world_entity_has_group(Groups_ht_t *groups_table, Name_t group_name, Entity_t id) {
-    int index = _find_pergroup_group(groups_table, group_name, false);
+    int index = _find_perid_group(groups_table, id, false);
     if (index<0) {
         return false;
     }
-    Group_t *group = &groups_table->per_group[index];
-    if (group->is_active) {
-        for (int i=0; i<group->ids.length; i++) {
-            if (group->ids.id_list[i] == id) { return true; }
-        }
+    RGroup_t *group = &groups_table->per_entity[index];
+    for (int i=0; i<group->names_len; i++) {
+        if (TextIsEqual(group->names[i], group_name)) { return true; }
     }
 
     return false;
 }
 void world_remove_group(Groups_ht_t *groups_table, Name_t group_name) {
-    int index = _find_pergroup_group(groups_table, group_name, false);
-    Group_t *group = &groups_table->per_group[index];
+    int pergroup_index = _find_pergroup_group(groups_table, group_name, false);
+    if (pergroup_index<0) {
+        return;
+    }
+    Group_t *group = &groups_table->per_group[pergroup_index];
+    for (int i=0; i<group->ids.length; i++) {
+        Entity_t id = group->ids.id_list[i];
+        if (id<0) { continue; }
+
+        int perid_index = _find_perid_group(groups_table, id, false);
+        if (perid_index<0) { continue; }
+        RGroup_t *rgroup = &groups_table->per_entity[perid_index];
+
+        for (int j=0; j<rgroup->names_len; j++) {
+            if (!TextIsEqual(rgroup->names[j], group_name)) { continue; }
+
+            rgroup->names_len--;
+            TextCopy(rgroup->names[j], rgroup->names[rgroup->names_len]);
+        }
+    }
+
     group->is_active = false;
 
     return;
 }
 void world_remove_entity_from_group(Groups_ht_t *groups_table, Name_t group_name, Entity_t id) {
-    int index = _find_pergroup_group(groups_table, group_name, false);
-    if (index<0) {
+    int pergroup_index = _find_pergroup_group(groups_table, group_name, false);
+    int perid_index = _find_perid_group(groups_table, id, false);
+    if (pergroup_index<0 || perid_index<0) {
         return;
     }
-    Group_t *group = &groups_table->per_group[index];
-    if (!group->is_active) {
+    Group_t *group = &groups_table->per_group[pergroup_index];
+    RGroup_t *rgroup = &groups_table->per_entity[perid_index];
+    if (!group->is_active || !rgroup->is_active) {
         return;
     }
     for (int i=0; i<group->ids.length; i++) {
         if (group->ids.id_list[i] == id) {
             entities_remove_entity(&group->ids, id);
         }
+    }
+    for (int j=0; j<rgroup->names_len; j++) {
+        if (!TextIsEqual(rgroup->names[j], group_name)) { continue; }
+
+        rgroup->names_len--;
+        TextCopy(rgroup->names[j], rgroup->names[rgroup->names_len]);
     }
 
     return;

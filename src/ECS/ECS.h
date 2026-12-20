@@ -18,6 +18,7 @@
 #define MAX_SYSTEMS 32
 
 typedef int16_t Entity_t;
+typedef char Name_t[32];
 
 typedef struct Signature_t {
     uint8_t signature[SIGNATURE_SIZE];
@@ -45,7 +46,7 @@ typedef struct ComponentPool_t {
 } ComponentPool_t;
 
 typedef struct Tag_t {
-    char name[32];
+    Name_t name;
     Entity_t id;
     bool is_filled;
     bool is_active;
@@ -58,7 +59,7 @@ typedef struct Tags_ht_t {
 } Tags_ht_t;
 
 typedef struct Group_t {
-    char name[32];
+    Name_t name;
     Entities_t ids;
     bool is_filled;
     bool is_active;

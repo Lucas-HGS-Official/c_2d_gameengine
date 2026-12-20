@@ -123,7 +123,7 @@ void world_update(World_t *world);
 
 void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id);
 bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id);
-void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id);
+void world_remove_tag_from_entity(Tags_ht_t *tags_table, Entity_t id);
 Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]);
 
 void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t id);

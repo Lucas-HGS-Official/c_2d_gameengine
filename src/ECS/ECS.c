@@ -421,6 +421,7 @@ void world_update(World_t *world) {
             for (uint16_t i=0; i<BITNSLOTS(SIGNATURE_SIZE); i++) {
                 BITCLEAR(entt_signature->signature, i);
             }
+            world_remove_tag_from_entity(&world->tags, id);
 
             // world_remove_all_tag_from_entity(world->tags, id);
             // world_remove_entity_from_all_group(world->groups, id);
@@ -550,9 +551,9 @@ bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id)
 
     return false;
 }
-void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int pertag_index = _find_pertag_tag_slot(tags_table, tag_name);
+void world_remove_tag_from_entity(Tags_ht_t *tags_table, Entity_t id) {
     int perid_index = _find_perid_tag_slot(tags_table, id);
+    int pertag_index = _find_pertag_tag_slot(tags_table, tags_table->per_entity[perid_index].name);
     if (pertag_index<0 || perid_index<0) {
         return;
     }

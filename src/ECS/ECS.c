@@ -251,6 +251,7 @@ void destroy_world(World_t *world) {
     // destroy_tags(&world->tags);
     // destroy_groups(&world->groups);
     for (int i=0; i<GROUPS_HT_SIZE; i++) {
+        if (!world->groups.per_group[i].is_filled) { continue; }
         destroy_entities(&world->groups.per_group[i].ids);
     }
 

@@ -250,7 +250,7 @@ void destroy_world(World_t *world) {
 
     // destroy_tags(&world->tags);
     // destroy_groups(&world->groups);
-    for (int i=0; i<MAX_GROUPS_HT_LENGTH; i++) {
+    for (int i=0; i<GROUPS_HT_SIZE; i++) {
         destroy_entities(&world->groups.per_group[i].ids);
     }
 
@@ -431,46 +431,37 @@ void world_update(World_t *world) {
     return;
 }
 
-static inline uint16_t _hash_key(void *key, size_t key_len) {
+
+static inline uint16_t _hash_key(void *key, size_t key_len, size_t table_size) {
     uint16_t hash=ComputeCRC32((unsigned char*)key, key_len);
-    int index = (int)hash%MAX_TAGS_HT_LENGTH;
+    int index = (int)hash%table_size;
 
     return index;
 }
 
 
-static inline int _find_empty_pertag_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
-    int index = _hash_key(tag_name, TextLength(tag_name));
+static inline int _find_pertag_tag(Tags_ht_t *tags_table, char tag_name[32], bool is_looking_for_empty_slot) {
+    int index = _hash_key(tag_name, TextLength(tag_name), TAGS_HT_SIZE);
     Tag_t *tags = tags_table->per_tag;
 
-    for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
-        if (tags[i].is_filled) { continue; }
-
-        return i;
-    }
-    for (int i=0; i<index; i++) {
-        if (tags[i].is_filled) { continue; }
-
-        return i;
-    }
-    log_error("tags hash-table completely filled");
-
-    return -1;
-}
-static inline int _find_pertag_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
-    int index = _hash_key(tag_name, TextLength(tag_name));
-    Tag_t *tags = tags_table->per_tag;
-
-    for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
-        if (!tags[i].is_active || !TextIsEqual(tags[i].name, tag_name)) {
-            continue;
+    for (int i=index; i<TAGS_HT_SIZE; i++) {
+        if (is_looking_for_empty_slot) {
+            if (tags[i].is_filled) { continue; }
+        } else {
+            if (!tags[i].is_active || !TextIsEqual(tags[i].name, tag_name)) {
+                continue;
+            }
         }
 
         return i;
     }
     for (int i=0; i<index; i++) {
-        if (!tags[i].is_active || !TextIsEqual(tags[i].name, tag_name)) {
-            continue;
+        if (is_looking_for_empty_slot) {
+            if (tags[i].is_filled) { continue; }
+        } else {
+            if (!tags[i].is_active || !TextIsEqual(tags[i].name, tag_name)) {
+                continue;
+            }
         }
 
         return i;
@@ -479,20 +470,29 @@ static inline int _find_pertag_tag_slot(Tags_ht_t *tags_table, char tag_name[32]
 
     return -1;
 }
-static inline int _find_perid_tag_slot(Tags_ht_t *tags_table, Entity_t id) {
-    int index = _hash_key(&id, sizeof(Entity_t));
+
+static inline int _find_perid_tag(Tags_ht_t *tags_table, Entity_t id, bool is_looking_for_empty_slot) {
+    int index = _hash_key(&id, sizeof(Entity_t), TAGS_HT_SIZE);
     Tag_t *tags = tags_table->per_entity;
 
-    for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
-        if (!tags[i].is_active || tags[i].id == id) {
-            continue;
+    for (int i=index; i<TAGS_HT_SIZE; i++) {
+        if (is_looking_for_empty_slot) {
+            if (tags[i].is_filled) { continue; }
+        } else {
+            if (!tags[i].is_active || tags[i].id == id) {
+                continue;
+            }
         }
 
         return i;
     }
     for (int i=0; i<index; i++) {
-        if (!tags[i].is_active || tags[i].id == id) {
-            continue;
+        if (is_looking_for_empty_slot) {
+            if (tags[i].is_filled) { continue; }
+        } else {
+            if (!tags[i].is_active || tags[i].id == id) {
+                continue;
+            }
         }
 
         return i;
@@ -501,27 +501,10 @@ static inline int _find_perid_tag_slot(Tags_ht_t *tags_table, Entity_t id) {
 
     return -1;
 }
-static inline int _find_empty_perid_tag_slot(Tags_ht_t *tags_table, Entity_t id) {
-    int index = _hash_key(&id, sizeof(Entity_t));
-    Tag_t *tags = tags_table->per_entity;
 
-    for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
-        if (tags[i].is_filled) { continue; }
-
-        return i;
-    }
-    for (int i=0; i<index; i++) {
-        if (tags[i].is_filled) { continue; }
-
-        return i;
-    }
-    log_error("tags id hash-table completely filled");
-
-    return -1;
-}
 void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int pertag_index = _find_empty_pertag_tag_slot(tags_table, tag_name);
-    int perid_index = _find_empty_perid_tag_slot(tags_table, id);
+    int pertag_index = _find_pertag_tag(tags_table, tag_name, true);
+    int perid_index = _find_perid_tag(tags_table, id, false);
     if (pertag_index<0 || perid_index<0) {
         return;
     }
@@ -537,7 +520,7 @@ void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
     return;
 }
 bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int index = _find_perid_tag_slot(tags_table, id);
+    int index = _find_perid_tag(tags_table, id, false);
     if (index<0) {
         return false;
     }
@@ -547,8 +530,10 @@ bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id)
     return false;
 }
 void world_remove_tag_from_entity(Tags_ht_t *tags_table, Entity_t id) {
-    int perid_index = _find_perid_tag_slot(tags_table, id);
-    int pertag_index = _find_pertag_tag_slot(tags_table, tags_table->per_entity[perid_index].name);
+    int perid_index = _find_perid_tag(tags_table, id, false);
+    char tag_name[32] = {0};
+    TextCopy(tag_name, tags_table->per_entity[perid_index].name);
+    int pertag_index = _find_pertag_tag(tags_table, tag_name, false);
     if (pertag_index<0 || perid_index<0) {
         return;
     }
@@ -564,7 +549,7 @@ void world_remove_tag_from_entity(Tags_ht_t *tags_table, Entity_t id) {
     return;
 }
 Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]) {
-    int index = _find_pertag_tag_slot(tags_table, tag_name);
+    int index = _find_pertag_tag(tags_table, tag_name, false);
     if (index<0) {
         return -1;
     }
@@ -574,29 +559,27 @@ Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]) {
 }
 
 
-static inline int _find_group_slot(Groups_ht_t *groups_table, char group_name[32]) {
-    int index = _hash_key(group_name, TextLength(group_name));
+static inline int _find_pergroup_group(Groups_ht_t *groups_table, char group_name[32], bool is_looking_for_empty_slot) {
+    int index = _hash_key(group_name, TextLength(group_name), GROUPS_HT_SIZE);
     Group_t *groups = groups_table->per_group;
 
-    for (int i=index; i<MAX_GROUPS_HT_LENGTH; i++) {
-        if (
-            groups[i].is_filled ||
-            !groups[i].is_active ||
-            !TextIsEqual(groups[index].name, group_name)
-        ) {
-            continue;
+    for (int i=index; i<GROUPS_HT_SIZE; i++) {
+        if (is_looking_for_empty_slot) {
+            if (groups[i].is_filled) { continue; }
         }
+
+        bool is_name_equal = TextIsEqual(groups[index].name, group_name);
+        if (!groups[i].is_active || !is_name_equal) { continue; }
 
         return i;
     }
     for (int i=0; i<index; i++) {
-        if (
-            groups[i].is_filled ||
-            !groups[i].is_active ||
-            !TextIsEqual(groups[index].name, group_name)
-        ) {
-            continue;
+        if (is_looking_for_empty_slot) {
+            if (groups[i].is_filled) { continue; }
         }
+
+        bool is_name_equal = TextIsEqual(groups[index].name, group_name);
+        if (!groups[i].is_active || !is_name_equal) { continue; }
 
         return i;
     }
@@ -604,30 +587,9 @@ static inline int _find_group_slot(Groups_ht_t *groups_table, char group_name[32
 
     return -1;
 }
-static inline int _find_filled_group_slot(Groups_ht_t *groups_table, char group_name[32]) {
-    int index = _hash_key(group_name, TextLength(group_name));
-    Group_t *groups = groups_table->per_group;
 
-    for (int i=index; i<MAX_GROUPS_HT_LENGTH; i++) {
-        if (!groups[i].is_active || !TextIsEqual(groups[index].name, group_name)) {
-            continue;
-        }
-
-        return i;
-    }
-    for (int i=0; i<index; i++) {
-        if (!groups[i].is_active || !TextIsEqual(groups[index].name, group_name)) {
-            continue;
-        }
-
-        return i;
-    }
-    log_error("group hash-table completely filled");
-
-    return -1;
-}
 void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t id) {
-    int index = _find_group_slot(groups_table, group_name);
+    int index = _find_pergroup_group(groups_table, group_name, true);
     if (index<0) {
         return;
     }
@@ -647,7 +609,7 @@ void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t
     return;
 }
 bool world_entity_has_group(Groups_ht_t *groups_table, char group_name[32], Entity_t id) {
-    int index = _find_filled_group_slot(groups_table, group_name);
+    int index = _find_pergroup_group(groups_table, group_name, false);
     if (index<0) {
         return false;
     }
@@ -661,14 +623,14 @@ bool world_entity_has_group(Groups_ht_t *groups_table, char group_name[32], Enti
     return false;
 }
 void world_remove_group(Groups_ht_t *groups_table, char group_name[32]) {
-    int index = _find_filled_group_slot(groups_table, group_name);
+    int index = _find_pergroup_group(groups_table, group_name, false);
     Group_t *group = &groups_table->per_group[index];
     group->is_active = false;
 
     return;
 }
 void world_remove_entity_from_group(Groups_ht_t *groups_table, char group_name[32], Entity_t id) {
-    int index = _find_filled_group_slot(groups_table, group_name);
+    int index = _find_pergroup_group(groups_table, group_name, false);
     if (index<0) {
         return;
     }
@@ -685,7 +647,7 @@ void world_remove_entity_from_group(Groups_ht_t *groups_table, char group_name[3
     return;
 }
 Entities_t world_get_grouped_entities(Groups_ht_t *groups_table, char group_name[32]) {
-    int index = _find_filled_group_slot(groups_table, group_name);
+    int index = _find_pergroup_group(groups_table, group_name, false);
     if (index<0) {
         return (Entities_t) {0};
     }

@@ -132,6 +132,5 @@ void world_remove_group(Groups_ht_t *groups_table, char group_name[32]);
 void world_remove_entity_from_group(Groups_ht_t *groups_table, char group_name[32], Entity_t id);
 Entities_t world_get_grouped_entities(Groups_ht_t *groups_table, char group_name[32]);
 
-// world_remove_all_tag_from_entity(world->tags, id);
 // world_remove_entity_from_all_group(world->groups, id);
 // TODO: remove all tags and all groups an entity has

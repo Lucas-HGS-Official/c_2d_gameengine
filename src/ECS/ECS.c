@@ -423,7 +423,6 @@ void world_update(World_t *world) {
             }
             world_remove_tag_from_entity(&world->tags, id);
 
-            // world_remove_all_tag_from_entity(world->tags, id);
             // world_remove_entity_from_all_group(world->groups, id);
             // TODO: remove all tags and all groups an entity has
         }
@@ -432,20 +431,16 @@ void world_update(World_t *world) {
     return;
 }
 
-static inline uint16_t _hash_tag_name(char *key) {
-    uint16_t hash=ComputeCRC32((unsigned char*)key, TextLength(key));
+static inline uint16_t _hash_key(void *key, size_t key_len) {
+    uint16_t hash=ComputeCRC32((unsigned char*)key, key_len);
     int index = (int)hash%MAX_TAGS_HT_LENGTH;
 
     return index;
 }
-static inline uint16_t _hash_tag_id(Entity_t key) {
-    uint16_t hash=ComputeCRC32((unsigned char*)&key, sizeof(Entity_t));
-    int index = (int)hash%MAX_TAGS_HT_LENGTH;
 
-    return index;
-}
+
 static inline int _find_empty_pertag_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
-    int index = _hash_tag_name(tag_name);
+    int index = _hash_key(tag_name, TextLength(tag_name));
     Tag_t *tags = tags_table->per_tag;
 
     for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
@@ -463,7 +458,7 @@ static inline int _find_empty_pertag_tag_slot(Tags_ht_t *tags_table, char tag_na
     return -1;
 }
 static inline int _find_pertag_tag_slot(Tags_ht_t *tags_table, char tag_name[32]) {
-    int index = _hash_tag_name(tag_name);
+    int index = _hash_key(tag_name, TextLength(tag_name));
     Tag_t *tags = tags_table->per_tag;
 
     for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
@@ -485,7 +480,7 @@ static inline int _find_pertag_tag_slot(Tags_ht_t *tags_table, char tag_name[32]
     return -1;
 }
 static inline int _find_perid_tag_slot(Tags_ht_t *tags_table, Entity_t id) {
-    int index = _hash_tag_id(id);
+    int index = _hash_key(&id, sizeof(Entity_t));
     Tag_t *tags = tags_table->per_entity;
 
     for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
@@ -507,7 +502,7 @@ static inline int _find_perid_tag_slot(Tags_ht_t *tags_table, Entity_t id) {
     return -1;
 }
 static inline int _find_empty_perid_tag_slot(Tags_ht_t *tags_table, Entity_t id) {
-    int index = _hash_tag_id(id);
+    int index = _hash_key(&id, sizeof(Entity_t));
     Tag_t *tags = tags_table->per_entity;
 
     for (int i=index; i<MAX_TAGS_HT_LENGTH; i++) {
@@ -579,14 +574,8 @@ Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]) {
 }
 
 
-static inline uint16_t _hash_group_name(char *key) {
-    uint16_t hash=ComputeCRC32((unsigned char*)key, TextLength(key));
-    int index = (int)hash%MAX_GROUPS_HT_LENGTH;
-
-    return index;
-}
 static inline int _find_group_slot(Groups_ht_t *groups_table, char group_name[32]) {
-    int index = _hash_group_name(group_name);
+    int index = _hash_key(group_name, TextLength(group_name));
     Group_t *groups = groups_table->per_group;
 
     for (int i=index; i<MAX_GROUPS_HT_LENGTH; i++) {
@@ -616,7 +605,7 @@ static inline int _find_group_slot(Groups_ht_t *groups_table, char group_name[32
     return -1;
 }
 static inline int _find_filled_group_slot(Groups_ht_t *groups_table, char group_name[32]) {
-    int index = _hash_group_name(group_name);
+    int index = _hash_key(group_name, TextLength(group_name));
     Group_t *groups = groups_table->per_group;
 
     for (int i=index; i<MAX_GROUPS_HT_LENGTH; i++) {

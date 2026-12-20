@@ -541,18 +541,18 @@ void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
     return;
 }
 bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int index = _find_pertag_tag_slot(tags_table, tag_name);
+    int index = _find_perid_tag_slot(tags_table, id);
     if (index<0) {
         return false;
     }
     Tag_t *tag = &tags_table->per_tag[index];
-    if (tag->id == id) { return true; }
+    if (TextIsEqual(tag->name, tag_name)) { return true; }
 
     return false;
 }
 void world_remove_tag_from_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id) {
-    int pertag_index = _find_empty_pertag_tag_slot(tags_table, tag_name);
-    int perid_index = _find_empty_perid_tag_slot(tags_table, id);
+    int pertag_index = _find_pertag_tag_slot(tags_table, tag_name);
+    int perid_index = _find_perid_tag_slot(tags_table, id);
     if (pertag_index<0 || perid_index<0) {
         return;
     }

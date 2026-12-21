@@ -5,7 +5,6 @@
 
 #include <raylib.h>
 #include "ECS.h"
-#include "log_dot_c/log.h"
 #include "darray/darray.h"
 
 
@@ -28,7 +27,7 @@ void event_bus_reset(EventBus_t *event_bus) {
     for (int i=0; i < MAX_EVENTS; i++) {
         if (darray_size(event_bus->subscribers[i]) > 0) {
             darray_free(event_bus->subscribers[i]);
-            event_bus->subscribers[i] = NULL;
+            event_bus->subscribers[i] = nullptr;
         }
     }
 

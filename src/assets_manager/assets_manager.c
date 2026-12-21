@@ -46,5 +46,5 @@ Texture2D *assets_manager_get_texture(AssetsManager_t *assets_manager, int textu
         return &assets_manager->textures_arr[texture_id];
     }
 
-    return NULL;
+    return nullptr;
 }

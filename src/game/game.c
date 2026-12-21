@@ -88,10 +88,10 @@ void run_game(Game_t *game) {
     return;
 }
 void destroy_game(Game_t *game) {
-    if (game->assets_manager != NULL) {
+    if (game->assets_manager != nullptr) {
         destroy_assets_manager(game->assets_manager);
     }
-    if (game->world != NULL) {
+    if (game->world != nullptr) {
         destroy_world(game->world);
     }
     if (game->game_entts->is_game_entts_initialized) {

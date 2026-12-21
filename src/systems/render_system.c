@@ -23,10 +23,10 @@ static int _comp_z_index(const void * elem1, const void * elem2);
 
 
 void render_system_update(System_t *render_system, Camera2D *camera,  World_t *world, AssetsManager_t *assets_manager) {
-    Transform_Comp_t *transform = NULL;
-    Sprite_Comp_t *sprite_entt = NULL;
+    Transform_Comp_t *transform = nullptr;
+    Sprite_Comp_t *sprite_entt = nullptr;
 
-    Renderable_Entity *render_entt_darr = NULL;
+    Renderable_Entity *render_entt_darr = nullptr;
 
     for (int i=0; i<render_system->entities.length; i++) {
         Entity_t id = render_system->entities.id_list[i];
@@ -77,7 +77,7 @@ void render_system_update(System_t *render_system, Camera2D *camera,  World_t *w
 
 
 static int _comp_z_index(const void * elem1, const void * elem2)  {
-   if (((Renderable_Entity*)elem1)->sprite == NULL || ((Renderable_Entity*)elem2)->sprite == NULL) {
+   if (((Renderable_Entity*)elem1)->sprite == nullptr || ((Renderable_Entity*)elem2)->sprite == nullptr) {
        return 0;
    }
 

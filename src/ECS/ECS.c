@@ -316,9 +316,7 @@ void world_set_component_to_entity(World_t *world, Entity_t id, int comp_type, v
     return;
 }
 void *world_get_component_of_entity(World_t *world, Entity_t id, int comp_type) {
-    if (id == -1) {
-        return NULL;
-    }
+    if (id < 0) { return nullptr; }
 
     Signature_t entt_signature = world->signatures[id];
     if (BITTEST(entt_signature.signature, comp_type)) {
@@ -326,7 +324,7 @@ void *world_get_component_of_entity(World_t *world, Entity_t id, int comp_type) 
         return comp_pool_get_comp(comp_pool, id);
     }
 
-    return NULL;
+    return nullptr;
 }
 void world_remove_component_from_entity(World_t *world, Entity_t id, int comp_type) {
     log_info("removing %i component from entity %i", comp_type, id);
@@ -423,9 +421,11 @@ void world_update(World_t *world) {
                 BITCLEAR(entt_signature->signature, i);
             }
             world_remove_tag_from_entity(&world->tags, id);
-
-            // world_remove_entity_from_all_group(world->groups, id);
-            // TODO: remove all tags and all groups an entity has
+            RGroup_t *rgroup = world_get_entity_groups(&world->groups, id);
+            for (int i=0; i<rgroup->names_len; i++) {
+                world_remove_entity_from_group(&world->groups, rgroup->names[i], id);
+            }
+            rgroup->is_active = false;
         }
     }
 
@@ -722,4 +722,12 @@ Entities_t world_get_grouped_entities(Groups_ht_t *groups_table, Name_t group_na
     }
 
     return (Entities_t) {0};
+}
+RGroup_t *world_get_entity_groups(Groups_ht_t *groups_table, Entity_t id) {
+    int index = _find_perid_group(groups_table, id, false);
+    if (groups_table->per_entity[index].id == id) {
+        return &groups_table->per_entity[index];
+    }
+
+    return (RGroup_t*) nullptr;
 }

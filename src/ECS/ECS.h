@@ -7,10 +7,8 @@
 #include "bitmap_macros/bitmap_macros.h"
 
 
-#define TAGS_HT_SIZE 200
-#define GROUPS_HT_SIZE 200
-
-#define MAX_ENTITY_PER_SYSTEM 200
+#define TAGS_HT_SIZE 256
+#define GROUPS_HT_SIZE 256
 
 #define MAX_COMPONENTS 32
 #define SIGNATURE_SIZE BITSLOT(MAX_COMPONENTS)
@@ -65,7 +63,7 @@ typedef struct Group_t {
     bool is_active;
 } Group_t;
 typedef struct RGroup_t {
-    Name_t names[GROUPS_HT_SIZE];
+    Name_t names[16];
     int names_len;
     Entity_t id;
     bool is_filled;
@@ -133,6 +131,4 @@ bool world_entity_has_group(Groups_ht_t *groups_table, char group_name[32], Enti
 void world_remove_group(Groups_ht_t *groups_table, char group_name[32]);
 void world_remove_entity_from_group(Groups_ht_t *groups_table, char group_name[32], Entity_t id);
 Entities_t world_get_grouped_entities(Groups_ht_t *groups_table, char group_name[32]);
-
-// world_remove_entity_from_all_group(world->groups, id);
-// TODO: remove all tags and all groups an entity has
+RGroup_t *world_get_entity_groups(Groups_ht_t *groups_table, Entity_t id);

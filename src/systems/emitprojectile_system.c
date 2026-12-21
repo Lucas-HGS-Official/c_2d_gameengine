@@ -48,6 +48,7 @@ void emit_projectile_system_update(System_t *emit_projectile_system, World_t *wo
 
 static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, Entity_t id) {
     Entity_t projectile = world_create_entity(world);
+    world_group_entity(&world->groups, "Projectiles", projectile);
 
     if (world_entity_has_component(world, id, SPRITE_COMP)) {
         Sprite_Comp_t *sprite_p = world_get_component_of_entity(world, id, SPRITE_COMP);

@@ -420,12 +420,13 @@ void world_update(World_t *world) {
             for (uint16_t i=0; i<BITNSLOTS(SIGNATURE_SIZE); i++) {
                 BITCLEAR(entt_signature->signature, i);
             }
-            world_remove_tag_from_entity(&world->tags, id);
-            RGroup_t *rgroup = world_get_entity_groups(&world->groups, id);
-            for (int i=0; i<rgroup->names_len; i++) {
-                world_remove_entity_from_group(&world->groups, rgroup->names[i], id);
-            }
-            rgroup->is_active = false;
+
+            // world_remove_tag_from_entity(&world->tags, id);
+            // RGroup_t *rgroup = world_get_entity_groups(&world->groups, id);
+            // for (int i=0; i<rgroup->names_len; i++) {
+            //     world_remove_entity_from_group(&world->groups, rgroup->names[i], id);
+            // }
+            // rgroup->is_active = false;
         }
     }
 

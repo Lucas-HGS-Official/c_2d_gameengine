@@ -84,8 +84,8 @@ typedef struct World_t {
     Signature_t *signatures;
     long signatures_len;
 
-    Tags_ht_t tags;
-    Groups_ht_t groups;
+    // Tags_ht_t tags;
+    // Groups_ht_t groups;
 
     ComponentPool_t comp_pools[MAX_COMPONENTS];
     System_t systems[MAX_SYSTEMS];

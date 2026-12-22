@@ -48,7 +48,7 @@ void emit_projectile_system_update(System_t *emit_projectile_system, World_t *wo
 
 static void _emit_projectile_on_update(World_t *world, Transform_Comp_t transform, ProjectileEmitter_comp_t emitter, Entity_t id) {
     Entity_t projectile = world_create_entity(world);
-    world_group_entity(&world->groups, "Projectiles", projectile);
+    // world_group_entity(&world->groups, "Projectiles", projectile);
 
     if (world_entity_has_component(world, id, SPRITE_COMP)) {
         Sprite_Comp_t *sprite_p = world_get_component_of_entity(world, id, SPRITE_COMP);
@@ -122,7 +122,7 @@ static void _emit_projectile_on_keypressed_event(World_t *world, void *keypresse
         projectile_velocity.x=project_emitter->velocity.x*direction_x;
         projectile_velocity.y=project_emitter->velocity.y*direction_y;
 
-        ProjectileEmitter_comp_t projetile_emitted= *project_emitter;
+        ProjectileEmitter_comp_t projetile_emitted = *project_emitter;
         projetile_emitted.velocity = projectile_velocity;
 
         _emit_projectile_on_update(world, *transform, projetile_emitted, id);

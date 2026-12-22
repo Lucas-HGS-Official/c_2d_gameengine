@@ -7,9 +7,6 @@
 #include "bitmap_macros/bitmap_macros.h"
 
 
-#define TAGS_HT_SIZE 256
-#define GROUPS_HT_SIZE 512
-
 #define MAX_COMPONENTS 32
 #define SIGNATURE_SIZE BITSLOT(MAX_COMPONENTS)
 
@@ -43,39 +40,6 @@ typedef struct ComponentPool_t {
     bool is_pool_initialized;
 } ComponentPool_t;
 
-typedef struct Tag_t {
-    Name_t name;
-    Entity_t id;
-    bool is_filled;
-    bool is_active;
-} Tag_t;
-typedef struct Tags_ht_t {
-    Tag_t per_tag[TAGS_HT_SIZE];
-    Tag_t per_entity[TAGS_HT_SIZE];
-    int per_tag_load;
-    int per_entity_load;
-} Tags_ht_t;
-
-typedef struct Group_t {
-    Name_t name;
-    Entities_t ids;
-    bool is_filled;
-    bool is_active;
-} Group_t;
-typedef struct RGroup_t {
-    Name_t names[16];
-    int names_len;
-    Entity_t id;
-    bool is_filled;
-    bool is_active;
-} RGroup_t;
-typedef struct Groups_ht_t {
-    Group_t per_group[GROUPS_HT_SIZE];
-    RGroup_t per_entity[GROUPS_HT_SIZE];
-    int per_group_load;
-    int per_entity_load;
-} Groups_ht_t;
-
 typedef struct World_t {
     Entity_t biggest_entity_id;
     Entities_t entts_to_add;
@@ -83,9 +47,6 @@ typedef struct World_t {
     Entities_t  entts_free_ids;
     Signature_t *signatures;
     long signatures_len;
-
-    // Tags_ht_t tags;
-    // Groups_ht_t groups;
 
     ComponentPool_t comp_pools[MAX_COMPONENTS];
     System_t systems[MAX_SYSTEMS];
@@ -119,16 +80,3 @@ bool world_entity_has_component(World_t *world, Entity_t id, int comp_type);
 void world_remove_system(World_t *world, int system_to_remove);
 bool world_has_system(World_t *world, int system_to_check);
 void world_update(World_t *world);
-
-
-void world_tag_entity(Tags_ht_t *tags_table, char tag_name[32], Entity_t id);
-bool world_entity_has_tag(Tags_ht_t *tags_table, char tag_name[32], Entity_t id);
-void world_remove_tag_from_entity(Tags_ht_t *tags_table, Entity_t id);
-Entity_t world_get_tagged_entity(Tags_ht_t *tags_table, char tag_name[32]);
-
-void world_group_entity(Groups_ht_t *groups_table, char group_name[32], Entity_t id);
-bool world_entity_has_group(Groups_ht_t *groups_table, char group_name[32], Entity_t id);
-void world_remove_group(Groups_ht_t *groups_table, char group_name[32]);
-void world_remove_entity_from_group(Groups_ht_t *groups_table, char group_name[32], Entity_t id);
-Entities_t world_get_grouped_entities(Groups_ht_t *groups_table, char group_name[32]);
-RGroup_t *world_get_entity_groups(Groups_ht_t *groups_table, Entity_t id);

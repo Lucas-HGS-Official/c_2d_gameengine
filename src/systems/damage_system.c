@@ -15,6 +15,7 @@
 
 static void _on_collision(World_t *world, void *collision_event);
 static inline void _player_projectile(World_t *world, Entity_t player, Entity_t projectile);
+static inline void _enemy_projectile(World_t *world, Entity_t enemy, Entity_t projectile);
 
 
 void damage_system_subscribe_to_events(EventBus_t *event_bus) {
@@ -55,18 +56,18 @@ static void _on_collision(World_t *world, void *collision_event) {
     bool is_b_enemy =   !world_entity_has_component(world, b, CAMERA_COMP)
                         && world_entity_has_component(world, b, PROJECTILEEMITTER_COMP);
 
+    if (is_a_player && is_b_projectile) {
+        _player_projectile(world, a, b);
+    }
     if (is_a_projectile && is_b_player) {
         _player_projectile(world, b, a);
     }
-    if (is_b_projectile && is_a_player) {
-        _player_projectile(world, a, b);
-    }
 
+    if (is_a_enemy && is_b_projectile) {
+        _enemy_projectile(world, a, b);
+    }
     if (is_a_projectile && is_b_enemy) {
-
-    }
-    if (is_b_projectile && is_a_enemy) {
-
+        _enemy_projectile(world, b, a);
     }
 
     return;
@@ -80,10 +81,27 @@ static inline void _player_projectile(World_t *world, Entity_t player, Entity_t 
     }
     if (!projectile_comp->is_friendly) {
         Health_Comp_t *health_comp = world_get_component_of_entity(world, player, HEALTH_COMP);
-        health_comp -= projectile_comp->damage;
+        *health_comp -= projectile_comp->damage;
 
-        if (health_comp<=0) {
+        if (*health_comp<=0) {
             world_kill_entity(world, player);
+        }
+        world_kill_entity(world, projectile);
+    }
+
+    return;
+}
+static inline void _enemy_projectile(World_t *world, Entity_t enemy, Entity_t projectile) {
+    Projectile_Comp_t *projectile_comp = world_get_component_of_entity(world, projectile, PROJECTILE_COMP);
+    if (projectile_comp->emitting_entt_id == enemy) {
+        return;
+    }
+    if (projectile_comp->is_friendly) {
+        Health_Comp_t *health_comp = world_get_component_of_entity(world, enemy, HEALTH_COMP);
+        *health_comp -= projectile_comp->damage;
+
+        if (*health_comp<=0) {
+            world_kill_entity(world, enemy);
         }
         world_kill_entity(world, projectile);
     }

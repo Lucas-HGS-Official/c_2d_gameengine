@@ -5,6 +5,7 @@
 #include <stdint.h>
 
 #include "bitmap_macros/bitmap_macros.h"
+#include "stb_libs/stb_ds.h"
 
 
 #define MAX_COMPONENTS 32
@@ -40,6 +41,11 @@ typedef struct ComponentPool_t {
     bool is_pool_initialized;
 } ComponentPool_t;
 
+typedef struct {
+    struct { char *key; Entity_t value; } *by_name;
+    struct { Entity_t key; Name_t value; } *by_id;
+} Tags_HT_t;
+
 typedef struct World_t {
     Entity_t biggest_entity_id;
     Entities_t entts_to_add;
@@ -50,6 +56,8 @@ typedef struct World_t {
 
     ComponentPool_t comp_pools[MAX_COMPONENTS];
     System_t systems[MAX_SYSTEMS];
+
+    Tags_HT_t Tags;
 
     bool is_world_initialized;
 } World_t;

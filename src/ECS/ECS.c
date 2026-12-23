@@ -8,6 +8,7 @@
 #include <raylib.h>
 #include "bitmap_macros/bitmap_macros.h"
 #include "log_dot_c/log.h"
+#include "stb_libs/stb_ds.h"
 
 
 #define SLOTS_TO_ADD 100

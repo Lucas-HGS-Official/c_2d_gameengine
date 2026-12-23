@@ -232,6 +232,9 @@ World_t *world_create_world(void) {
     new_world->entts_to_kill = init_entities();
     new_world->entts_free_ids = init_entities();
 
+    stbds_hmdefault(new_world->Tags.by_name, -1);
+    stbds_hmdefault(new_world->Tags.by_id, (Name_t) {.str=""});
+
     new_world->is_world_initialized = true;
     log_info("world initialized");
 
@@ -350,9 +353,7 @@ bool world_has_system(World_t *world, int system_to_check) {
 static inline void world_add_Entity_to_systems(World_t *world, Entity_t id) {
     // log_info("adding entity %i to systems", id);
     for (int i=0; i<MAX_SYSTEMS; i++) {
-        if (!world_has_system(world, i)) {
-            continue;
-        }
+        if (!world_has_system(world, i)) { continue; }
         Signature_t system_required_signature = world->systems[i].requirement;
         Signature_t entity_signature = world->signatures[id];
 
@@ -381,9 +382,7 @@ static inline void world_add_Entity_to_systems(World_t *world, Entity_t id) {
 }
 static inline void world_remove_entity_from_systems(World_t *world, Entity_t id) {
     for (int i=0; i<MAX_SYSTEMS; i++) {
-        if (!world_has_system(world, i)) {
-            continue;
-        }
+        if (!world_has_system(world, i)) { continue; }
         system_remove_entity(&world->systems[i], id);
     }
 
@@ -404,9 +403,7 @@ void world_update(World_t *world) {
     int n_entts_to_kill = world->entts_to_kill.length;
     for (int i=0; i<n_entts_to_kill; i++) {
         Entity_t id = world->entts_to_kill.id_list[i];
-        if (id < 0) {
-            continue;
-        }
+        if (id < 0) { continue; }
         world_remove_entity_from_systems(world, id);
         entities_remove_entity(&world->entts_to_kill, id);
         entities_add_entity(&world->entts_free_ids, id);

@@ -14,7 +14,7 @@
 #define MAX_SYSTEMS 32
 
 typedef int16_t Entity_t;
-typedef char Name_t[32];
+typedef struct { char str[32]; } Name_t;
 
 typedef struct Signature_t {
     uint8_t signature[SIGNATURE_SIZE];

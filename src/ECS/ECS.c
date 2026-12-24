@@ -416,3 +416,21 @@ void world_update(World_t *world) {
 
     return;
 }
+////////////////////////////////////////////////////////////////////////////////
+// Tag management
+void tag_entity(Entity_t id, char *name_str) {
+
+    return;
+}
+bool has_tag(Entity_t id, char *name_str) {
+
+    return false;
+}
+Entity_t get_tagged_entity(char *name_str) {
+
+    return 0;
+}
+void remove_entity_tag(Entity_t id) {
+
+    return;
+}

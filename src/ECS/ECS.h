@@ -88,3 +88,17 @@ bool world_entity_has_component(World_t *world, Entity_t id, int comp_type);
 void world_remove_system(World_t *world, int system_to_remove);
 bool world_has_system(World_t *world, int system_to_check);
 void world_update(World_t *world);
+
+// Tag management
+void tag_entity(Entity_t id, char *name_str);
+bool has_tag(Entity_t id, char *name_str);
+Entity_t get_tagged_entity(char *name_str);
+void remove_entity_tag(Entity_t id);
+
+/*
+// Group management
+void group_entity(Entity_t id, char *name_str);
+bool has_group(Entity_t id, char *name_str);
+Entities_t get_grouped_entities(char *name_str);
+void remove_entity_group(Entity_t entity);
+ */

@@ -96,10 +96,9 @@ Entity_t get_tagged_entity(Tags_HT_t *tags, char *name_str);
 Name_t get_entity_tag(Tags_HT_t *tags, Entity_t id);
 void remove_entity_tag(Tags_HT_t *tags, Entity_t id);
 
-/*
-// Group management
-void group_entity(Entity_t id, char *name_str);
-bool has_group(Entity_t id, char *name_str);
-Entities_t get_grouped_entities(char *name_str);
-void remove_entity_group(Entity_t entity);
- */
+// // Group management
+// TODO: Groups
+// void group_entity(Entity_t id, char *name_str);
+// bool has_group(Entity_t id, char *name_str);
+// Entities_t get_grouped_entities(char *name_str);
+// void remove_entity_group(Entity_t entity);

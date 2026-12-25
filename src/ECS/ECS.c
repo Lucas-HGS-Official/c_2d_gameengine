@@ -419,6 +419,7 @@ void world_update(World_t *world) {
 
     return;
 }
+
 ////////////////////////////////////////////////////////////////////////////////
 // Tag management
 void tag_entity(Tags_HT_t *tags, Entity_t id, char *name_str) {
@@ -455,3 +456,11 @@ void remove_entity_tag(Tags_HT_t *tags, Entity_t id) {
 
     return;
 }
+
+// ////////////////////////////////////////////////////////////////////////////////
+// // Group management
+// TODO: Groups
+// void group_entity(Entity_t id, char *name_str);
+// bool has_group(Entity_t id, char *name_str);
+// Entities_t get_grouped_entities(char *name_str);
+// void remove_entity_group(Entity_t entity);

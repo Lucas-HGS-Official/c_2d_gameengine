@@ -425,6 +425,8 @@ void tag_entity(Tags_HT_t *tags, Entity_t id, char *name_str) {
     Name_t name = {0};
     TextCopy(name.str, name_str);
 
+    if (has_tag(tags, id, name_str)) { return; }
+
     hmput(tags->by_name, name, id);
     hmput(tags->by_id, id, name);
 
@@ -432,10 +434,7 @@ void tag_entity(Tags_HT_t *tags, Entity_t id, char *name_str) {
 }
 bool has_tag(Tags_HT_t *tags, Entity_t id, char *name_str) {
     Name_t name=hmget(tags->by_id, id);
-    if (TextIsEqual(name.str, name_str)) {
-
-        return true;
-    }
+    if (TextIsEqual(name.str, name_str)) { return true; }
 
     return false;
 }
@@ -444,9 +443,14 @@ Entity_t get_tagged_entity(Tags_HT_t *tags, char *name_str) {
     TextCopy(name.str, name_str);
     return hmget(tags->by_name, name);
 }
+Name_t get_entity_tag(Tags_HT_t *tags, Entity_t id) {
+
+    return hmget(tags->by_id, id);
+}
 void remove_entity_tag(Tags_HT_t *tags, Entity_t id) {
-    Name_t name=hmget(tags->by_id, id);
+    Name_t name=get_entity_tag(tags, id);
     hmdel(tags->by_id, id);
+    if (TextIsEqual(name.str, "")) { return; }
     hmdel(tags->by_name, name);
 
     return;

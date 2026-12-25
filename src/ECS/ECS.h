@@ -93,6 +93,7 @@ void world_update(World_t *world);
 void tag_entity(Tags_HT_t *tags, Entity_t id, char *name_str);
 bool has_tag(Tags_HT_t *tags, Entity_t id, char *name_str);
 Entity_t get_tagged_entity(Tags_HT_t *tags, char *name_str);
+Name_t get_entity_tag(Tags_HT_t *tags, Entity_t id);
 void remove_entity_tag(Tags_HT_t *tags, Entity_t id);
 
 /*

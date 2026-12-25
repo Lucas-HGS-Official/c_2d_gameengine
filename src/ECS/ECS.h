@@ -6,7 +6,7 @@
 
 #include "bitmap_macros/bitmap_macros.h"
 #include "stb_libs/stb_ds.h"
-
+#define STB_DS_IMPLEMENTATION
 
 #define MAX_COMPONENTS 32
 #define SIGNATURE_SIZE BITSLOT(MAX_COMPONENTS)
@@ -42,7 +42,7 @@ typedef struct ComponentPool_t {
 } ComponentPool_t;
 
 typedef struct {
-    struct { char *key; Entity_t value; } *by_name;
+    struct { Name_t key; Entity_t value; } *by_name;
     struct { Entity_t key; Name_t value; } *by_id;
 } Tags_HT_t;
 
@@ -90,10 +90,10 @@ bool world_has_system(World_t *world, int system_to_check);
 void world_update(World_t *world);
 
 // Tag management
-void tag_entity(Entity_t id, char *name_str);
-bool has_tag(Entity_t id, char *name_str);
-Entity_t get_tagged_entity(char *name_str);
-void remove_entity_tag(Entity_t id);
+void tag_entity(Tags_HT_t *tags, Entity_t id, char *name_str);
+bool has_tag(Tags_HT_t *tags, Entity_t id, char *name_str);
+Entity_t get_tagged_entity(Tags_HT_t *tags, char *name_str);
+void remove_entity_tag(Tags_HT_t *tags, Entity_t id);
 
 /*
 // Group management

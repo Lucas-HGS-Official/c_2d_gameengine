@@ -231,6 +231,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
 
 
     entts->tank = world_create_entity(world);
+    tag_entity(&world->Tags, entts->tank, "tank");
     world_set_component_to_entity(world, entts->tank, RIGIDBODY_COMP,
         &(RigidBody_Comp_t) { .velocity.x=10, .velocity.y=0, }
     );
@@ -260,6 +261,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
 
 
     entts->chopper = world_create_entity(world);
+    tag_entity(&world->Tags, entts->chopper, "player");
     world_set_component_to_entity(world, entts->chopper, RIGIDBODY_COMP,
         &(RigidBody_Comp_t) { .velocity=(Vector2) { 0 }, }
     );
@@ -393,6 +395,7 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
 
 
     entts->truck = world_create_entity(world);
+    tag_entity(&world->Tags, entts->truck, "truck");
     world_set_component_to_entity(world, entts->truck, TRANSFORM_COMP,
         &(Transform_Comp_t) { .position.x=100, .position.y=3, .scale=1.f, }
     );

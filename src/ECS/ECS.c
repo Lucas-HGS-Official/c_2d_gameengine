@@ -232,8 +232,8 @@ World_t *world_create_world(void) {
     new_world->entts_to_kill = init_entities();
     new_world->entts_free_ids = init_entities();
 
-    stbds_hmdefault(new_world->Tags.by_name, -1);
-    stbds_hmdefault(new_world->Tags.by_id, (Name_t) {.str=""});
+    hmdefault(new_world->Tags.by_name, -1);
+    hmdefault(new_world->Tags.by_id, (Name_t) {.str=""});
 
     new_world->is_world_initialized = true;
     log_info("world initialized");
@@ -252,6 +252,7 @@ void destroy_world(World_t *world) {
     destroy_entities(&world->entts_free_ids);
     log_info("freed all entities in the world struct");
 
+    // TODO: free tags
 
     for (int i=0; i<MAX_SYSTEMS; i++) {
         if (world->systems[i].is_system_initialized) {
@@ -412,25 +413,41 @@ void world_update(World_t *world) {
         for (uint16_t i=0; i<BITNSLOTS(SIGNATURE_SIZE); i++) {
             BITCLEAR(entt_signature->signature, i);
         }
+
+        remove_entity_tag(&world->Tags, id);
     }
 
     return;
 }
 ////////////////////////////////////////////////////////////////////////////////
 // Tag management
-void tag_entity(Entity_t id, char *name_str) {
+void tag_entity(Tags_HT_t *tags, Entity_t id, char *name_str) {
+    Name_t name = {0};
+    TextCopy(name.str, name_str);
+
+    hmput(tags->by_name, name, id);
+    hmput(tags->by_id, id, name);
 
     return;
 }
-bool has_tag(Entity_t id, char *name_str) {
+bool has_tag(Tags_HT_t *tags, Entity_t id, char *name_str) {
+    Name_t name=hmget(tags->by_id, id);
+    if (TextIsEqual(name.str, name_str)) {
+
+        return true;
+    }
 
     return false;
 }
-Entity_t get_tagged_entity(char *name_str) {
-
-    return 0;
+Entity_t get_tagged_entity(Tags_HT_t *tags, char *name_str) {
+    Name_t name = {0};
+    TextCopy(name.str, name_str);
+    return hmget(tags->by_name, name);
 }
-void remove_entity_tag(Entity_t id) {
+void remove_entity_tag(Tags_HT_t *tags, Entity_t id) {
+    Name_t name=hmget(tags->by_id, id);
+    hmdel(tags->by_id, id);
+    hmdel(tags->by_name, name);
 
     return;
 }

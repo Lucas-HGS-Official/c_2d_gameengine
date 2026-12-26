@@ -91,7 +91,7 @@ static inline void entities_remove_entity(Entities_t *entities, Entity_t id) {
 System_t *system_create_system(void) {
     System_t *new_system = MemAlloc(sizeof(System_t));
 
-    for (uint16_t i=0; i<BITSLOT(MAX_COMPONENTS); i++) {
+    for (uint16_t i=0; i<MAX_COMPONENTS; i++) {
         BITCLEAR(new_system->requirement.signature, i);
     }
     new_system->entities = init_entities();

@@ -153,6 +153,9 @@ ComponentPool_t init_comp_pool(size_t comp_type_size) {
 
     comp_pool_resize_pool(&component_pool, SLOTS_TO_ADD);
 
+    hmdefault(component_pool.by_id, -1);
+    hmdefault(component_pool.by_index, -1);
+
     component_pool.is_pool_initialized = true;
     log_info("%s pool initilized", "camera");
 
@@ -166,9 +169,11 @@ ComponentPool_t *comp_pool_create_pool(void) {
     return new_pool;
 }
 static inline void destroy_pool_data(ComponentPool_t *pool) {
-    if (pool->length != 0) {
+    if (pool->size != 0) {
         MemFree(pool->data);
     }
+    hmfree(pool->by_id);
+    hmfree(pool->by_index);
 
     return;
 }
@@ -186,39 +191,56 @@ void destroy_pool(ComponentPool_t *pool) {
 }
 
 static inline void comp_pool_resize_pool(ComponentPool_t *component_pool, int16_t size_to_add) {
-    int16_t old_length = component_pool->length;
+    int16_t old_length = component_pool->size;
     int16_t new_size = old_length + size_to_add;
     size_t new_memory_size = component_pool->data_type_size * new_size;
     component_pool->data = MemRealloc(component_pool->data, new_memory_size);
-    component_pool->length = new_size;
-    for (int i=old_length; i<component_pool->length; i++) {
-        comp_pool_remove_comp(component_pool, i);
-    }
-    component_pool->length = new_size;
+    component_pool->size = new_size;
 
     return;
 }
 static inline void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t id, void *component) {
-    if (id >= component_pool->length) {
-        comp_pool_resize_pool(component_pool, id+SLOTS_TO_ADD);
+    if (component_pool->length >= component_pool->size) {
+        comp_pool_resize_pool(component_pool, component_pool->length+SLOTS_TO_ADD);
     }
     uint8_t *comp = comp_pool_get_comp(component_pool, id);
     uint8_t *new_comp = component;
     for (size_t i=0; i<component_pool->data_type_size; i++) {
         comp[i]=new_comp[i];
     }
+    hmput(component_pool->by_id, id, component_pool->length);
+    // hmput(component_pool->by_index, component_pool->length, id);
+    component_pool->length++;
 
     return;
 }
 static inline void *comp_pool_get_comp(ComponentPool_t *component_pool, Entity_t id) {
+    int16_t index = hmget(component_pool->by_id, id);
+    if (index<0) { index=component_pool->length; }
 
-    return (component_pool->data + (id * component_pool->data_type_size));
+    return (component_pool->data + (index * component_pool->data_type_size));
 }
 static inline void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity_t id) {
-    uint8_t *comp = comp_pool_get_comp(component_pool, id);
+    Entity_t id_pool_end = component_pool->length-1;
+    uint8_t *comp_to_del = comp_pool_get_comp(component_pool, id);
+    uint8_t *last_comp = comp_pool_get_comp(component_pool, id_pool_end);
+
     for (size_t i=0; i<component_pool->data_type_size; i++) {
-        comp[i]=0;
+        comp_to_del[i]=last_comp[i];
+        last_comp[i]=0;
     }
+
+    int16_t index_to_del = hmget(component_pool->by_id, id);
+    hmdel(component_pool->by_id, id);
+    // hmdel(component_pool->by_index, index_to_del);
+
+    int16_t index_to_change = hmget(component_pool->by_id, id_pool_end);
+    hmdel(component_pool->by_id, id_pool_end);
+    // hmdel(component_pool->by_index, index_to_change);
+
+    hmput(component_pool->by_id, id_pool_end, index_to_del);
+    // hmput(component_pool->by_index, index_to_del, id_pool_end);
+    component_pool->length--;
 
     return;
 }
@@ -252,7 +274,8 @@ void destroy_world(World_t *world) {
     destroy_entities(&world->entts_free_ids);
     log_info("freed all entities in the world struct");
 
-    // TODO: free tags
+    hmfree(world->Tags.by_id);
+    hmfree(world->Tags.by_name);
 
     for (int i=0; i<MAX_SYSTEMS; i++) {
         if (world->systems[i].is_system_initialized) {
@@ -326,7 +349,7 @@ void *world_get_component_of_entity(World_t *world, Entity_t id, int comp_type) 
     return nullptr;
 }
 void world_remove_component_from_entity(World_t *world, Entity_t id, int comp_type) {
-    log_info("removing %i component from entity %i", comp_type, id);
+    // log_info("removing %i component from entity %i", comp_type, id);
 
     BITCLEAR(world->signatures[id].signature, comp_type);
     ComponentPool_t *comp_pool = &world->comp_pools[comp_type];
@@ -410,8 +433,10 @@ void world_update(World_t *world) {
         entities_add_entity(&world->entts_free_ids, id);
 
         Signature_t *entt_signature = &world->signatures[id];
-        for (uint16_t i=0; i<BITNSLOTS(SIGNATURE_SIZE); i++) {
-            BITCLEAR(entt_signature->signature, i);
+        for (uint16_t j=0; j<=SIGNATURE_SIZE; j++) {
+            if(BITTEST(entt_signature->signature, j)){
+                world_remove_component_from_entity(world, id, j);
+            }
         }
 
         remove_entity_tag(&world->Tags, id);

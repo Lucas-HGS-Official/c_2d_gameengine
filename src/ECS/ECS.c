@@ -147,6 +147,9 @@ static inline void system_remove_entity(System_t *system, Entity_t id) {
     return;
 }
 
+
+////////////////////////////////////////////////////////////////////////////////
+// Component pools
 ComponentPool_t init_comp_pool(size_t comp_type_size) {
     ComponentPool_t component_pool = {0};
     component_pool.data_type_size = comp_type_size;
@@ -173,7 +176,7 @@ static inline void destroy_pool_data(ComponentPool_t *pool) {
         MemFree(pool->data);
     }
     hmfree(pool->by_id);
-    hmfree(pool->by_index);
+    // hmfree(pool->by_index);
 
     return;
 }
@@ -203,8 +206,13 @@ static inline void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t 
     if (component_pool->length >= component_pool->size) {
         comp_pool_resize_pool(component_pool, component_pool->length+SLOTS_TO_ADD);
     }
-    uint8_t *comp = comp_pool_get_comp(component_pool, id);
+
+    int16_t index = hmget(component_pool->by_id, id);
+    if (index<0) { index=component_pool->length; }
+    uint8_t *comp = (component_pool->data + (index * component_pool->data_type_size));
+
     uint8_t *new_comp = component;
+
     for (size_t i=0; i<component_pool->data_type_size; i++) {
         comp[i]=new_comp[i];
     }
@@ -216,7 +224,7 @@ static inline void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t 
 }
 static inline void *comp_pool_get_comp(ComponentPool_t *component_pool, Entity_t id) {
     int16_t index = hmget(component_pool->by_id, id);
-    if (index<0) { index=component_pool->length; }
+    // if (index<0) { index=component_pool->length; }
 
     return (component_pool->data + (index * component_pool->data_type_size));
 }
@@ -244,6 +252,7 @@ static inline void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity
 
     return;
 }
+////////////////////////////////////////////////////////////////////////////////
 
 
 World_t *world_create_world(void) {

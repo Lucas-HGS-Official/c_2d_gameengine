@@ -36,6 +36,9 @@ static inline void world_add_Entity_to_systems(World_t *world, Entity_t id);
 static inline void world_remove_entity_from_systems(World_t *world, Entity_t id);
 
 
+static inline void world_test_comp_pool(World_t *world, int comp_type);
+
+
 // Allocates memory for the entities
 Entities_t init_entities(void) {
     Entities_t new_ent = {0};
@@ -207,10 +210,15 @@ static inline void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t 
         comp_pool_resize_pool(component_pool, component_pool->length+SLOTS_TO_ADD);
     }
 
-    // int16_t index = hmget(component_pool->by_id, id);
     uint8_t *comp = comp_pool_get_comp(component_pool, id);
+    int16_t index = hmget(component_pool->by_id, id);
     if (comp == nullptr) {
-        comp=(component_pool->data + (component_pool->length * component_pool->data_type_size));
+        index = component_pool->length;
+        comp=(component_pool->data + (index * component_pool->data_type_size));
+        component_pool->length++;
+
+        hmput(component_pool->by_id, id, index);
+        hmput(component_pool->by_index, index, id);
     }
 
     uint8_t *new_comp = component;
@@ -218,25 +226,33 @@ static inline void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t 
     for (size_t i=0; i<component_pool->data_type_size; i++) {
         comp[i]=new_comp[i];
     }
-    hmput(component_pool->by_id, id, component_pool->length);
-    // hmput(component_pool->by_index, component_pool->length, id);
-    component_pool->length++;
 
     return;
 }
 static inline void *comp_pool_get_comp(ComponentPool_t *component_pool, Entity_t id) {
     int16_t index = hmget(component_pool->by_id, id);
     if (index<0) { return nullptr; }
-        // log_info("...");
 
     return (component_pool->data + (index * component_pool->data_type_size));
 }
 static inline void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity_t id) {
-    Entity_t id_pool_end = component_pool->length-1;
+    Entity_t pool_end = component_pool->length-1;
+    int16_t id_at_end = hmget(component_pool->by_index, pool_end);
     uint8_t *comp_to_del = comp_pool_get_comp(component_pool, id);
-    uint8_t *last_comp = comp_pool_get_comp(component_pool, id_pool_end);
+    uint8_t *last_comp = comp_pool_get_comp(component_pool, id_at_end);
+
     if (last_comp == nullptr) {
-        log_info("---");
+        log_info("---%i - %i", component_pool->length, pool_end);
+        int ind = component_pool->length;
+        uint8_t *test_comp=nullptr;
+        while (test_comp==nullptr) {
+            ind--;
+            test_comp=comp_pool_get_comp(component_pool, hmget(component_pool->by_index, ind));
+            log_info("---%i - %i", component_pool->length, ind);
+        }
+        if (test_comp) {
+            log_info("---- %i", ind);
+        }
     }
 
     for (size_t i=0; i<component_pool->data_type_size; i++) {
@@ -244,16 +260,16 @@ static inline void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity
         last_comp[i]=0;
     }
 
-    int16_t index_to_del = hmget(component_pool->by_id, id);
+    int16_t index_to_change = hmget(component_pool->by_id, id);
     hmdel(component_pool->by_id, id);
-    // hmdel(component_pool->by_index, index_to_del);
+    hmdel(component_pool->by_index, index_to_change);
 
-    // int16_t index_to_change = hmget(component_pool->by_id, id_pool_end);
-    // hmdel(component_pool->by_id, id_pool_end);
-    // hmdel(component_pool->by_index, index_to_change);
+    hmdel(component_pool->by_id, id_at_end);
+    hmdel(component_pool->by_index, pool_end);
 
-    hmput(component_pool->by_id, id_pool_end, index_to_del);
-    // hmput(component_pool->by_index, index_to_del, id_pool_end);
+    hmput(component_pool->by_id, id_at_end, index_to_change);
+    hmput(component_pool->by_index, index_to_change, id_at_end);
+
     component_pool->length--;
 
     return;
@@ -349,6 +365,7 @@ void world_set_component_to_entity(World_t *world, Entity_t id, int comp_type, v
     }
     BITSET(world->signatures[id].signature, comp_type);
     comp_pool_set_comp(&world->comp_pools[comp_type], id, comp);
+    log_info("pool: %i, length: %i", comp_type, world->comp_pools[comp_type].length);
 
     return;
 }
@@ -364,13 +381,11 @@ void *world_get_component_of_entity(World_t *world, Entity_t id, int comp_type) 
     return nullptr;
 }
 void world_remove_component_from_entity(World_t *world, Entity_t id, int comp_type) {
-    // log_info("removing %i component from entity %i", comp_type, id);
-
     BITCLEAR(world->signatures[id].signature, comp_type);
     ComponentPool_t *comp_pool = &world->comp_pools[comp_type];
     comp_pool_remove_comp(comp_pool, id);
 
-    log_info("%i", comp_type);
+    log_info("type %i component was removed from entity %i", comp_type, id);
 
     return;
 }
@@ -450,11 +465,11 @@ void world_update(World_t *world) {
         entities_add_entity(&world->entts_free_ids, id);
 
         Signature_t *entt_signature = &world->signatures[id];
-        for (uint16_t j=0; j<SIGNATURE_SIZE; j++) {
+
+        for (uint16_t j=0; j<MAX_COMPONENTS; j++) {
             if(BITTEST(entt_signature->signature, j)){
-                log_info("%i...", j);
+                world_test_comp_pool(world, j);
                 world_remove_component_from_entity(world, id, j);
-                log_info("...%i", j);
             }
         }
 
@@ -501,8 +516,6 @@ void remove_entity_tag(Tags_HT_t *tags, Entity_t id) {
     return;
 }
 
-// TODO: The problem is that get_comp returns null when looking for length-1
-
 // ////////////////////////////////////////////////////////////////////////////////
 // // Group management
 // TODO: Groups
@@ -510,3 +523,10 @@ void remove_entity_tag(Tags_HT_t *tags, Entity_t id) {
 // bool has_group(Entity_t id, char *name_str);
 // Entities_t get_grouped_entities(char *name_str);
 // void remove_entity_group(Entity_t entity);
+
+static inline void world_test_comp_pool(World_t *world, int comp_type) {
+    log_info("pool: %i, length: %i", comp_type, world->comp_pools[comp_type].length);
+    log_info("pool size: %i", world->comp_pools[comp_type].size);
+
+    return;
+}

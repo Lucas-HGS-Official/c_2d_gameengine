@@ -175,7 +175,7 @@ ComponentPool_t *comp_pool_create_pool(void) {
     return new_pool;
 }
 static inline void destroy_pool_data(ComponentPool_t *pool) {
-    if (pool->size != 0) {
+    if (pool->capacity != 0) {
         MemFree(pool->data);
     }
     hmfree(pool->by_id);
@@ -197,16 +197,16 @@ void destroy_pool(ComponentPool_t *pool) {
 }
 
 static inline void comp_pool_resize_pool(ComponentPool_t *component_pool, int16_t size_to_add) {
-    int16_t old_length = component_pool->size;
+    int16_t old_length = component_pool->capacity;
     int16_t new_size = old_length + size_to_add;
     size_t new_memory_size = component_pool->data_type_size * new_size;
     component_pool->data = MemRealloc(component_pool->data, new_memory_size);
-    component_pool->size = new_size;
+    component_pool->capacity = new_size;
 
     return;
 }
 static inline void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t id, void *component) {
-    if (component_pool->length >= component_pool->size) {
+    if (component_pool->length >= component_pool->capacity) {
         comp_pool_resize_pool(component_pool, SLOTS_TO_ADD);
     }
 
@@ -387,7 +387,7 @@ void world_remove_component_from_entity(World_t *world, Entity_t id, int comp_ty
     ComponentPool_t *comp_pool = &world->comp_pools[comp_type];
     comp_pool_remove_comp(comp_pool, id);
 
-    log_info("type %i component was removed from entity %i", comp_type, id);
+    // log_info("type %i component was removed from entity %i", comp_type, id);
 
     return;
 }
@@ -528,7 +528,7 @@ void remove_entity_tag(Tags_HT_t *tags, Entity_t id) {
 
 // static inline void world_test_comp_pool(World_t *world, int comp_type) {
 //     log_info("pool: %i, length: %i", comp_type, world->comp_pools[comp_type].length);
-//     log_info("pool size: %i", world->comp_pools[comp_type].size);
+//     log_info("pool capacity: %i", world->comp_pools[comp_type].capacity);
 //
 //     return;
 // }

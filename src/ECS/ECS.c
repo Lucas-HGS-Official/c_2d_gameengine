@@ -238,22 +238,26 @@ static inline void *comp_pool_get_comp(ComponentPool_t *component_pool, Entity_t
 static inline void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity_t id) {
     if (component_pool->length<=0) { return; }
 
-    Entity_t pool_end = component_pool->length-1;
-    int16_t id_at_end = hmget(component_pool->by_index, pool_end);
-    uint8_t *comp_to_del = comp_pool_get_comp(component_pool, id);
-    uint8_t *last_comp = comp_pool_get_comp(component_pool, id_at_end);
+    Entity_t index_of_last = component_pool->length-1;
+    int16_t id_of_last = hmget(component_pool->by_index, index_of_last);
 
+    uint8_t *comp_to_del = comp_pool_get_comp(component_pool, id);
+    uint8_t *last_comp = comp_pool_get_comp(component_pool, id_of_last);
+
+    // for debugging -------------------------------------------------------
     if (last_comp == nullptr) {
-        log_info("---%i - %i", component_pool->length, pool_end);
-        int ind = component_pool->length;
+        log_info("---%i - %i", component_pool->length, index_of_last);
+        int index_dubug = component_pool->length;
         uint8_t *test_comp=nullptr;
         while (test_comp==nullptr) {
-            ind--;
-            test_comp=comp_pool_get_comp(component_pool, hmget(component_pool->by_index, ind));
-            log_info("---%i - %i", component_pool->length, ind);
+            index_dubug--;
+            Entity_t id_debug=hmget(component_pool->by_index, index_dubug);
+
+            test_comp=comp_pool_get_comp(component_pool, id_debug);
+            log_info("---%i - %i", component_pool->length, index_dubug);
         }
         if (test_comp) {
-            log_info("---- %i", ind);
+            log_info("---- %i", index_dubug);
         }
     }
 
@@ -266,11 +270,11 @@ static inline void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity
     hmdel(component_pool->by_id, id);
     hmdel(component_pool->by_index, index_to_change);
 
-    hmdel(component_pool->by_id, id_at_end);
-    hmdel(component_pool->by_index, pool_end);
+    hmdel(component_pool->by_id, id_of_last);
+    hmdel(component_pool->by_index, index_of_last);
 
-    hmput(component_pool->by_id, id_at_end, index_to_change);
-    hmput(component_pool->by_index, index_to_change, id_at_end);
+    hmput(component_pool->by_id, id_of_last, index_to_change);
+    hmput(component_pool->by_index, index_to_change, id_of_last);
 
     component_pool->length--;
 

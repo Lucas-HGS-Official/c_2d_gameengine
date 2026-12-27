@@ -207,9 +207,11 @@ static inline void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t 
         comp_pool_resize_pool(component_pool, component_pool->length+SLOTS_TO_ADD);
     }
 
-    int16_t index = hmget(component_pool->by_id, id);
-    if (index<0) { index=component_pool->length; }
-    uint8_t *comp = (component_pool->data + (index * component_pool->data_type_size));
+    // int16_t index = hmget(component_pool->by_id, id);
+    uint8_t *comp = comp_pool_get_comp(component_pool, id);
+    if (comp == nullptr) {
+        comp=(component_pool->data + (component_pool->length * component_pool->data_type_size));
+    }
 
     uint8_t *new_comp = component;
 
@@ -224,7 +226,8 @@ static inline void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t 
 }
 static inline void *comp_pool_get_comp(ComponentPool_t *component_pool, Entity_t id) {
     int16_t index = hmget(component_pool->by_id, id);
-    // if (index<0) { index=component_pool->length; }
+    if (index<0) { return nullptr; }
+        // log_info("...");
 
     return (component_pool->data + (index * component_pool->data_type_size));
 }
@@ -232,6 +235,9 @@ static inline void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity
     Entity_t id_pool_end = component_pool->length-1;
     uint8_t *comp_to_del = comp_pool_get_comp(component_pool, id);
     uint8_t *last_comp = comp_pool_get_comp(component_pool, id_pool_end);
+    if (last_comp == nullptr) {
+        log_info("---");
+    }
 
     for (size_t i=0; i<component_pool->data_type_size; i++) {
         comp_to_del[i]=last_comp[i];
@@ -242,8 +248,8 @@ static inline void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity
     hmdel(component_pool->by_id, id);
     // hmdel(component_pool->by_index, index_to_del);
 
-    int16_t index_to_change = hmget(component_pool->by_id, id_pool_end);
-    hmdel(component_pool->by_id, id_pool_end);
+    // int16_t index_to_change = hmget(component_pool->by_id, id_pool_end);
+    // hmdel(component_pool->by_id, id_pool_end);
     // hmdel(component_pool->by_index, index_to_change);
 
     hmput(component_pool->by_id, id_pool_end, index_to_del);
@@ -364,6 +370,8 @@ void world_remove_component_from_entity(World_t *world, Entity_t id, int comp_ty
     ComponentPool_t *comp_pool = &world->comp_pools[comp_type];
     comp_pool_remove_comp(comp_pool, id);
 
+    log_info("%i", comp_type);
+
     return;
 }
 bool world_entity_has_component(World_t *world, Entity_t id, int comp_type) {
@@ -442,9 +450,11 @@ void world_update(World_t *world) {
         entities_add_entity(&world->entts_free_ids, id);
 
         Signature_t *entt_signature = &world->signatures[id];
-        for (uint16_t j=0; j<=SIGNATURE_SIZE; j++) {
+        for (uint16_t j=0; j<SIGNATURE_SIZE; j++) {
             if(BITTEST(entt_signature->signature, j)){
+                log_info("%i...", j);
                 world_remove_component_from_entity(world, id, j);
+                log_info("...%i", j);
             }
         }
 
@@ -490,6 +500,8 @@ void remove_entity_tag(Tags_HT_t *tags, Entity_t id) {
 
     return;
 }
+
+// TODO: The problem is that get_comp returns null when looking for length-1
 
 // ////////////////////////////////////////////////////////////////////////////////
 // // Group management

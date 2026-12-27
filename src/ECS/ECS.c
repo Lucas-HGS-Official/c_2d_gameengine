@@ -36,7 +36,7 @@ static inline void world_add_Entity_to_systems(World_t *world, Entity_t id);
 static inline void world_remove_entity_from_systems(World_t *world, Entity_t id);
 
 
-static inline void world_test_comp_pool(World_t *world, int comp_type);
+// static inline void world_test_comp_pool(World_t *world, int comp_type);
 
 
 // Allocates memory for the entities
@@ -207,7 +207,7 @@ static inline void comp_pool_resize_pool(ComponentPool_t *component_pool, int16_
 }
 static inline void comp_pool_set_comp(ComponentPool_t *component_pool, Entity_t id, void *component) {
     if (component_pool->length >= component_pool->size) {
-        comp_pool_resize_pool(component_pool, component_pool->length+SLOTS_TO_ADD);
+        comp_pool_resize_pool(component_pool, SLOTS_TO_ADD);
     }
 
     uint8_t *comp = comp_pool_get_comp(component_pool, id);
@@ -236,6 +236,8 @@ static inline void *comp_pool_get_comp(ComponentPool_t *component_pool, Entity_t
     return (component_pool->data + (index * component_pool->data_type_size));
 }
 static inline void comp_pool_remove_comp(ComponentPool_t *component_pool, Entity_t id) {
+    if (component_pool->length<=0) { return; }
+
     Entity_t pool_end = component_pool->length-1;
     int16_t id_at_end = hmget(component_pool->by_index, pool_end);
     uint8_t *comp_to_del = comp_pool_get_comp(component_pool, id);
@@ -365,7 +367,7 @@ void world_set_component_to_entity(World_t *world, Entity_t id, int comp_type, v
     }
     BITSET(world->signatures[id].signature, comp_type);
     comp_pool_set_comp(&world->comp_pools[comp_type], id, comp);
-    log_info("pool: %i, length: %i", comp_type, world->comp_pools[comp_type].length);
+    // log_info("pool: %i, length: %i", comp_type, world->comp_pools[comp_type].length);
 
     return;
 }
@@ -468,7 +470,7 @@ void world_update(World_t *world) {
 
         for (uint16_t j=0; j<MAX_COMPONENTS; j++) {
             if(BITTEST(entt_signature->signature, j)){
-                world_test_comp_pool(world, j);
+                // world_test_comp_pool(world, j);
                 world_remove_component_from_entity(world, id, j);
             }
         }
@@ -524,9 +526,9 @@ void remove_entity_tag(Tags_HT_t *tags, Entity_t id) {
 // Entities_t get_grouped_entities(char *name_str);
 // void remove_entity_group(Entity_t entity);
 
-static inline void world_test_comp_pool(World_t *world, int comp_type) {
-    log_info("pool: %i, length: %i", comp_type, world->comp_pools[comp_type].length);
-    log_info("pool size: %i", world->comp_pools[comp_type].size);
-
-    return;
-}
+// static inline void world_test_comp_pool(World_t *world, int comp_type) {
+//     log_info("pool: %i, length: %i", comp_type, world->comp_pools[comp_type].length);
+//     log_info("pool size: %i", world->comp_pools[comp_type].size);
+//
+//     return;
+// }

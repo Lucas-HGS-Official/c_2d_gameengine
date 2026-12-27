@@ -35,8 +35,8 @@ typedef struct System_t {
 
 typedef struct ComponentPool_t {
     void *data;
-    long length;
-    long size;
+    int length;
+    int size;
     size_t data_type_size;
 
     struct { int16_t key; Entity_t value; } *by_index;

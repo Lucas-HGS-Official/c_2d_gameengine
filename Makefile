@@ -1,7 +1,7 @@
 CC = clang
 LANG_STD = -std=c23
 DEBUG_FLAGS = -g -O2
-COMPILER_FLAGS = -Wextra -Wall -Wfatal-errors
+COMPILER_FLAGS = -Wextra -Wall
 
 INCLUDE_PATH_LIBS = -I"./libs/"
 INCLUDE_PATH_ENGINE = -I"./src/components/" -I"./src/ECS" -I"./src/systems/" -I"./src/assets_manager/" -I"./src/event_bus/" -I"./src/events/" -I"./src/game/"

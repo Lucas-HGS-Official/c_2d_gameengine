@@ -229,6 +229,8 @@ void game_load_lvl(Game_t *game, LEVELS_E lvl_to_load) {
     assets_manager_add_texture(assets_manager, "assets/images/radar.png", RADAR_SPRITESHEET_TEXTURE);
     assets_manager_add_texture(assets_manager, "assets/images/bullet.png", BULLET_TEXTURE);
 
+    assets_manager_add_font(assets_manager, "assets/fonts/arial.ttf", ARIAL_FONT);
+    assets_manager_add_font(assets_manager, "assets/fonts/charriot.ttf", CHARRIOT_FONT);
 
     entts->tank = world_create_entity(world);
     tag_entity(&world->Tags, entts->tank, "tank");

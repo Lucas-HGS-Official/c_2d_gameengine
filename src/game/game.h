@@ -21,6 +21,11 @@ typedef enum TEXTURES_E {
     NUM_TEXTURES,
 } TEXTURES_E;
 
+typedef enum {
+    ARIAL_FONT,
+    CHARRIOT_FONT,
+} FONTS_E;
+
 typedef enum COMPONENTS_E {
     TRANSFORM_COMP,
     RIGIDBODY_COMP,

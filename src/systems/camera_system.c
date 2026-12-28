@@ -21,8 +21,11 @@ void camera_system_update(System_t *camera_system, World_t *world) {
             continue;
         }
 
-        Camera_Comp_t *camera = world_get_component_of_entity(world, id, CAMERA_COMP);
-        Transform_Comp_t *transform = world_get_component_of_entity(world, id, TRANSFORM_COMP);
+        void *comps[MAX_COMPONENTS] = {0};
+        world_get_entity_comps_for_system(world, camera_system, id, comps);
+
+        Camera_Comp_t *camera = comps[CAMERA_COMP];
+        Transform_Comp_t *transform = comps[TRANSFORM_COMP];
 
         Vector2 *cam_target = &camera->cam->target;
 

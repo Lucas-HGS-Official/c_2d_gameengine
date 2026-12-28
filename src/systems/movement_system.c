@@ -15,8 +15,11 @@ void movement_system_update(System_t *movement_system, World_t *world, float dt)
             continue;
         }
 
-        Transform_Comp_t *transform = world_get_component_of_entity(world, id, TRANSFORM_COMP);
-        RigidBody_Comp_t *rigidbody = world_get_component_of_entity(world, id, RIGIDBODY_COMP);
+        void *comps[MAX_COMPONENTS] = {0};
+        world_get_entity_comps_for_system(world, movement_system, id, comps);
+
+        Transform_Comp_t *transform = comps[TRANSFORM_COMP];
+        RigidBody_Comp_t *rigidbody = comps[RIGIDBODY_COMP];
 
         transform->position.x += rigidbody->velocity.x * dt;
         transform->position.y += rigidbody->velocity.y * dt;

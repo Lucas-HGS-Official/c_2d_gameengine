@@ -20,6 +20,10 @@ typedef struct Signature_t {
     uint8_t signature[SIGNATURE_SIZE];
 } Signature_t;
 
+// typedef struct {
+//     void *comps[MAX_COMPONENTS];
+// } CompList_t;
+
 typedef struct Entities_t {
     Entity_t *id_list;
     int16_t length;
@@ -86,11 +90,13 @@ void world_kill_entity(World_t *world, Entity_t id);
 
 void world_set_component_to_entity(World_t *world, Entity_t id, int comp_type, void *comp);
 void *world_get_component_of_entity(World_t *world, Entity_t id, int comp_type);
+void world_get_entity_comps_for_system(World_t *world, System_t *system, Entity_t id, void *comps[MAX_COMPONENTS]);
 void world_remove_component_from_entity(World_t *world, Entity_t id, int comp_type);
 bool world_entity_has_component(World_t *world, Entity_t id, int comp_type);
 
 void world_remove_system(World_t *world, int system_to_remove);
 bool world_has_system(World_t *world, int system_to_check);
+
 void world_update(World_t *world);
 
 // Tag management

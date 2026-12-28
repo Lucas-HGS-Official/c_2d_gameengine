@@ -16,9 +16,11 @@ void animation_system_update(System_t *animation_system, World_t *world, float d
         if (id < 0) {
             continue;
         }
+        void *comps[MAX_COMPONENTS] = {0};
+        world_get_entity_comps_for_system(world, animation_system, id, comps);
 
-        Sprite_Comp_t *sprite_entt = world_get_component_of_entity(world, id, SPRITE_COMP);
-        Animation_Comp_t *animation = world_get_component_of_entity(world, id, ANIMATION_COMP);
+        Sprite_Comp_t *sprite_entt = comps[SPRITE_COMP];
+        Animation_Comp_t *animation = comps[ANIMATION_COMP];
 
         if (animation->current_frame >= animation->num_frames) {
             animation->current_frame = 0;

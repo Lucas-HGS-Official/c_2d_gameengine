@@ -20,7 +20,10 @@ void projectile_life_system_update(System_t *projectile_life_system, World_t *wo
             continue;
         }
 
-        Projectile_Comp_t *projetile = world_get_component_of_entity(world, id, PROJECTILE_COMP);
+        void *comps[MAX_COMPONENTS] = {0};
+        world_get_entity_comps_for_system(world, projectile_life_system, id, comps);
+
+        Projectile_Comp_t *projetile = comps[PROJECTILE_COMP];
         if (projetile->duration_timer <= 0) {
             _projectile_life_on_update(world, id);
         } else {

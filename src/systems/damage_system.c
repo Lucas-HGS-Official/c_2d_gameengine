@@ -13,13 +13,13 @@
 #include "projectile_comp.h"
 
 
-static void _on_collision(World_t *world, void *collision_event);
+static void _damage_system_on_collision(World_t *world, void *collision_event);
 static inline void _player_projectile(World_t *world, Entity_t player, Entity_t projectile);
 static inline void _enemy_projectile(World_t *world, Entity_t enemy, Entity_t projectile);
 
 
 void damage_system_subscribe_to_events(EventBus_t *event_bus) {
-    EventCallack_t collision_callback = { .callback = &_on_collision };
+    EventCallack_t collision_callback = { .callback = &_damage_system_on_collision };
     subscribe_to_event(event_bus, COLLISION_EVENT, collision_callback);
 
     return;
@@ -32,14 +32,17 @@ void damage_system_update(System_t *damage_system, World_t *world) {
             continue;
         }
 
-        BoxCollider_Comp_t *boxcollider = world_get_component_of_entity(world, id, BOXCOLLIDER_COMP);
+        void *comps[MAX_COMPONENTS] = {0};
+        world_get_entity_comps_for_system(world, damage_system, id, comps);
+
+        BoxCollider_Comp_t *boxcollider = comps[BOXCOLLIDER_COMP];
         if (boxcollider->height) {
 
         }
     }
 }
 
-static void _on_collision(World_t *world, void *collision_event) {
+static void _damage_system_on_collision(World_t *world, void *collision_event) {
     Collision_Event_t collision = *(Collision_Event_t*)collision_event;
 
     Entity_t a = collision.a;

@@ -28,17 +28,20 @@ void emit_projectile_system_update(System_t *emit_projectile_system, World_t *wo
             continue;
         }
 
-        ProjectileEmitter_comp_t *project_emitter = world_get_component_of_entity(world, id, PROJECTILEEMITTER_COMP);
-        Transform_Comp_t *transform = world_get_component_of_entity(world, id, TRANSFORM_COMP);
+        void *comps[MAX_COMPONENTS] = {0};
+        world_get_entity_comps_for_system(world, emit_projectile_system, id, comps);
 
-        if (project_emitter->emitting_frequency==0) {
+        ProjectileEmitter_comp_t *projectile_emitter = comps[PROJECTILEEMITTER_COMP];
+        Transform_Comp_t *transform = comps[TRANSFORM_COMP];
+
+        if (projectile_emitter->emitting_frequency==0) {
             continue;
         }
-        if (project_emitter->emitting_timer <= 0) {
-            project_emitter->emitting_timer = project_emitter->emitting_frequency;
-            _emit_projectile_on_update(world, *transform, *project_emitter, id);
+        if (projectile_emitter->emitting_timer <= 0) {
+            projectile_emitter->emitting_timer = projectile_emitter->emitting_frequency;
+            _emit_projectile_on_update(world, *transform, *projectile_emitter, id);
         } else {
-            project_emitter->emitting_timer -= dt;
+            projectile_emitter->emitting_timer -= dt;
         }
     }
 
@@ -109,20 +112,20 @@ static void _emit_projectile_on_keypressed_event(World_t *world, void *keypresse
             continue;
         }
 
-        ProjectileEmitter_comp_t *project_emitter = world_get_component_of_entity(world, id, PROJECTILEEMITTER_COMP);
+        ProjectileEmitter_comp_t *projectile_emitter = world_get_component_of_entity(world, id, PROJECTILEEMITTER_COMP);
         Transform_Comp_t *transform = world_get_component_of_entity(world, id, TRANSFORM_COMP);
         RigidBody_Comp_t *rigidbody = world_get_component_of_entity(world, id, RIGIDBODY_COMP);
 
-        Vector2 projectile_velocity=project_emitter->velocity;
+        Vector2 projectile_velocity=projectile_emitter->velocity;
         int direction_x = 0;
         int direction_y = 0;
         if (rigidbody->velocity.x > 0) direction_x = +1; if (rigidbody->velocity.x < 0) direction_x = -1;
         if (rigidbody->velocity.y > 0) direction_y = +1; if (rigidbody->velocity.y < 0) direction_y = -1;
 
-        projectile_velocity.x=project_emitter->velocity.x*direction_x;
-        projectile_velocity.y=project_emitter->velocity.y*direction_y;
+        projectile_velocity.x=projectile_emitter->velocity.x*direction_x;
+        projectile_velocity.y=projectile_emitter->velocity.y*direction_y;
 
-        ProjectileEmitter_comp_t projetile_emitted = *project_emitter;
+        ProjectileEmitter_comp_t projetile_emitted = *projectile_emitter;
         projetile_emitted.velocity = projectile_velocity;
 
         _emit_projectile_on_update(world, *transform, projetile_emitted, id);

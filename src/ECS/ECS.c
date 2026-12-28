@@ -36,9 +36,6 @@ static inline void world_add_Entity_to_systems(World_t *world, Entity_t id);
 static inline void world_remove_entity_from_systems(World_t *world, Entity_t id);
 
 
-// static inline void world_test_comp_pool(World_t *world, int comp_type);
-
-
 // Allocates memory for the entities
 Entities_t init_entities(void) {
     Entities_t new_ent = {0};
@@ -386,6 +383,15 @@ void *world_get_component_of_entity(World_t *world, Entity_t id, int comp_type) 
 
     return nullptr;
 }
+void world_get_entity_comps_for_system(World_t *world, System_t *system, Entity_t id, void *comps[MAX_COMPONENTS]) {
+    Signature_t requirement=system->requirement;
+    for (int i=0; i<MAX_COMPONENTS; i++) {
+        if (!BITTEST(requirement.signature, i)) { continue; }
+        comps[i]=world_get_component_of_entity(world, id, i);
+    }
+
+    return;
+}
 void world_remove_component_from_entity(World_t *world, Entity_t id, int comp_type) {
     BITCLEAR(world->signatures[id].signature, comp_type);
     ComponentPool_t *comp_pool = &world->comp_pools[comp_type];
@@ -412,6 +418,8 @@ bool world_has_system(World_t *world, int system_to_check) {
 
     return world->systems[system_to_check].is_system_initialized;
 }
+
+
 static inline void world_add_Entity_to_systems(World_t *world, Entity_t id) {
     // log_info("adding entity %i to systems", id);
     for (int i=0; i<MAX_SYSTEMS; i++) {
@@ -529,10 +537,3 @@ void remove_entity_tag(Tags_HT_t *tags, Entity_t id) {
 // bool has_group(Entity_t id, char *name_str);
 // Entities_t get_grouped_entities(char *name_str);
 // void remove_entity_group(Entity_t entity);
-
-// static inline void world_test_comp_pool(World_t *world, int comp_type) {
-//     log_info("pool: %i, length: %i", comp_type, world->comp_pools[comp_type].length);
-//     log_info("pool capacity: %i", world->comp_pools[comp_type].capacity);
-//
-//     return;
-// }

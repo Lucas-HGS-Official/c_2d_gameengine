@@ -34,8 +34,11 @@ void render_system_update(System_t *render_system, Camera2D *camera,  World_t *w
             continue;
         }
 
-        transform = world_get_component_of_entity(world, id, TRANSFORM_COMP);
-        sprite_entt = world_get_component_of_entity(world, id, SPRITE_COMP);
+        void *comps[MAX_COMPONENTS] = {0};
+        world_get_entity_comps_for_system(world, render_system, id, comps);
+
+        transform = comps[TRANSFORM_COMP];
+        sprite_entt = comps[SPRITE_COMP];
 
         Renderable_Entity new_render_entt = {
             .transform=transform,

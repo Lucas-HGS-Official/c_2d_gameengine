@@ -21,9 +21,13 @@ void collision_system_update(System_t *collision_system, Game_t *game, World_t *
         if (id < 0) {
             continue;
         }
+        void *comps[MAX_COMPONENTS] = {0};
+        world_get_entity_comps_for_system(world, collision_system, id, comps);
 
-        Transform_Comp_t *transform = world_get_component_of_entity(world, id, TRANSFORM_COMP);
-        BoxCollider_Comp_t *boxcollider = world_get_component_of_entity(world, id, BOXCOLLIDER_COMP);
+        // Transform_Comp_t *transform = world_get_component_of_entity(world, id, TRANSFORM_COMP);
+        // BoxCollider_Comp_t *boxcollider = world_get_component_of_entity(world, id, BOXCOLLIDER_COMP);
+        Transform_Comp_t *transform = comps[TRANSFORM_COMP];
+        BoxCollider_Comp_t *boxcollider = comps[BOXCOLLIDER_COMP];
 
         Rectangle collision_box_entt = {
             .width=boxcollider->width,

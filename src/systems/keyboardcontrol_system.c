@@ -14,11 +14,11 @@
 
 
 static void _keyboard_control_system_update(System_t *keyboard_control_system, World_t *world, int key);
-static void _on_key_pressed(World_t *world, void *keypressed_event);
+static void _keyboardcontrol_system_on_key_pressed(World_t *world, void *keypressed_event);
 
 
 void keyboard_control_system_subscribe_to_events(EventBus_t *event_bus) {
-    EventCallack_t key_pressed_event = { .callback=&_on_key_pressed };
+    EventCallack_t key_pressed_event = { .callback=&_keyboardcontrol_system_on_key_pressed };
     subscribe_to_event(event_bus, KEY_PRESSED_EVENT, key_pressed_event);
 
     return;
@@ -30,9 +30,12 @@ static void _keyboard_control_system_update(System_t *keyboard_control_system, W
             continue;
         }
 
-        KeyboardControl_Comp_t *keyboard_control = world_get_component_of_entity(world, id, KEYBOARDCONTROL_COMP);
-        RigidBody_Comp_t *rigidbody = world_get_component_of_entity(world, id, RIGIDBODY_COMP);
-        Sprite_Comp_t *sprite_entt = world_get_component_of_entity(world, id, SPRITE_COMP);
+        void *comps[MAX_COMPONENTS] = {0};
+        world_get_entity_comps_for_system(world, keyboard_control_system, id, comps);
+
+        KeyboardControl_Comp_t *keyboard_control = comps[KEYBOARDCONTROL_COMP];
+        RigidBody_Comp_t *rigidbody = comps[RIGIDBODY_COMP];
+        Sprite_Comp_t *sprite_entt = comps[SPRITE_COMP];
 
         switch (key) {
             case KEY_UP:
@@ -60,7 +63,7 @@ static void _keyboard_control_system_update(System_t *keyboard_control_system, W
     return;
 }
 
-static void _on_key_pressed(World_t *world, void *keypressed_event) {
+static void _keyboardcontrol_system_on_key_pressed(World_t *world, void *keypressed_event) {
     if (!world->is_world_initialized) {
         return;
     }

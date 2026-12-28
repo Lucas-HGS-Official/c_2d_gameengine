@@ -35,7 +35,7 @@ void assets_manager_clear_assets(AssetsManager_t *assets_manager) {
 }
 
 void assets_manager_add_texture(AssetsManager_t *assets_manager, char *file_path, int texture_id) {
-    if (!IsTextureValid(assets_manager->textures_arr[texture_id])) { return; }
+    if (IsTextureValid(assets_manager->textures_arr[texture_id])) { return; }
 
     Texture2D new_texture = LoadTexture(file_path);
     assets_manager->textures_arr[texture_id] = new_texture;

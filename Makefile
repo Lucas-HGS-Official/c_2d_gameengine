@@ -1,5 +1,6 @@
 CC = clang
 LANG_STD = -std=c23
+DEBUG_FLAGS = -g -O2
 COMPILER_FLAGS = -Wextra -Wall -Wfatal-errors
 
 INCLUDE_PATH_LIBS = -I"./libs/"
@@ -29,7 +30,15 @@ run: build
 	./$(NAME)
 
 clean:
+	rm cachegrind.*
 	rm $(NAME)
 
 bear: clean
 	bear -- make
+
+build_debug:
+	$(CC) $(LANG_STD) $(DEBUG_FLAGS) $(COMPILER_FLAGS) $(INCLUDE_PATH) $(SRC_FILES) $(LINKER_FLAGS) -o $(NAME)
+
+run_cachegrind:
+	valgrind --tool=cachegrind --cache-sim=yes ./$(NAME)
+# valgrind --leak-check=full --track-origins=yes ./$(NAME)
